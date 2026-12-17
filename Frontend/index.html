@@ -5,6 +5,18 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ARKHIV</title>
+    <script>
+      (function () {
+        try {
+          var valid = ['primary-dark', 'primary-light', 'reference-dark', 'reference-light'];
+          var saved = localStorage.getItem('arkhiv_theme');
+          var theme = valid.indexOf(saved) !== -1 ? saved : 'primary-dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'primary-dark');
+        }
+      })();
+    </script>
     <style>
       /* Immediate Zero-Flash Dark Mode Baseline */
       html, body {

@@ -19,10 +19,10 @@ import {
   LayoutDashboard,
   ChevronRight,
   Palette,
-  Moon,
-  Sun,
+  Check,
 } from 'lucide-react';
 import { updateProfileApi, changePasswordApi } from '../../api/authApi';
+import { useTheme } from '../../context/ThemeContext';
 
 const UserProfileFlyout = ({
   user,
@@ -34,7 +34,7 @@ const UserProfileFlyout = ({
   onSelectTab,
 }) => {
   const [view, setView] = useState('overview'); // 'overview' | 'edit' | 'password' | 'theme'
-  const [selectedTheme, setSelectedTheme] = useState('dark'); // UI-only preview state
+  const { theme: activeTheme, setTheme, themes } = useTheme();
 
   // Edit Profile Form State (Name only, no picture)
   const [editName, setEditName] = useState(user?.name || '');
@@ -263,8 +263,8 @@ const UserProfileFlyout = ({
               <div
                 className="main-subject-icon-box"
                 style={{
-                  backgroundColor: 'rgba(16, 163, 127, 0.16)',
-                  color: '#10a37f',
+                  backgroundColor: 'rgba(var(--accent-rgb), 0.16)',
+                  color: 'var(--accent-green)',
                 }}
               >
                 <User size={20} />
@@ -283,7 +283,7 @@ const UserProfileFlyout = ({
                   </button>
                 </div>
                 <div className="subject-stat-line">
-                  <span className="stat-highlight" style={{ color: '#10a37f' }}>
+                  <span className="stat-highlight" style={{ color: 'var(--accent-green)' }}>
                     <Shield size={12} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
                     {user?.role || 'Student'}
                   </span>
@@ -496,41 +496,43 @@ const UserProfileFlyout = ({
                   <div>
                     <h3 className="tab-heading">Appearance & Theme</h3>
                     <p className="tab-subheading">
-                      Customize your workspace appearance. Light mode support is coming soon.
+                      Choose your workspace theme. Changes apply immediately and are saved automatically.
                     </p>
                   </div>
                 </div>
 
-                <div className="profile-theme-card">
-                  <div className="profile-theme-info">
-                    <div className="profile-theme-icon">
-                      {selectedTheme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
-                    </div>
-                    <div>
-                      <div className="profile-theme-title-row">
-                        <span className="action-row-title">
-                          {selectedTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}
-                        </span>
-                        <span className="profile-theme-badge">UI Preview</span>
-                      </div>
-                      <span className="action-row-desc">
-                        Toggle between Dark and Light appearance (actual theme switching coming soon)
-                      </span>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={selectedTheme === 'dark'}
-                    aria-label="Toggle Dark and Light theme"
-                    className={`profile-theme-toggle ${selectedTheme === 'dark' ? 'is-dark' : 'is-light'}`}
-                    onClick={() =>
-                      setSelectedTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
-                    }
-                  >
-                    <span className="profile-theme-toggle-thumb" />
-                  </button>
+                <div className="profile-theme-grid">
+                  {themes.map((t) => {
+                    const isSelected = activeTheme === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        className={`profile-theme-option-card ${isSelected ? 'active' : ''}`}
+                        onClick={() => setTheme(t.id)}
+                        aria-pressed={isSelected}
+                      >
+                        <div className="profile-theme-swatches">
+                          {t.swatches.map((hex, idx) => (
+                            <span
+                              key={idx}
+                              className="profile-theme-swatch"
+                              style={{ backgroundColor: hex }}
+                            />
+                          ))}
+                        </div>
+                        <div className="profile-theme-option-meta">
+                          <span className="action-row-title">{t.label}</span>
+                          <span className="action-row-desc">{t.description}</span>
+                        </div>
+                        {isSelected && (
+                          <span className="profile-theme-active-check">
+                            <Check size={14} />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}

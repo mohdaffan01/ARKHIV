@@ -1,0 +1,7 @@
+/* ==========================================================================
+   ARKHIV 4-Theme Entry Point
+   ========================================================================== */
+@import './primary-dark.css';
+@import './primary-light.css';
+@import './reference-dark.css';
+@import './reference-light.css';

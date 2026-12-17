@@ -3,34 +3,12 @@
 :root {
   --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
   
-  /* ChatGPT Dark Theme Palette */
-  --bg-dark: #212121;
-  --bg-dark-sidebar: #171717;
-  --bg-card: #2f2f2f;
-  --bg-card-hover: #383838;
-  --bg-input: #2f2f2f;
-  
-  /* Accent: ChatGPT Green */
-  --accent-green: #10a37f;
-  --accent-green-hover: #1a7f64;
-  --accent-green-light: rgba(16, 163, 127, 0.15);
-  
-  /* Text */
-  --text-main: #ececec;
-  --text-muted: #b4b4b4;
-  --text-dim: #8e8e8e;
-  
-  /* Borders */
-  --border-color: #383838;
-  --border-focus: #10a37f;
-  
   /* Radius & Shadows */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-full: 9999px;
-  
-  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+
   --transition: all 0.2s ease-in-out;
 }
 
@@ -39,7 +17,7 @@
   padding: 0;
   box-sizing: border-box;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 /* Global Ultra-Modern Slim Scrollbar */
@@ -53,13 +31,13 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--scrollbar-thumb);
   border-radius: 999px;
   transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 163, 127, 0.6);
+  background: rgba(var(--accent-rgb), 0.6);
 }
 
 ::-webkit-scrollbar-corner {
@@ -71,7 +49,7 @@ select {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  background-color: #1a2221;
+  background-color: var(--dropdown-bg);
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e8e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
@@ -88,17 +66,17 @@ select {
 }
 
 select:hover {
-  border-color: rgba(16, 163, 127, 0.4);
+  border-color: rgba(var(--accent-rgb), 0.4);
 }
 
 select:focus {
   border-color: var(--accent-green);
-  box-shadow: 0 0 0 2px rgba(16, 163, 127, 0.2);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.2);
 }
 
 select option {
-  background-color: #1c2221;
-  color: #ececec;
+  background-color: var(--dropdown-option-bg);
+  color: var(--text-main);
   padding: 0.6rem 0.85rem;
   font-size: 0.85rem;
 }
@@ -136,13 +114,13 @@ body {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: rgba(16, 163, 127, 0.12);
-  border: 1px solid rgba(16, 163, 127, 0.35);
-  color: #ffffff;
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  color: var(--text-heading);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 16px rgba(16, 163, 127, 0.25);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.25);
 }
 
 .logo-text {

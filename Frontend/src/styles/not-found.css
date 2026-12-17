@@ -7,8 +7,8 @@
   position: relative;
   min-height: 100vh;
   width: 100vw;
-  background-color: #0d0f14;
-  color: #f8fafc;
+  background-color: var(--bg-dark);
+  color: var(--text-heading);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -87,7 +87,7 @@
   font-size: clamp(2.4rem, 5.5vw, 3.8rem);
   font-weight: 400;
   letter-spacing: -0.03em;
-  color: #f8fafc;
+  color: var(--text-heading);
   margin: 0 0 1.25rem 0;
   line-height: 1.15;
 }
@@ -96,7 +96,7 @@
 .minimal-404-subtitle {
   font-size: clamp(0.95rem, 1.6vw, 1.08rem);
   font-weight: 400;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.65;
   max-width: 500px;
   margin: 0 auto 2.25rem auto;
@@ -114,7 +114,7 @@
   padding: 0.4rem 1rem;
   border-radius: 9999px;
   font-size: 0.82rem;
-  color: #cbd5e1;
+  color: var(--text-main);
   margin-bottom: 2rem;
   backdrop-filter: blur(8px);
 }
@@ -165,7 +165,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  background-color: #000000;
+  background-color: var(--accent-green);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 0.8rem 1.85rem;
@@ -179,7 +179,7 @@
 }
 
 .btn-pill-solid:hover:not(:disabled) {
-  background-color: #11141a;
+  background-color: var(--bg-card);
   border-color: rgba(255, 255, 255, 0.45);
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
@@ -211,7 +211,7 @@
   align-items: center;
   justify-content: center;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #f8fafc;
+  color: var(--text-heading);
   border: 1px solid rgba(255, 255, 255, 0.25);
   padding: 0.8rem 1.85rem;
   border-radius: 9999px;

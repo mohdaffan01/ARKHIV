@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Theme: Primary Dark (Default — Emerald Green)
+   ========================================================================== */
+:root,
+[data-theme='primary-dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg-dark: #212121;
+  --bg-dark-sidebar: #171717;
+  --bg-card: #2f2f2f;
+  --bg-card-hover: #383838;
+  --bg-input: #2f2f2f;
+  --dropdown-bg: #1a2221;
+  --dropdown-option-bg: #1c2221;
+
+  /* Extended Surface Tokens */
+  --bg-surface-1: #181818;
+  --bg-surface-2: #1b1b1b;
+  --bg-surface-3: #242424;
+  --bg-surface-hover: #2d2d2d;
+  --bg-hover-subtle: rgba(255, 255, 255, 0.06);
+  --backdrop-overlay: rgba(0, 0, 0, 0.75);
+
+  /* Accent: Emerald Green */
+  --accent-green: #10a37f;
+  --accent-green-hover: #1a7f64;
+  --accent-green-light: rgba(16, 163, 127, 0.15);
+  --accent-primary: #10a37f;
+  --accent-hover: #1a7f64;
+  --accent-light: rgba(16, 163, 127, 0.15);
+  --accent-rgb: 16, 163, 127;
+
+  /* Text */
+  --text-main: #ececec;
+  --text-muted: #b4b4b4;
+  --text-dim: #8e8e8e;
+  --text-heading: #ffffff;
+
+  /* Borders */
+  --border-color: #383838;
+  --border-subtle: #2d2d2d;
+  --border-focus: #10a37f;
+
+  /* Shadows & Scrollbar */
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+}

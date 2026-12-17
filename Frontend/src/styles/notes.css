@@ -1,6 +1,6 @@
 /* ==========================================================================
    ARKHIV Notes & PDF Vault Page View Styling
-   Dark Minimalist Theme: #161e1d / #171717 / #10a37f / #38bdf8
+   Dark Minimalist Theme: var(--bg-surface-1) / var(--bg-surface-1) / var(--accent-green) / #38bdf8
    ========================================================================== */
 
 .notes-page-container {
@@ -9,7 +9,7 @@
   width: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  background-color: #161e1d;
+  background-color: var(--bg-surface-1);
   color: var(--text-main);
   padding: 1.75rem 2.25rem 3.5rem 2.25rem;
   display: flex;
@@ -63,26 +63,26 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(16, 163, 127, 0.14);
-  border: 1px solid rgba(16, 163, 127, 0.35);
+  background: rgba(var(--accent-rgb), 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #10a37f;
-  box-shadow: 0 0 16px rgba(16, 163, 127, 0.25);
+  color: var(--accent-green);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.25);
 }
 
 .notes-header-title {
   font-size: 1.6rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text-main);
   letter-spacing: -0.02em;
   margin: 0;
 }
 
 .notes-header-subtitle {
   font-size: 0.88rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -90,7 +90,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-hover) 100%);
   color: #ffffff;
   padding: 0.65rem 1.25rem;
   border-radius: 11px;
@@ -99,12 +99,12 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.25);
 }
 
 .btn-upload-notes-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.4);
   filter: brightness(1.08);
 }
 
@@ -143,9 +143,9 @@
 }
 
 .notes-stat-icon-wrapper.emerald {
-  background: rgba(16, 163, 127, 0.12);
-  color: #10a37f;
-  border: 1px solid rgba(16, 163, 127, 0.25);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-green);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
 }
 
 .notes-stat-icon-wrapper.blue {
@@ -169,13 +169,13 @@
 .notes-stat-value {
   font-size: 1.4rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text-main);
   line-height: 1.1;
 }
 
 .notes-stat-label {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 500;
@@ -198,7 +198,7 @@
   left: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #64748b;
+  color: var(--text-dim);
   pointer-events: none;
 }
 
@@ -208,7 +208,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 0.75rem 1rem 0.75rem 2.6rem;
-  color: #f8fafc;
+  color: var(--text-main);
   font-size: 0.9rem;
   outline: none;
   transition: all 0.2s ease;
@@ -216,13 +216,13 @@
 }
 
 .notes-search-input:focus {
-  border-color: rgba(16, 163, 127, 0.55);
+  border-color: rgba(var(--accent-rgb), 0.55);
   background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 0 16px rgba(16, 163, 127, 0.18);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.18);
 }
 
 .notes-search-input::placeholder {
-  color: #64748b;
+  color: var(--text-dim);
 }
 
 /* Filter Pills */
@@ -242,7 +242,7 @@
 .notes-pill-btn {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: var(--text-muted);
   padding: 0.4rem 0.85rem;
   border-radius: 20px;
   font-size: 0.8rem;
@@ -254,16 +254,16 @@
 
 .notes-pill-btn:hover {
   background: rgba(255, 255, 255, 0.07);
-  color: #f8fafc;
+  color: var(--text-main);
   border-color: rgba(255, 255, 255, 0.16);
 }
 
 .notes-pill-btn.active {
-  background: rgba(16, 163, 127, 0.15);
-  border-color: rgba(16, 163, 127, 0.45);
-  color: #10a37f;
+  background: rgba(var(--accent-rgb), 0.15);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  color: var(--accent-green);
   font-weight: 600;
-  box-shadow: 0 0 10px rgba(16, 163, 127, 0.2);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.2);
 }
 
 /* Notes Cards Grid */
@@ -289,9 +289,9 @@
 
 .note-item-card:hover {
   background: rgba(255, 255, 255, 0.045);
-  border-color: rgba(16, 163, 127, 0.35);
+  border-color: rgba(var(--accent-rgb), 0.35);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(16, 163, 127, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(var(--accent-rgb), 0.1);
 }
 
 .note-card-top-row {
@@ -325,14 +325,14 @@
   font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: 6px;
-  background: rgba(16, 163, 127, 0.12);
-  color: #10a37f;
-  border: 1px solid rgba(16, 163, 127, 0.25);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-green);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
 }
 
 .note-badge-topic {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   padding: 0.2rem 0.5rem;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.04);
@@ -369,7 +369,7 @@
 .note-card-title {
   font-size: 0.98rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text-main);
   line-height: 1.35;
   margin: 0;
   word-break: break-word;
@@ -380,7 +380,7 @@
   align-items: center;
   gap: 0.6rem;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--text-dim);
   flex-wrap: wrap;
 }
 
@@ -425,33 +425,33 @@
 
 .btn-note-action.preview {
   background: rgba(255, 255, 255, 0.04);
-  color: #cbd5e1;
+  color: var(--text-main);
   border-color: rgba(255, 255, 255, 0.08);
 }
 
 .btn-note-action.preview:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  color: var(--text-main);
   border-color: rgba(255, 255, 255, 0.16);
 }
 
 .btn-note-action.study {
-  background: rgba(16, 163, 127, 0.12);
-  color: #10a37f;
-  border-color: rgba(16, 163, 127, 0.25);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-green);
+  border-color: rgba(var(--accent-rgb), 0.25);
 }
 
 .btn-note-action.study:hover {
-  background: rgba(16, 163, 127, 0.2);
+  background: rgba(var(--accent-rgb), 0.2);
   color: #2dd4bf;
-  border-color: rgba(16, 163, 127, 0.45);
-  box-shadow: 0 0 12px rgba(16, 163, 127, 0.2);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.2);
 }
 
 .btn-note-delete {
   background: transparent;
   border: 1px solid transparent;
-  color: #64748b;
+  color: var(--text-dim);
   padding: 0.42rem;
   border-radius: 8px;
   cursor: pointer;
@@ -485,25 +485,25 @@
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: rgba(16, 163, 127, 0.08);
-  border: 1px solid rgba(16, 163, 127, 0.2);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #10a37f;
+  color: var(--accent-green);
   margin-bottom: 0.5rem;
 }
 
 .notes-empty-title {
   font-size: 1.2rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text-main);
   margin: 0;
 }
 
 .notes-empty-desc {
   font-size: 0.88rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   max-width: 440px;
   margin: 0;
   line-height: 1.5;

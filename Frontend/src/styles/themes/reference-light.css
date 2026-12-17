@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Theme: Reference Light (Warm Parchment — Warm Orange Accent)
+   ========================================================================== */
+[data-theme='reference-light'] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --bg-dark: #efeae0;
+  --bg-dark-sidebar: #faf7ef;
+  --bg-card: #fffaf2;
+  --bg-card-hover: #f3efe6;
+  --bg-input: #f3efe6;
+  --dropdown-bg: #faf7ef;
+  --dropdown-option-bg: #f3efe6;
+
+  /* Extended Surface Tokens */
+  --bg-surface-1: #faf7ef;
+  --bg-surface-2: #fffaf2;
+  --bg-surface-3: #f3efe6;
+  --bg-surface-hover: #e8e2d5;
+  --bg-hover-subtle: rgba(28, 27, 24, 0.05);
+  --backdrop-overlay: rgba(23, 22, 20, 0.45);
+
+  /* Accent: Warm Orange (aliased to --accent-green for backward compatibility) */
+  --accent-primary: #ed7d2d;
+  --accent-hover: #d96d24;
+  --accent-light: rgba(237, 125, 45, 0.12);
+  --accent-green: #ed7d2d;
+  --accent-green-hover: #d96d24;
+  --accent-green-light: rgba(237, 125, 45, 0.12);
+  --accent-rgb: 237, 125, 45;
+
+  /* Text */
+  --text-main: #1c1b18;
+  --text-muted: #77736a;
+  --text-dim: #999287;
+  --text-heading: #171614;
+
+  /* Borders */
+  --border-color: #ddd6c9;
+  --border-subtle: #ddd6c9;
+  --border-focus: #ed7d2d;
+
+  /* Shadows & Scrollbar */
+  --shadow-card: 0 10px 30px rgba(28, 27, 24, 0.08);
+  --scrollbar-thumb: rgba(28, 27, 24, 0.2);
+}

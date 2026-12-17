@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Theme: Reference Dark (Charcoal — Warm Brown Accent)
+   ========================================================================== */
+[data-theme='reference-dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg-dark: #111315;
+  --bg-dark-sidebar: #161a1e;
+  --bg-card: #22262b;
+  --bg-card-hover: #292d34;
+  --bg-input: #22262b;
+  --dropdown-bg: #161a1e;
+  --dropdown-option-bg: #1b1f24;
+
+  /* Extended Surface Tokens */
+  --bg-surface-1: #161a1e;
+  --bg-surface-2: #1c2025;
+  --bg-surface-3: #22262b;
+  --bg-surface-hover: #292d34;
+  --bg-hover-subtle: rgba(255, 255, 255, 0.06);
+  --backdrop-overlay: rgba(0, 0, 0, 0.78);
+
+  /* Accent: Warm Brown (aliased to --accent-green for compatibility) */
+  --accent-primary: #b07d56;
+  --accent-hover: #966642;
+  --accent-light: rgba(176, 125, 86, 0.16);
+  --accent-green: #b07d56;
+  --accent-green-hover: #966642;
+  --accent-green-light: rgba(176, 125, 86, 0.16);
+  --accent-rgb: 176, 125, 86;
+
+  /* Text */
+  --text-main: #f0f0f0;
+  --text-muted: #92969d;
+  --text-dim: #696e75;
+  --text-heading: #ffffff;
+
+  /* Borders */
+  --border-color: #30343a;
+  --border-subtle: #272b30;
+  --border-focus: #b07d56;
+
+  /* Shadows & Scrollbar */
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme='reference-dark'] img[src*='logo'] {
+  filter: sepia(1) saturate(1.5) hue-rotate(340deg) brightness(0.95);
+}

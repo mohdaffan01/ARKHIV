@@ -177,11 +177,14 @@ const Sidebar = ({ onNewChat, activeTab = 'chat', onSelectTab }) => {
     };
   }, []);
 
-  // Close user profile window on outside click or Escape key
+  // Close user profile modal on Escape key or clicks outside both footer and modal
   useEffect(() => {
     if (!isProfileWindowOpen) return;
 
     const handleClickOutside = (e) => {
+      if (e.target.closest && e.target.closest('.profile-modal-backdrop')) {
+        return;
+      }
       if (profileFooterRef.current && !profileFooterRef.current.contains(e.target)) {
         setIsProfileWindowOpen(false);
       }

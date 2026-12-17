@@ -35,7 +35,7 @@ const AppSplashScreen = ({ isFadingOut = false }) => {
         {/* Brand Typography */}
         <div className="splash-brand-text">
           <h1 className="splash-title">
-            Ai<span>KMS</span>
+            ARK<span>HIV</span>
           </h1>
           <p className="splash-subtitle">Personal AI Learning Workspace</p>
         </div>

@@ -1,22 +1,23 @@
-import React, { useState } from 'react';
-import { 
-  User, 
-  Shield, 
-  X, 
-  LogOut, 
-  FileText, 
-  Folder, 
-  Edit3, 
-  KeyRound, 
-  Save, 
-  ArrowLeft, 
-  Eye, 
-  EyeOff, 
-  CheckCircle, 
-  AlertCircle, 
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import {
+  User,
+  Shield,
+  X,
+  LogOut,
+  FileText,
+  Folder,
+  Edit3,
+  Pencil,
+  KeyRound,
+  Save,
+  Eye,
+  EyeOff,
+  CheckCircle,
+  AlertCircle,
   Loader2,
   LayoutDashboard,
-  Sparkles
+  ChevronRight,
 } from 'lucide-react';
 import { updateProfileApi, changePasswordApi } from '../../api/authApi';
 
@@ -30,7 +31,7 @@ const UserProfileFlyout = ({
   onSelectTab,
 }) => {
   const [view, setView] = useState('overview'); // 'overview' | 'edit' | 'password'
-  
+
   // Edit Profile Form State (Name only, no picture)
   const [editName, setEditName] = useState(user?.name || '');
   const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
@@ -48,6 +49,29 @@ const UserProfileFlyout = ({
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [passwordSuccess, setPasswordSuccess] = useState('');
   const [passwordError, setPasswordError] = useState('');
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  const switchTab = (nextView) => {
+    if (nextView === 'edit') {
+      setEditName(user?.name || '');
+      setProfileError('');
+      setProfileSuccess('');
+    } else if (nextView === 'password') {
+      setPasswordForm({ currentPassword: '', newPassword: '', confirmNewPassword: '' });
+      setPasswordError('');
+      setPasswordSuccess('');
+    }
+    setView(nextView);
+  };
 
   // Handle Profile Update
   const handleProfileSubmit = async (e) => {
@@ -134,362 +158,451 @@ const UserProfileFlyout = ({
     }
   };
 
-  return (
-    <div 
-      className="user-profile-flyout" 
-      role="dialog" 
-      aria-label="User Profile & Account Menu"
-      onClick={(e) => e.stopPropagation()}
+  const modalContent = (
+    <div
+      className="subject-modal-backdrop profile-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Account and Profile Settings"
+      onClick={onClose}
     >
-      {/* Flyout Header */}
-      <div className="flyout-header">
-        <div className="flyout-header-title">
-          <span>Account & Profile</span>
-        </div>
-        <button 
-          type="button" 
-          className="btn-flyout-close" 
-          onClick={onClose}
-          aria-label="Close user profile"
-          title="Close window (Esc)"
-        >
-          <X size={15} />
-        </button>
-      </div>
+      <div
+        className="subject-modal-dialog profile-modal-dialog"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Left Navigation Sidebar */}
+        <div className="subject-modal-sidebar">
+          <div className="sidebar-section-title">ACCOUNT & PROFILE</div>
 
-      {/* VIEW: OVERVIEW */}
-      {view === 'overview' && (
-        <div className="flyout-content">
-          {/* User Hero Identity */}
-          <div className="flyout-hero">
-            <div className="flyout-avatar-wrapper">
-              <div className="flyout-avatar-badge">
-                <User size={22} />
-              </div>
-              <span className="flyout-online-dot" title="Active session" />
+          <nav className="sidebar-nav-list">
+            <button
+              type="button"
+              className={`sidebar-nav-item ${view === 'overview' ? 'active' : ''}`}
+              onClick={() => switchTab('overview')}
+            >
+              <User size={16} />
+              <span>Profile Overview</span>
+            </button>
+
+            <button
+              type="button"
+              className={`sidebar-nav-item ${view === 'edit' ? 'active' : ''}`}
+              onClick={() => switchTab('edit')}
+            >
+              <Edit3 size={16} />
+              <span>Edit Profile</span>
+            </button>
+
+            <button
+              type="button"
+              className={`sidebar-nav-item ${view === 'password' ? 'active' : ''}`}
+              onClick={() => switchTab('password')}
+            >
+              <KeyRound size={16} />
+              <span>Security & Password</span>
+            </button>
+          </nav>
+
+          {/* Workspace Summary Box */}
+          <div className="sidebar-progress-box">
+            <div className="box-header">
+              <span className="box-title">Workspace</span>
+              <span className="box-percent">Active</span>
             </div>
+            <span className="box-subtext">
+              {docCount} {docCount === 1 ? 'document' : 'documents'} • {subjectCount}{' '}
+              {subjectCount === 1 ? 'subject' : 'subjects'}
+            </span>
+          </div>
 
-            <div className="flyout-user-meta">
-              <h3 className="flyout-user-name">{user?.name || 'Student'}</h3>
-              <p className="flyout-user-email" title={user?.email}>{user?.email}</p>
-              
-              <div className="flyout-badges-row">
-                <span className="flyout-badge role">
-                  <Shield size={11} />
-                  <span>{user?.role || 'Student'}</span>
-                </span>
-                <span className="flyout-badge status">
+          {/* Dashboard Overview CTA */}
+          <button
+            type="button"
+            className="sidebar-ai-cta"
+            onClick={() => {
+              if (onSelectTab) onSelectTab('dashboard');
+              onClose();
+            }}
+          >
+            <LayoutDashboard size={14} />
+            <span>Dashboard Overview</span>
+          </button>
+
+          {/* Sign Out Button */}
+          <button
+            type="button"
+            className="sidebar-delete-subject-btn"
+            onClick={() => {
+              onClose();
+              onLogout();
+            }}
+          >
+            <LogOut size={14} />
+            <span>Sign Out of Account</span>
+          </button>
+        </div>
+
+        {/* Right Main Content Panel */}
+        <div className="subject-modal-main">
+          {/* Top Bar */}
+          <div className="modal-main-topbar">
+            <div className="main-subject-title-row">
+              <div
+                className="main-subject-icon-box"
+                style={{
+                  backgroundColor: 'rgba(16, 163, 127, 0.16)',
+                  color: '#10a37f',
+                }}
+              >
+                <User size={20} />
+              </div>
+
+              <div className="main-title-meta">
+                <div className="main-title-heading-row">
+                  <h2>{user?.name || 'Student'}</h2>
+                  <button
+                    type="button"
+                    className="btn-edit-subject-title"
+                    onClick={() => switchTab('edit')}
+                    title="Edit display name"
+                  >
+                    <Pencil size={13} />
+                  </button>
+                </div>
+                <div className="subject-stat-line">
+                  <span className="stat-highlight" style={{ color: '#10a37f' }}>
+                    <Shield size={12} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+                    {user?.role || 'Student'}
+                  </span>
+                  <span className="stat-dot">•</span>
+                  <span>{user?.email}</span>
+                  <span className="stat-dot">•</span>
                   <span>Active</span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Stats Grid */}
-          <div className="flyout-stats-grid">
-            <div 
-              className="flyout-stat-card clickable"
-              role="button"
-              tabIndex={0}
-              onClick={() => {
-                if (onSelectTab) onSelectTab('notes');
-                onClose();
-              }}
-              style={{ cursor: 'pointer' }}
-              title="Click to view all study notes & documents"
-            >
-              <div className="stat-card-icon docs">
-                <FileText size={15} />
-              </div>
-              <div className="stat-card-info">
-                <span className="stat-card-num">{docCount}</span>
-                <span className="stat-card-label">Uploaded Docs</span>
+                </div>
               </div>
             </div>
 
-            <div 
-              className="flyout-stat-card clickable"
-              role="button"
-              tabIndex={0}
-              onClick={() => {
-                if (onSelectTab) onSelectTab('dashboard');
-                onClose();
-              }}
-              style={{ cursor: 'pointer' }}
-              title="Click to view dashboard subjects"
+            <button
+              type="button"
+              className="btn-modal-close-icon"
+              onClick={onClose}
+              aria-label="Close account modal"
+              title="Close (Esc)"
             >
-              <div className="stat-card-icon subjects">
-                <Folder size={15} />
-              </div>
-              <div className="stat-card-info">
-                <span className="stat-card-num">{subjectCount}</span>
-                <span className="stat-card-label">Subjects</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Action List */}
-          <div className="flyout-actions-list">
-            <button 
-              type="button" 
-              className="flyout-menu-item"
-              onClick={() => {
-                setEditName(user?.name || '');
-                setProfileError('');
-                setProfileSuccess('');
-                setView('edit');
-              }}
-            >
-              <div className="menu-item-left">
-                <Edit3 size={15} className="menu-item-icon edit" />
-                <span>Edit Profile</span>
-              </div>
-              <span className="menu-item-hint">Display Name</span>
-            </button>
-
-            <button 
-              type="button" 
-              className="flyout-menu-item"
-              onClick={() => {
-                setPasswordForm({ currentPassword: '', newPassword: '', confirmNewPassword: '' });
-                setPasswordError('');
-                setPasswordSuccess('');
-                setView('password');
-              }}
-            >
-              <div className="menu-item-left">
-                <KeyRound size={15} className="menu-item-icon password" />
-                <span>Change Password</span>
-              </div>
-              <span className="menu-item-hint">Security</span>
-            </button>
-
-            <button 
-              type="button" 
-              className="flyout-menu-item"
-              onClick={() => {
-                if (onSelectTab) onSelectTab('dashboard');
-                onClose();
-              }}
-            >
-              <div className="menu-item-left">
-                <LayoutDashboard size={15} className="menu-item-icon dashboard" />
-                <span>Dashboard Overview</span>
-              </div>
+              <X size={18} />
             </button>
           </div>
 
-          {/* Footer Action: Logout */}
-          <div className="flyout-footer">
-            <button 
-              type="button" 
-              className="btn-flyout-logout"
-              onClick={() => {
-                onClose();
-                onLogout();
-              }}
-            >
-              <LogOut size={15} />
-              <span>Sign Out of Account</span>
-            </button>
-          </div>
-        </div>
-      )}
+          {/* Scrollable Main Content */}
+          <div className="modal-main-scroll-content">
+            {view === 'overview' && (
+              <div className="profile-modal-section">
+                <div className="content-intro-row">
+                  <div>
+                    <h3 className="tab-heading">Account & Workspace Overview</h3>
+                    <p className="tab-subheading">
+                      View your study vault statistics and manage your ARKHIV profile settings.
+                    </p>
+                  </div>
+                </div>
 
-      {/* VIEW: EDIT PROFILE */}
-      {view === 'edit' && (
-        <div className="flyout-content view-form">
-          <div className="flyout-sub-header">
-            <button 
-              type="button" 
-              className="btn-flyout-back" 
-              onClick={() => setView('overview')}
-            >
-              <ArrowLeft size={14} />
-              <span>Back</span>
-            </button>
-            <span className="sub-header-title">Edit Profile</span>
-          </div>
+                {/* Quick Stats Grid */}
+                <div className="profile-modal-stats-grid">
+                  <div
+                    className="profile-modal-stat-card"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => {
+                      if (onSelectTab) onSelectTab('notes');
+                      onClose();
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && onSelectTab) {
+                        onSelectTab('notes');
+                        onClose();
+                      }
+                    }}
+                  >
+                    <div className="stat-card-icon docs">
+                      <FileText size={18} />
+                    </div>
+                    <div className="stat-card-info">
+                      <span className="stat-card-num">{docCount}</span>
+                      <span className="stat-card-label">Uploaded Documents</span>
+                    </div>
+                    <ChevronRight size={16} className="profile-card-arrow" />
+                  </div>
 
-          {profileError && (
-            <div className="flyout-alert error">
-              <AlertCircle size={14} />
-              <span>{profileError}</span>
-            </div>
-          )}
+                  <div
+                    className="profile-modal-stat-card"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => {
+                      if (onSelectTab) onSelectTab('dashboard');
+                      onClose();
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && onSelectTab) {
+                        onSelectTab('dashboard');
+                        onClose();
+                      }
+                    }}
+                  >
+                    <div className="stat-card-icon subjects">
+                      <Folder size={18} />
+                    </div>
+                    <div className="stat-card-info">
+                      <span className="stat-card-num">{subjectCount}</span>
+                      <span className="stat-card-label">Active Subjects</span>
+                    </div>
+                    <ChevronRight size={16} className="profile-card-arrow" />
+                  </div>
+                </div>
 
-          {profileSuccess && (
-            <div className="flyout-alert success">
-              <CheckCircle size={14} />
-              <span>{profileSuccess}</span>
-            </div>
-          )}
+                {/* Quick Account Actions */}
+                <div className="profile-modal-actions-card">
+                  <button
+                    type="button"
+                    className="profile-modal-action-row"
+                    onClick={() => switchTab('edit')}
+                  >
+                    <div className="menu-item-left">
+                      <Edit3 size={16} className="menu-item-icon edit" />
+                      <div>
+                        <span className="action-row-title">Edit Profile</span>
+                        <span className="action-row-desc">Update your display name</span>
+                      </div>
+                    </div>
+                    <ChevronRight size={16} className="profile-card-arrow" />
+                  </button>
 
-          <form onSubmit={handleProfileSubmit} className="flyout-form">
-            <div className="form-group">
-              <label htmlFor="flyout-edit-name">Full Name</label>
-              <input
-                id="flyout-edit-name"
-                type="text"
-                className="flyout-input"
-                value={editName}
-                onChange={(e) => setEditName(e.target.value)}
-                placeholder="Enter full name"
-                required
-                autoFocus
-              />
-            </div>
+                  <button
+                    type="button"
+                    className="profile-modal-action-row"
+                    onClick={() => switchTab('password')}
+                  >
+                    <div className="menu-item-left">
+                      <KeyRound size={16} className="menu-item-icon password" />
+                      <div>
+                        <span className="action-row-title">Change Password</span>
+                        <span className="action-row-desc">Update your account security credentials</span>
+                      </div>
+                    </div>
+                    <ChevronRight size={16} className="profile-card-arrow" />
+                  </button>
+                </div>
+              </div>
+            )}
 
-            <div className="flyout-form-actions">
-              <button 
-                type="button" 
-                className="btn-flyout-cancel"
-                onClick={() => setView('overview')}
-                disabled={isUpdatingProfile}
-              >
-                Cancel
-              </button>
-              <button 
-                type="submit" 
-                className="btn-flyout-save"
-                disabled={isUpdatingProfile}
-              >
-                {isUpdatingProfile ? (
-                  <>
-                    <Loader2 size={14} className="spinner" />
-                    <span>Saving...</span>
-                  </>
-                ) : (
-                  <>
-                    <Save size={14} />
-                    <span>Save Changes</span>
-                  </>
+            {view === 'edit' && (
+              <div className="profile-modal-section">
+                <div className="content-intro-row">
+                  <div>
+                    <h3 className="tab-heading">Edit Profile</h3>
+                    <p className="tab-subheading">
+                      Update the display name shown across your ARKHIV workspace.
+                    </p>
+                  </div>
+                </div>
+
+                {profileError && (
+                  <div className="flyout-alert error">
+                    <AlertCircle size={15} />
+                    <span>{profileError}</span>
+                  </div>
                 )}
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
 
-      {/* VIEW: CHANGE PASSWORD */}
-      {view === 'password' && (
-        <div className="flyout-content view-form">
-          <div className="flyout-sub-header">
-            <button 
-              type="button" 
-              className="btn-flyout-back" 
-              onClick={() => setView('overview')}
-            >
-              <ArrowLeft size={14} />
-              <span>Back</span>
-            </button>
-            <span className="sub-header-title">Change Password</span>
-          </div>
-
-          {passwordError && (
-            <div className="flyout-alert error">
-              <AlertCircle size={14} />
-              <span>{passwordError}</span>
-            </div>
-          )}
-
-          {passwordSuccess && (
-            <div className="flyout-alert success">
-              <CheckCircle size={14} />
-              <span>{passwordSuccess}</span>
-            </div>
-          )}
-
-          <form onSubmit={handlePasswordSubmit} className="flyout-form">
-            <div className="form-group">
-              <label htmlFor="flyout-curr-pass">Current Password</label>
-              <div className="password-input-wrapper">
-                <input
-                  id="flyout-curr-pass"
-                  type={showCurrentPassword ? 'text' : 'password'}
-                  className="flyout-input"
-                  value={passwordForm.currentPassword}
-                  onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
-                  placeholder="Enter current password"
-                  required
-                />
-                <button
-                  type="button"
-                  className="btn-password-toggle"
-                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                >
-                  {showCurrentPassword ? <EyeOff size={14} /> : <Eye size={14} />}
-                </button>
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="flyout-new-pass">New Password (min 8 chars)</label>
-              <div className="password-input-wrapper">
-                <input
-                  id="flyout-new-pass"
-                  type={showNewPassword ? 'text' : 'password'}
-                  className="flyout-input"
-                  value={passwordForm.newPassword}
-                  onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
-                  placeholder="At least 8 characters"
-                  required
-                />
-                <button
-                  type="button"
-                  className="btn-password-toggle"
-                  onClick={() => setShowNewPassword(!showNewPassword)}
-                >
-                  {showNewPassword ? <EyeOff size={14} /> : <Eye size={14} />}
-                </button>
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="flyout-confirm-pass">Confirm New Password</label>
-              <input
-                id="flyout-confirm-pass"
-                type="password"
-                className="flyout-input"
-                value={passwordForm.confirmNewPassword}
-                onChange={(e) => setPasswordForm({ ...passwordForm, confirmNewPassword: e.target.value })}
-                placeholder="Re-enter new password"
-                required
-              />
-            </div>
-
-            <div className="flyout-form-actions">
-              <button 
-                type="button" 
-                className="btn-flyout-cancel"
-                onClick={() => setView('overview')}
-                disabled={isChangingPassword}
-              >
-                Cancel
-              </button>
-              <button 
-                type="submit" 
-                className="btn-flyout-save"
-                disabled={isChangingPassword}
-              >
-                {isChangingPassword ? (
-                  <>
-                    <Loader2 size={14} className="spinner" />
-                    <span>Updating...</span>
-                  </>
-                ) : (
-                  <>
-                    <KeyRound size={14} />
-                    <span>Update Password</span>
-                  </>
+                {profileSuccess && (
+                  <div className="flyout-alert success">
+                    <CheckCircle size={15} />
+                    <span>{profileSuccess}</span>
+                  </div>
                 )}
-              </button>
-            </div>
-          </form>
+
+                <form onSubmit={handleProfileSubmit} className="profile-modal-form">
+                  <div className="form-group">
+                    <label htmlFor="modal-edit-name">Full Name</label>
+                    <input
+                      id="modal-edit-name"
+                      type="text"
+                      className="flyout-input"
+                      value={editName}
+                      onChange={(e) => setEditName(e.target.value)}
+                      placeholder="Enter full name"
+                      required
+                      autoFocus
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="modal-email-readonly">Email Address</label>
+                    <input
+                      id="modal-email-readonly"
+                      type="email"
+                      className="flyout-input"
+                      value={user?.email || ''}
+                      disabled
+                      style={{ opacity: 0.65, cursor: 'not-allowed' }}
+                    />
+                  </div>
+
+                  <div className="flyout-form-actions">
+                    <button
+                      type="button"
+                      className="btn-flyout-cancel"
+                      onClick={() => switchTab('overview')}
+                      disabled={isUpdatingProfile}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="btn-flyout-save"
+                      disabled={isUpdatingProfile}
+                    >
+                      {isUpdatingProfile ? (
+                        <>
+                          <Loader2 size={14} className="spinner" />
+                          <span>Saving...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Save size={14} />
+                          <span>Save Changes</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
+
+            {view === 'password' && (
+              <div className="profile-modal-section">
+                <div className="content-intro-row">
+                  <div>
+                    <h3 className="tab-heading">Security & Password</h3>
+                    <p className="tab-subheading">
+                      Keep your account secure by using a strong password (minimum 8 characters).
+                    </p>
+                  </div>
+                </div>
+
+                {passwordError && (
+                  <div className="flyout-alert error">
+                    <AlertCircle size={15} />
+                    <span>{passwordError}</span>
+                  </div>
+                )}
+
+                {passwordSuccess && (
+                  <div className="flyout-alert success">
+                    <CheckCircle size={15} />
+                    <span>{passwordSuccess}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handlePasswordSubmit} className="profile-modal-form">
+                  <div className="form-group">
+                    <label htmlFor="modal-curr-pass">Current Password</label>
+                    <div className="password-input-wrapper">
+                      <input
+                        id="modal-curr-pass"
+                        type={showCurrentPassword ? 'text' : 'password'}
+                        className="flyout-input"
+                        value={passwordForm.currentPassword}
+                        onChange={(e) =>
+                          setPasswordForm({ ...passwordForm, currentPassword: e.target.value })
+                        }
+                        placeholder="Enter current password"
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="btn-password-toggle"
+                        onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                      >
+                        {showCurrentPassword ? <EyeOff size={14} /> : <Eye size={14} />}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="modal-new-pass">New Password (min 8 chars)</label>
+                    <div className="password-input-wrapper">
+                      <input
+                        id="modal-new-pass"
+                        type={showNewPassword ? 'text' : 'password'}
+                        className="flyout-input"
+                        value={passwordForm.newPassword}
+                        onChange={(e) =>
+                          setPasswordForm({ ...passwordForm, newPassword: e.target.value })
+                        }
+                        placeholder="At least 8 characters"
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="btn-password-toggle"
+                        onClick={() => setShowNewPassword(!showNewPassword)}
+                      >
+                        {showNewPassword ? <EyeOff size={14} /> : <Eye size={14} />}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="modal-confirm-pass">Confirm New Password</label>
+                    <input
+                      id="modal-confirm-pass"
+                      type="password"
+                      className="flyout-input"
+                      value={passwordForm.confirmNewPassword}
+                      onChange={(e) =>
+                        setPasswordForm({ ...passwordForm, confirmNewPassword: e.target.value })
+                      }
+                      placeholder="Re-enter new password"
+                      required
+                    />
+                  </div>
+
+                  <div className="flyout-form-actions">
+                    <button
+                      type="button"
+                      className="btn-flyout-cancel"
+                      onClick={() => switchTab('overview')}
+                      disabled={isChangingPassword}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="btn-flyout-save"
+                      disabled={isChangingPassword}
+                    >
+                      {isChangingPassword ? (
+                        <>
+                          <Loader2 size={14} className="spinner" />
+                          <span>Updating...</span>
+                        </>
+                      ) : (
+                        <>
+                          <KeyRound size={14} />
+                          <span>Update Password</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
+
+  return createPortal(modalContent, document.body);
 };
 
 export default UserProfileFlyout;

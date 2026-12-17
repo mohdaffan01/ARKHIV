@@ -22,7 +22,7 @@ const Navbar = () => {
           <div className="brand-icon-wrapper">
             <img src="/logo-128.png" alt="ARKHIV" style={{ width: 22, height: 22, objectFit: 'contain' }} />
           </div>
-          <span className="brand-title">Ai<span className="brand-highlight">KMS</span></span>
+          <span className="brand-title">ARK<span className="brand-highlight">HIV</span></span>
         </Link>
 
         <div className="nav-links">

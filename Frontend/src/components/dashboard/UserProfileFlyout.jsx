@@ -18,6 +18,9 @@ import {
   Loader2,
   LayoutDashboard,
   ChevronRight,
+  Palette,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { updateProfileApi, changePasswordApi } from '../../api/authApi';
 
@@ -30,7 +33,8 @@ const UserProfileFlyout = ({
   subjectCount = 0,
   onSelectTab,
 }) => {
-  const [view, setView] = useState('overview'); // 'overview' | 'edit' | 'password'
+  const [view, setView] = useState('overview'); // 'overview' | 'edit' | 'password' | 'theme'
+  const [selectedTheme, setSelectedTheme] = useState('dark'); // UI-only preview state
 
   // Edit Profile Form State (Name only, no picture)
   const [editName, setEditName] = useState(user?.name || '');
@@ -200,6 +204,15 @@ const UserProfileFlyout = ({
             >
               <KeyRound size={16} />
               <span>Security & Password</span>
+            </button>
+
+            <button
+              type="button"
+              className={`sidebar-nav-item ${view === 'theme' ? 'active' : ''}`}
+              onClick={() => switchTab('theme')}
+            >
+              <Palette size={16} />
+              <span>Theme</span>
             </button>
           </nav>
 
@@ -474,6 +487,51 @@ const UserProfileFlyout = ({
                     </button>
                   </div>
                 </form>
+              </div>
+            )}
+
+            {view === 'theme' && (
+              <div className="profile-modal-section">
+                <div className="content-intro-row">
+                  <div>
+                    <h3 className="tab-heading">Appearance & Theme</h3>
+                    <p className="tab-subheading">
+                      Customize your workspace appearance. Light mode support is coming soon.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="profile-theme-card">
+                  <div className="profile-theme-info">
+                    <div className="profile-theme-icon">
+                      {selectedTheme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
+                    </div>
+                    <div>
+                      <div className="profile-theme-title-row">
+                        <span className="action-row-title">
+                          {selectedTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}
+                        </span>
+                        <span className="profile-theme-badge">UI Preview</span>
+                      </div>
+                      <span className="action-row-desc">
+                        Toggle between Dark and Light appearance (actual theme switching coming soon)
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={selectedTheme === 'dark'}
+                    aria-label="Toggle Dark and Light theme"
+                    className={`profile-theme-toggle ${selectedTheme === 'dark' ? 'is-dark' : 'is-light'}`}
+                    onClick={() =>
+                      setSelectedTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+                    }
+                  >
+                    <span className="profile-theme-toggle-thumb" />
+                  </button>
+                </div>
               </div>
             )}
 

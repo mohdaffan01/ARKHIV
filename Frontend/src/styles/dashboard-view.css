@@ -203,8 +203,8 @@
 }
 
 .stat-card {
-  background: linear-gradient(145deg, var(--bg-surface-2) 0%, var(--bg-surface-1) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.2) 0%, rgba(var(--accent-rgb), 0.1) 100%), var(--bg-card);
+  border: 1px solid rgba(var(--accent-rgb), 0.36);
   border-radius: 16px;
   padding: 1.25rem 1.35rem;
   display: flex;
@@ -212,15 +212,15 @@
   justify-content: space-between;
   gap: 1rem;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow-card);
   position: relative;
   overflow: hidden;
 }
 
 .stat-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(var(--accent-rgb), 0.3);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-color: rgba(var(--accent-rgb), 0.58);
+  box-shadow: var(--shadow-card), 0 0 20px rgba(var(--accent-rgb), 0.15);
 }
 
 .stat-card-top {
@@ -457,8 +457,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1.35rem;
-  background: rgba(0, 0, 0, 0.2);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.26) 0%, rgba(var(--accent-rgb), 0.14) 100%), #334a43;
+  border-top: 1px solid rgba(var(--accent-rgb), 0.28);
 }
 
 .subject-docs-count {
@@ -466,7 +466,7 @@
   align-items: center;
   gap: 0.35rem;
   font-size: 0.75rem;
-  color: var(--text-dim);
+  color: #d1d5db;
   font-weight: 500;
 }
 
@@ -474,9 +474,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(var(--accent-rgb), 0.12);
-  border: 1px solid rgba(var(--accent-rgb), 0.32);
-  color: var(--accent-green);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--accent-green-hover);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.2px;
@@ -484,14 +484,14 @@
   border-radius: 20px;
   cursor: pointer;
   transition: all 0.22s ease;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
 .btn-study-ai:hover {
-  background: var(--accent-green);
-  color: #ffffff;
-  border-color: var(--accent-green);
-  box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.4);
+  background: #ffffff;
+  color: var(--accent-green-hover);
+  border-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
   transform: translateY(-1px);
 }
 
@@ -871,8 +871,8 @@
 
 .progress-hero-card,
 .subject-wise-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.11) 0%, rgba(var(--accent-rgb), 0.04) 100%), var(--bg-card);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: 16px;
   padding: 1.35rem 1.5rem;
   display: flex;
@@ -887,8 +887,8 @@
 .progress-hero-card:hover,
 .subject-wise-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(var(--accent-rgb), 0.4);
-  box-shadow: var(--shadow-card);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  box-shadow: var(--shadow-card), 0 0 20px rgba(var(--accent-rgb), 0.12);
 }
 
 .progress-card-header {
@@ -928,9 +928,9 @@
 
 .subject-count-tag {
   font-size: 0.78rem;
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: var(--accent-green);
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-sm);
   font-weight: 500;
@@ -3129,4 +3129,139 @@
   .profile-theme-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Global Vault Color Picker (SubjectDetailModal Header)
+   ========================================================================== */
+.vault-color-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.25rem;
+}
+
+.btn-vault-color-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 26px;
+  padding: 0 0.6rem;
+  border-radius: 6px;
+  background: var(--bg-hover-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-vault-color-trigger:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-main);
+  border-color: rgba(var(--accent-rgb), 0.5);
+}
+
+.vault-color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-block;
+}
+
+.vault-color-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  min-width: 210px;
+  padding: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.vault-color-popover-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.vault-color-presets {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vault-color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.vault-color-swatch:hover {
+  transform: scale(1.08);
+}
+
+.vault-color-swatch.active {
+  border-color: var(--text-heading);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.35);
+}
+
+.vault-color-custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.vault-color-custom-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.vault-color-native-input {
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.btn-vault-color-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-2);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-vault-color-reset:hover {
+  color: var(--text-main);
+  background: var(--bg-card-hover);
 }

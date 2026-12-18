@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Database,
   Cpu,
@@ -6,8 +6,13 @@ import {
   Layers,
   Boxes,
   BookOpen,
-  FileText
+  FileText,
 } from 'lucide-react';
+import {
+  getGlobalVaultColor,
+  VAULT_COLOR_EVENT,
+  hexToRgbString,
+} from '../../utils/vaultColor';
 
 const getSubjectIcon = (name = '') => {
   const lower = name.toLowerCase();
@@ -24,6 +29,16 @@ const SubjectCard = ({
   onOpenSubject,
   onStudyWithAI,
 }) => {
+  const [globalVaultColor, setGlobalVaultColorState] = useState(getGlobalVaultColor);
+
+  useEffect(() => {
+    const handleColorChange = (e) => {
+      setGlobalVaultColorState(e.detail || getGlobalVaultColor());
+    };
+    window.addEventListener(VAULT_COLOR_EVENT, handleColorChange);
+    return () => window.removeEventListener(VAULT_COLOR_EVENT, handleColorChange);
+  }, []);
+
   const topics = subject.topics || [];
   let total = 0;
   let completedCount = 0;
@@ -39,6 +54,20 @@ const SubjectCard = ({
   const progressPercent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
   const docCount = subject.documentCount || 0;
 
+  const activeColor = globalVaultColor || subject.color || '#10a37f';
+  const customRgb = globalVaultColor ? hexToRgbString(globalVaultColor) : null;
+
+  const actionBarStyle = customRgb
+    ? {
+        background: `linear-gradient(135deg, rgba(${customRgb}, 0.72) 0%, rgba(${customRgb}, 0.52) 100%), #0d1211`,
+        borderTopColor: `rgba(${customRgb}, 0.5)`,
+      }
+    : undefined;
+
+  const studyBtnStyle = globalVaultColor
+    ? { color: globalVaultColor }
+    : undefined;
+
   return (
     <div
       className="subject-card"
@@ -51,8 +80,8 @@ const SubjectCard = ({
           <div
             className="subject-icon-badge"
             style={{
-              backgroundColor: `${subject.color || '#10a37f'}20`,
-              color: subject.color || '#10a37f',
+              backgroundColor: `${activeColor}20`,
+              color: activeColor,
             }}
           >
             {getSubjectIcon(subject.name)}
@@ -62,7 +91,10 @@ const SubjectCard = ({
 
         <div className="subject-card-meta">
           <div className="subject-progress-stats">
-            <span className="subject-progress-percent">
+            <span
+              className="subject-progress-percent"
+              style={globalVaultColor ? { color: globalVaultColor } : undefined}
+            >
               {progressPercent}%
             </span>
             <span className="subject-topics-count">
@@ -78,13 +110,13 @@ const SubjectCard = ({
           className="subject-progress-bar"
           style={{
             width: `${progressPercent}%`,
-            backgroundColor: subject.color || '#10a37f',
+            backgroundColor: activeColor,
           }}
         />
       </div>
 
       {/* Action Bar: Document Count & Study with AI Button */}
-      <div className="subject-card-action-bar">
+      <div className="subject-card-action-bar" style={actionBarStyle}>
         <span className="subject-docs-count">
           <FileText size={13} />
           <span>{docCount} {docCount === 1 ? 'doc' : 'docs'}</span>
@@ -93,6 +125,7 @@ const SubjectCard = ({
         <button
           type="button"
           className="btn-study-ai"
+          style={studyBtnStyle}
           onClick={(e) => {
             e.stopPropagation();
             if (onStudyWithAI) onStudyWithAI(subject.name);

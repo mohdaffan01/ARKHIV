@@ -28,9 +28,9 @@ export const THEMES = [
   {
     id: 'reference-light',
     label: 'Reference Light',
-    description: 'Warm parchment with Warm Orange',
+    description: 'Gallery gray, charcoal & slate ink',
     isDark: false,
-    swatches: ['#EFEAE0', '#FAF7EF', '#ED7D2D'],
+    swatches: ['#F2F3F5', '#CBCBCB', '#6D8196'],
   },
 ];
 

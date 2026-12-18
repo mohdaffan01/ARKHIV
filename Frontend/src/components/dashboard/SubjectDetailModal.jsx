@@ -17,8 +17,16 @@ import {
   Loader2,
   Pencil,
   Layers,
-  HelpCircle
+  HelpCircle,
+  Palette,
+  RotateCcw
 } from 'lucide-react';
+import {
+  VAULT_PRESET_COLORS,
+  VAULT_COLOR_EVENT,
+  getGlobalVaultColor,
+  setGlobalVaultColor,
+} from '../../utils/vaultColor';
 
 const SubjectDetailModal = ({
   subject,
@@ -47,6 +55,16 @@ const SubjectDetailModal = ({
   const [isEditingName, setIsEditingName] = useState(false);
   const [editedSubjectName, setEditedSubjectName] = useState(subject ? subject.name : '');
   const [isSavingName, setIsSavingName] = useState(false);
+  const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+  const [globalVaultColor, setGlobalVaultColorState] = useState(getGlobalVaultColor);
+
+  React.useEffect(() => {
+    const handleColorChange = (e) => {
+      setGlobalVaultColorState(e.detail || getGlobalVaultColor());
+    };
+    window.addEventListener(VAULT_COLOR_EVENT, handleColorChange);
+    return () => window.removeEventListener(VAULT_COLOR_EVENT, handleColorChange);
+  }, []);
 
   // Sync editedSubjectName when subject changes
   React.useEffect(() => {
@@ -313,8 +331,8 @@ const SubjectDetailModal = ({
               <div
                 className="main-subject-icon-box"
                 style={{
-                  backgroundColor: `${subject.color || '#10a37f'}25`,
-                  color: subject.color || '#10a37f',
+                  backgroundColor: `${globalVaultColor || subject.color || '#10a37f'}25`,
+                  color: globalVaultColor || subject.color || '#10a37f',
                 }}
               >
                 <BookOpen size={20} />
@@ -367,10 +385,79 @@ const SubjectDetailModal = ({
                     >
                       <Pencil size={13} />
                     </button>
+
+                    <div className="vault-color-control">
+                      <button
+                        type="button"
+                        className="btn-vault-color-trigger"
+                        onClick={() => setIsColorPickerOpen((prev) => !prev)}
+                        title="Change global Vault Color"
+                      >
+                        <Palette size={13} />
+                        <span>Vault Color</span>
+                        <span
+                          className="vault-color-dot"
+                          style={{ backgroundColor: globalVaultColor || subject.color || 'var(--accent-green)' }}
+                        />
+                      </button>
+
+                      {isColorPickerOpen && (
+                        <div className="vault-color-popover" onClick={(e) => e.stopPropagation()}>
+                          <div className="vault-color-popover-title">Vault Color (All Themes)</div>
+                          <div className="vault-color-presets">
+                            {VAULT_PRESET_COLORS.map((preset) => {
+                              const isActive =
+                                (globalVaultColor || '').toLowerCase() === preset.hex.toLowerCase();
+                              return (
+                                <button
+                                  key={preset.hex}
+                                  type="button"
+                                  className={`vault-color-swatch ${isActive ? 'active' : ''}`}
+                                  style={{ backgroundColor: preset.hex }}
+                                  title={preset.name}
+                                  onClick={() => {
+                                    setGlobalVaultColor(preset.hex);
+                                    setIsColorPickerOpen(false);
+                                  }}
+                                />
+                              );
+                            })}
+                          </div>
+                          <div className="vault-color-custom-row">
+                            <label className="vault-color-custom-label">
+                              <span>Custom</span>
+                              <input
+                                type="color"
+                                value={globalVaultColor || subject.color || '#10a37f'}
+                                onChange={(e) => setGlobalVaultColor(e.target.value)}
+                                className="vault-color-native-input"
+                              />
+                            </label>
+                            {globalVaultColor && (
+                              <button
+                                type="button"
+                                className="btn-vault-color-reset"
+                                onClick={() => {
+                                  setGlobalVaultColor(null);
+                                  setIsColorPickerOpen(false);
+                                }}
+                                title="Reset to theme default"
+                              >
+                                <RotateCcw size={12} />
+                                <span>Reset</span>
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
                 <div className="subject-stat-line">
-                  <span className="stat-highlight" style={{ color: subject.color || '#10a37f' }}>
+                  <span
+                    className="stat-highlight"
+                    style={{ color: globalVaultColor || subject.color || 'var(--accent-green)' }}
+                  >
                     {progressPercent}% Completed
                   </span>
                   <span className="stat-dot">•</span>

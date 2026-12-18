@@ -1,47 +1,62 @@
 /* ==========================================================================
-   Theme: Reference Light (Warm Parchment — Warm Orange Accent)
+   Theme: Reference Light (Ink Wash Gallery — Cool Gray, Charcoal & Slate)
    ========================================================================== */
 [data-theme='reference-light'] {
   color-scheme: light;
 
   /* Backgrounds */
-  --bg-dark: #efeae0;
-  --bg-dark-sidebar: #faf7ef;
-  --bg-card: #fffaf2;
-  --bg-card-hover: #f3efe6;
-  --bg-input: #f3efe6;
-  --dropdown-bg: #faf7ef;
-  --dropdown-option-bg: #f3efe6;
+  --bg-dark: #f2f3f5;
+  --bg-dark-sidebar: #fafafa;
+  --bg-card: #ffffff;
+  --bg-card-hover: #eaecf0;
+  --bg-input: #eef0f3;
+  --dropdown-bg: #ffffff;
+  --dropdown-option-bg: #f4f5f6;
 
   /* Extended Surface Tokens */
-  --bg-surface-1: #faf7ef;
-  --bg-surface-2: #fffaf2;
-  --bg-surface-3: #f3efe6;
-  --bg-surface-hover: #e8e2d5;
-  --bg-hover-subtle: rgba(28, 27, 24, 0.05);
-  --backdrop-overlay: rgba(23, 22, 20, 0.45);
+  --bg-surface-1: #f4f5f6;
+  --bg-surface-2: #ffffff;
+  --bg-surface-3: #eaecf0;
+  --bg-surface-hover: #dfe3e8;
+  --bg-hover-subtle: rgba(74, 74, 74, 0.06);
+  --backdrop-overlay: rgba(31, 36, 43, 0.45);
 
-  /* Accent: Warm Orange (aliased to --accent-green for backward compatibility) */
-  --accent-primary: #ed7d2d;
-  --accent-hover: #d96d24;
-  --accent-light: rgba(237, 125, 45, 0.12);
-  --accent-green: #ed7d2d;
-  --accent-green-hover: #d96d24;
-  --accent-green-light: rgba(237, 125, 45, 0.12);
-  --accent-rgb: 237, 125, 45;
+  /* Accent: Slate Ink (#4E6378, aliased to --accent-green for compatibility) */
+  --accent-primary: #4e6378;
+  --accent-hover: #3c4f63;
+  --accent-light: rgba(78, 99, 120, 0.14);
+  --accent-green: #4e6378;
+  --accent-green-hover: #3c4f63;
+  --accent-green-light: rgba(78, 99, 120, 0.14);
+  --accent-rgb: 78, 99, 120;
 
   /* Text */
-  --text-main: #1c1b18;
-  --text-muted: #77736a;
-  --text-dim: #999287;
-  --text-heading: #171614;
+  --text-main: #252930;
+  --text-muted: #3d434d;
+  --text-dim: #5c636e;
+  --text-heading: #14171c;
 
   /* Borders */
-  --border-color: #ddd6c9;
-  --border-subtle: #ddd6c9;
-  --border-focus: #ed7d2d;
+  --border-color: #cbcbcb;
+  --border-subtle: #dce0e5;
+  --border-focus: #6d8196;
 
   /* Shadows & Scrollbar */
-  --shadow-card: 0 10px 30px rgba(28, 27, 24, 0.08);
-  --scrollbar-thumb: rgba(28, 27, 24, 0.2);
+  --shadow-card: 0 6px 20px rgba(31, 36, 43, 0.06);
+  --scrollbar-thumb: rgba(74, 74, 74, 0.22);
+}
+
+[data-theme='reference-light'] .brand-logo-icon,
+[data-theme='reference-light'] .welcome-icon,
+[data-theme='reference-light'] .splash-logo-box,
+[data-theme='reference-light'] .logo-icon {
+  background: #1f242b;
+  border-color: #1f242b;
+}
+
+[data-theme='reference-light'] .brand-logo-icon img,
+[data-theme='reference-light'] .welcome-icon img,
+[data-theme='reference-light'] .splash-logo-box img,
+[data-theme='reference-light'] .logo-icon img {
+  filter: brightness(0) invert(1);
 }

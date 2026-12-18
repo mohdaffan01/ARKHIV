@@ -116,8 +116,8 @@
 }
 
 .notes-stat-card {
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.065);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 1.15rem 1.25rem;
   display: flex;
@@ -127,7 +127,7 @@
 }
 
 .notes-stat-card:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-surface-2);
   border-color: rgba(255, 255, 255, 0.12);
   transform: translateY(-1px);
 }
@@ -204,8 +204,8 @@
 
 .notes-search-input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 0.75rem 1rem 0.75rem 2.6rem;
   color: var(--text-main);
@@ -217,7 +217,7 @@
 
 .notes-search-input:focus {
   border-color: rgba(var(--accent-rgb), 0.55);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-surface-2);
   box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.18);
 }
 
@@ -240,8 +240,8 @@
 }
 
 .notes-pill-btn {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
   color: var(--text-muted);
   padding: 0.4rem 0.85rem;
   border-radius: 20px;
@@ -253,7 +253,7 @@
 }
 
 .notes-pill-btn:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--bg-surface-3);
   color: var(--text-main);
   border-color: rgba(255, 255, 255, 0.16);
 }
@@ -274,8 +274,8 @@
 }
 
 .note-item-card {
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 1.25rem;
   display: flex;
@@ -288,7 +288,7 @@
 }
 
 .note-item-card:hover {
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--bg-surface-2);
   border-color: rgba(var(--accent-rgb), 0.35);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(var(--accent-rgb), 0.1);
@@ -335,8 +335,8 @@
   color: var(--text-muted);
   padding: 0.2rem 0.5rem;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
 }
 
 .note-card-body {
@@ -349,8 +349,8 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -401,7 +401,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding-top: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .note-card-actions-left {
@@ -424,13 +424,13 @@
 }
 
 .btn-note-action.preview {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-surface-2);
   color: var(--text-main);
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-color);
 }
 
 .btn-note-action.preview:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-3);
   color: var(--text-main);
   border-color: rgba(255, 255, 255, 0.16);
 }
@@ -475,7 +475,7 @@
   justify-content: center;
   text-align: center;
   padding: 4rem 1.5rem;
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--bg-surface-2);
   border: 1px dashed rgba(255, 255, 255, 0.1);
   border-radius: 18px;
   gap: 0.85rem;

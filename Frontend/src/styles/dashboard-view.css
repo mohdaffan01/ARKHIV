@@ -871,8 +871,8 @@
 
 .progress-hero-card,
 .subject-wise-card {
-  background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.11) 0%, rgba(var(--accent-rgb), 0.04) 100%), var(--bg-card);
-  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0.04) 100%), var(--bg-card);
+  border: 1px solid rgba(59, 130, 246, 0.34);
   border-radius: 16px;
   padding: 1.35rem 1.5rem;
   display: flex;
@@ -887,8 +887,8 @@
 .progress-hero-card:hover,
 .subject-wise-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(var(--accent-rgb), 0.5);
-  box-shadow: var(--shadow-card), 0 0 20px rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(59, 130, 246, 0.58);
+  box-shadow: var(--shadow-card), 0 0 22px rgba(59, 130, 246, 0.16);
 }
 
 .progress-card-header {

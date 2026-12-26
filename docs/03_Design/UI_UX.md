@@ -163,7 +163,7 @@
   - Overall Learning Progress % with visual progress indicator.
   - Uploaded Documents count.
 - **Learning Progress Distribution ([LearningProgressSection.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/LearningProgressSection.jsx))**:
-  - Horizontal multi-colored progress bar depicting proportional completion across subjects.
+  - Blue-tinted summary cards (`.progress-hero-card` and `.subject-wise-card`, `#3b82f6` gradient tint and border over `var(--bg-card)`) with radial completion ring and subject-wise progress bars.
   - Subject breakdown legend with completion percentages.
 - **Recent Activity Section ([RecentActivitySection.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/RecentActivitySection.jsx))**:
   - Chronological activity timeline with event type icons (`CheckCircle2`, `BookOpen`, `UploadCloud`).

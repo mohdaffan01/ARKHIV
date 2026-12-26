@@ -21,9 +21,9 @@ export const THEMES = [
   {
     id: 'reference-dark',
     label: 'Reference Dark',
-    description: 'Charcoal dark with Warm Brown',
+    description: 'Clean slate-navy monochrome workspace',
     isDark: true,
-    swatches: ['#111315', '#161A1E', '#B07D56'],
+    swatches: ['#191C22', '#22262E', '#6B8EB5'],
   },
   {
     id: 'reference-light',

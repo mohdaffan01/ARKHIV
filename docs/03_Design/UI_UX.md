@@ -10,6 +10,7 @@
   - **Primary Accent**: Neon violet/indigo gradient highlights (`#6366f1`, `#4f46e5`, `#818cf8`).
   - **Text Colors**: Primary crisp white (`#f8fafc`), secondary muted gray (`#94a3b8`), dim footnote gray (`#64748b`).
   - **Status Accents**: Success green (`#10b981`), Error red (`#ef4444`), Warning amber (`#f59e0b`), Info blue (`#3b82f6`).
+  - **Secondary Dark (`reference-dark`)**: Clean cool slate-navy monochrome workspace (`#191c22` canvas, `#22262e` sidebar/cards, `#313744` borders, `#6b8eb5` cool steel accent, monochrome white logo) with full Dashboard card & backdrop overrides.
 - **Typography**: Clean sans-serif system font stack with high readability contrast.
 - **Visual Effects**: Subtle glassmorphism, dotted background pattern (`.dotted-background`), soft drop-shadows, rounded corners (`8px` to `16px`), and smooth transition hover effects.
 

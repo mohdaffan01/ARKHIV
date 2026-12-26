@@ -5,7 +5,7 @@ trigger: always_on
 # Project Rules & Architectural Principles
 
 ## 1. Purpose & Core Mandate
-This file defines the overarching rules, architectural principles, and development restrictions that every AI agent and contributor must follow when working on **AI-KMS (AI Knowledge Management System)**.
+This file defines the overarching rules, architectural principles, and development restrictions that every AI agent and contributor must follow when working on **ARKHIV (AI Knowledge Management System)**.
 
 The documentation inside `docs/` is the authoritative primary source of truth for the project. No agent or developer may make architectural or implementation changes based on assumptions or isolated code inspection.
 
@@ -20,10 +20,11 @@ The documentation inside `docs/` is the authoritative primary source of truth fo
 > 3. Start by reading [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) to understand the current implementation state.
 > 4. Based on the documentation, identify **EXACTLY** which component, route, controller, service, or model file is responsible for the task.
 > 5. Read **ONLY** those specific, targeted files.
-> 6. Formulate and implement the minimal required change.
-> 7. **EVERY SINGLE TIME a change is made, IMMEDIATELY update the relevant `docs/` files** (especially [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) and related technical docs) so documentation stays 100% accurate.
-> 8. **Resolved Issues Cleanup**: In [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) under "Known Issues & Technical Debt", when an issue is resolved, **completely remove/delete it from the list** instead of retaining it marked as "Resolved".
-> 9. This protocol is permanent and must be followed on every single task without reminders.
+> 6. **ALWAYS apply the [`full-stack-quality`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/skills/full-stack-quality/SKILL.md) skill** (loading only the relevant `references/*.md` file for the task) whenever designing, reviewing, or modifying code, schemas, APIs, UI, tests, or docs.
+> 7. Formulate and implement the minimal required change.
+> 8. **EVERY SINGLE TIME a change is made, IMMEDIATELY update the relevant `docs/` files** (especially [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) and related technical docs) so documentation stays 100% accurate.
+> 9. **Resolved Issues Cleanup**: In [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) under "Known Issues & Technical Debt", when an issue is resolved, **completely remove/delete it from the list** instead of retaining it marked as "Resolved".
+> 10. This protocol is permanent and must be followed on every single task without reminders.
 
 ---
 

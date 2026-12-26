@@ -7,9 +7,10 @@ Welcome to the **ARKHIV (AI Knowledge Management System)** repository. This docu
 > 1. **DO NOT scan or read the entire codebase blindly.** Grepping or reading files indiscriminately is strictly prohibited.
 > 2. **ALWAYS read documentation first** before touching any code. Start with [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md).
 > 3. Based on the documentation, identify the specific component, route, controller, or model file responsible for your task and inspect **ONLY** those files.
-> 4. Make minimal, surgical changes adhering to existing patterns.
-> 5. **Update documentation IMMEDIATELY every single time** you make a change.
-> 6. **Clean Technical Debt**: When a known issue is resolved, completely delete it from [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) instead of keeping it marked as "Resolved".
+> 4. **ALWAYS read and apply the [`full-stack-quality`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/skills/full-stack-quality/SKILL.md) skill** (and only the relevant `references/*.md` file) whenever making any code, schema, API, UI, security, testing, or documentation change.
+> 5. Make minimal, surgical changes adhering to existing patterns.
+> 6. **Update documentation IMMEDIATELY every single time** you make a change.
+> 7. **Clean Technical Debt**: When a known issue is resolved, completely delete it from [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) instead of keeping it marked as "Resolved".
 
 ---
 

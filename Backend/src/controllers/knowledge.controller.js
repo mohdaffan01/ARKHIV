@@ -4,7 +4,8 @@ import { cleanText } from '../services/textCleaner.js';
 import { generateEmbedding } from '../services/embeddingService.js';
 import { searchVectors, deleteVectorsByDocument } from '../services/chromaService.js';
 import { extractOfficeDocumentText } from '../services/officeExtractor.js';
-import { resolveGeminiApiKey } from '../utils/apiKeyCrypto.js';
+import { resolveUserAiConfig } from '../utils/apiKeyCrypto.js';
+import { generateWithProvider } from '../services/aiProvider.service.js';
 import path from 'path';
 import fs from 'fs';
 
@@ -380,7 +381,7 @@ export const queryRagChat = async (req, res) => {
   try {
     const { message, documentId, subject } = req.body;
     const userId = req.user._id || req.user.id;
-    const geminiApiKey = await resolveGeminiApiKey(userId);
+    const aiConfig = await resolveUserAiConfig(userId);
 
     if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({
@@ -453,9 +454,14 @@ export const queryRagChat = async (req, res) => {
 
       const docText = await getDocumentTextCached(docToSummarize);
       if (docText) {
-        if (geminiApiKey) {
+        if (aiConfig.apiKey) {
           const geminiPrompt = `You are an expert AI Study Assistant and Tutor. Provide a comprehensive, beautifully structured summary (with clear headings, bold key concepts, and bullet points) of the following study document.\n\nDOCUMENT ("${docToSummarize.title}" - Subject: ${docToSummarize.subject || 'General'}):\n${docText.substring(0, 80000)}`;
-          const gAnswer = await callGemini(geminiPrompt, geminiApiKey, process.env.MODEL_SUMMARIZATION || 'gemini-3.5-flash-lite');
+          const gAnswer = await generateWithProvider({
+            provider: aiConfig.provider,
+            apiKey: aiConfig.apiKey,
+            prompt: geminiPrompt,
+            task: 'summary',
+          });
           if (gAnswer) {
             return res.status(200).json({
               success: true,
@@ -503,7 +509,7 @@ export const queryRagChat = async (req, res) => {
         })
         .join('\n\n');
 
-      if (geminiApiKey) {
+      if (aiConfig.apiKey) {
         const geminiPrompt = `You are an expert AI Study Tutor. Answer the user's question clearly, concisely, and accurately using the document context below.
 If context comes from different documents, clearly attribute the concepts to their respective source documents.
 
@@ -518,7 +524,12 @@ ${contextTexts}
 USER QUESTION:
 ${userQuery}`;
 
-        const gAnswer = await callGemini(geminiPrompt, geminiApiKey, process.env.MODEL_CHAT || 'gemini-3.5-flash-lite');
+        const gAnswer = await generateWithProvider({
+          provider: aiConfig.provider,
+          apiKey: aiConfig.apiKey,
+          prompt: geminiPrompt,
+          task: 'chat',
+        });
         if (gAnswer) {
           return res.status(200).json({
             success: true,
@@ -615,8 +626,8 @@ ${userQuery}`;
       })
       .join('\n\n');
 
-    // Attempt Gemini API with multi-document context
-    if (geminiApiKey) {
+    // Attempt configured AI provider (Gemini / Groq / OpenRouter) with multi-document context
+    if (aiConfig.apiKey) {
       const geminiPrompt = `You are an expert AI Study Tutor. Answer the user's question clearly, concisely, and accurately based on the document context provided below.
 The student has multiple study documents uploaded in their workspace. The relevant document(s) matching their question have been identified and provided below.
 
@@ -632,7 +643,12 @@ ${contextSections.substring(0, 35000)}
 USER QUESTION:
 ${userQuery}`;
 
-      const gAnswer = await callGemini(geminiPrompt, geminiApiKey, process.env.MODEL_CHAT || 'gemini-3.5-flash-lite');
+      const gAnswer = await generateWithProvider({
+        provider: aiConfig.provider,
+        apiKey: aiConfig.apiKey,
+        prompt: geminiPrompt,
+        task: 'chat',
+      });
       if (gAnswer) {
         return res.status(200).json({
           success: true,

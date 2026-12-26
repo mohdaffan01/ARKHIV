@@ -6,7 +6,8 @@ import { progressRepository } from '../repositories/progress.repository.js';
 import { extractTextFromPdf } from '../services/documentProcessor.js';
 import { cleanText } from '../services/textCleaner.js';
 import { getExistingFilePath } from './knowledge.controller.js';
-import { resolveGeminiApiKey } from '../utils/apiKeyCrypto.js';
+import { resolveUserAiConfig } from '../utils/apiKeyCrypto.js';
+import { generateWithProvider } from '../services/aiProvider.service.js';
 
 /**
  * Helper: Call Google Gemini API with fallback models
@@ -315,11 +316,11 @@ export const generateFlashcards = async (req, res) => {
       }
     }
 
-    // 3. Generate flashcards with Gemini or intelligent heuristic fallback
-    const geminiApiKey = await resolveGeminiApiKey(req.user?._id || req.user?.id);
+    // 3. Generate flashcards with configured AI provider or intelligent heuristic fallback
+    const aiConfig = await resolveUserAiConfig(req.user?._id || req.user?.id);
     let generatedCards = null;
 
-    if (geminiApiKey) {
+    if (aiConfig.apiKey) {
       const prompt = `You are an expert university professor and exam preparation assistant.
 Create exactly ${cardCount} high-yield study flashcards for the academic subject "${targetSubject}".
 
@@ -353,7 +354,12 @@ Respond ONLY with a valid JSON array of objects without markdown formatting or s
   }
 ]`;
 
-      const aiResponse = await callGemini(prompt, geminiApiKey);
+      const aiResponse = await generateWithProvider({
+        provider: aiConfig.provider,
+        apiKey: aiConfig.apiKey,
+        prompt,
+        task: 'flashcards',
+      });
       if (aiResponse) {
         generatedCards = parseAiJsonArray(aiResponse);
       }

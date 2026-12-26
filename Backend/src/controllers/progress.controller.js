@@ -7,7 +7,7 @@ import Quiz from '../models/quiz.model.js';
 import { extractTopicsFromDocument } from '../services/topicExtractor.service.js';
 import { clearDocumentCache } from './knowledge.controller.js';
 import { deleteVectorsByDocument } from '../services/chromaService.js';
-import { resolveGeminiApiKey } from '../utils/apiKeyCrypto.js';
+import { resolveUserAiConfig } from '../utils/apiKeyCrypto.js';
 
 // Empty default subjects array: subjects are generated dynamically from uploaded documents or user creation
 export const DEFAULT_CS_SUBJECTS = [];
@@ -127,10 +127,10 @@ export const getDashboardData = async (req, res) => {
         }
 
         // First-time extraction (or forced refresh): extract hierarchical topics from files
-        const geminiApiKey = await resolveGeminiApiKey(req.user?._id || req.user?.id);
+        const aiConfig = await resolveUserAiConfig(req.user?._id || req.user?.id);
         const hierarchicalChapters = [];
         for (const doc of matchingDocs) {
-          const extracted = await extractTopicsFromDocument(doc, geminiApiKey);
+          const extracted = await extractTopicsFromDocument(doc, aiConfig);
           hierarchicalChapters.push(...extracted);
         }
 

@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import mongoose from 'mongoose';
 import { userRepository } from '../repositories/user.repository.js';
+import { detectProviderFromKey } from '../services/aiProvider.service.js';
 
 const ALGORITHM = 'aes-256-gcm';
 const IV_LENGTH = 12;
@@ -65,21 +66,37 @@ export const maskApiKey = (plainKey) => {
 };
 
 /**
- * Resolve the Gemini API key for a given user:
- * uses the user's decrypted custom key when configured,
- * otherwise falls back to process.env.GEMINI_API_KEY.
+ * Resolve the active AI provider + API key for a given user.
+ * Uses the user's decrypted custom key & detected provider when configured,
+ * otherwise falls back to process.env.GEMINI_API_KEY ('gemini').
+ * @returns {Promise<{ provider: 'gemini'|'groq'|'openrouter', apiKey: string, isCustom: boolean }>}
  */
-export const resolveGeminiApiKey = async (userId) => {
+export const resolveUserAiConfig = async (userId) => {
   if (userId && mongoose.connection?.readyState === 1) {
     try {
       const user = await userRepository.findByIdWithGeminiKey(userId);
       if (user?.geminiApiKey) {
         const decrypted = decryptApiKey(user.geminiApiKey);
-        if (decrypted) return decrypted;
+        if (decrypted) {
+          const provider = user.apiKeyProvider || detectProviderFromKey(decrypted) || 'gemini';
+          return { provider, apiKey: decrypted, isCustom: true };
+        }
       }
     } catch {
       // Fall back silently to server key without logging secret details
     }
   }
-  return process.env.GEMINI_API_KEY || '';
+  return {
+    provider: 'gemini',
+    apiKey: process.env.GEMINI_API_KEY || '',
+    isCustom: false,
+  };
+};
+
+/**
+ * Backward-compatible helper returning only the resolved API key string.
+ */
+export const resolveGeminiApiKey = async (userId) => {
+  const config = await resolveUserAiConfig(userId);
+  return config.apiKey;
 };

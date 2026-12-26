@@ -3,6 +3,7 @@ import generateToken from '../utils/generateToken.js';
 import crypto from 'crypto';
 import sendEmail from '../utils/sendEmail.js';
 import { encryptApiKey, maskApiKey } from '../utils/apiKeyCrypto.js';
+import { detectProviderFromKey, getProviderLabel } from '../services/aiProvider.service.js';
 
 // @desc    Register a new user
 // @route   POST /api/auth/register
@@ -533,7 +534,7 @@ export const googleAuth = async (req, res, next) => {
   }
 };
 
-// @desc    Get masked Gemini API key status for current user
+// @desc    Get masked AI API key status for current user
 // @route   GET /api/users/api-key
 // @access  Private
 export const getApiKeyStatus = async (req, res, next) => {
@@ -545,10 +546,13 @@ export const getApiKeyStatus = async (req, res, next) => {
     }
 
     const hasCustomKey = Boolean(user.geminiApiKeyHint);
+    const provider = hasCustomKey ? (user.apiKeyProvider || 'gemini') : null;
     return res.status(200).json({
       success: true,
       hasCustomKey,
       maskedKey: user.geminiApiKeyHint || null,
+      provider,
+      providerLabel: provider ? getProviderLabel(provider) : null,
       serverKeyAvailable: Boolean(process.env.GEMINI_API_KEY),
     });
   } catch (error) {
@@ -556,22 +560,35 @@ export const getApiKeyStatus = async (req, res, next) => {
   }
 };
 
-// @desc    Save or update user's personal Gemini API key (encrypted at rest)
+// @desc    Save or update user's personal AI API key (auto-detects Gemini / Groq / OpenRouter)
 // @route   PUT /api/users/api-key
 // @access  Private
 export const updateApiKey = async (req, res, next) => {
   try {
-    const { geminiApiKey } = req.body;
+    const rawKey = req.body?.apiKey ?? req.body?.geminiApiKey;
 
-    if (!geminiApiKey || typeof geminiApiKey !== 'string') {
+    if (!rawKey || typeof rawKey !== 'string') {
       res.status(400);
-      throw new Error('Please provide a valid Gemini API key.');
+      throw new Error('Please provide a valid API key.');
     }
 
-    const cleanKey = geminiApiKey.trim();
-    if (cleanKey.length < 20 || cleanKey.length > 256 || /\s/.test(cleanKey)) {
+    const cleanKey = rawKey.trim();
+    if (cleanKey.length < 6 || cleanKey.length > 256 || /\s/.test(cleanKey)) {
       res.status(400);
-      throw new Error('Invalid API key format. Key must be 20–256 characters with no spaces.');
+      throw new Error('Invalid API key format. Must have no spaces (20–256 chars for cloud keys, or "ollama" for local LLM).');
+    }
+
+    const detectedProvider = detectProviderFromKey(cleanKey);
+    if (!detectedProvider) {
+      res.status(400);
+      throw new Error(
+        'Unsupported API key format. Supported: Google Gemini (AIza...), Groq (gsk_...), OpenRouter (sk-or-...), Anthropic Claude (sk-ant-...), DeepSeek (sk- + 32 hex), OpenAI (sk-...), or Local Ollama (ollama / ollama:<model>).'
+      );
+    }
+
+    if (detectedProvider !== 'ollama' && cleanKey.length < 20) {
+      res.status(400);
+      throw new Error('Invalid API key format. Cloud API keys must be 20–256 characters with no spaces.');
     }
 
     const user = await userRepository.findByIdWithGeminiKey(req.user._id);
@@ -580,23 +597,27 @@ export const updateApiKey = async (req, res, next) => {
       throw new Error('User not found');
     }
 
-    const hint = maskApiKey(cleanKey);
+    const hint = detectedProvider === 'ollama' ? cleanKey : maskApiKey(cleanKey);
+    const providerLabel = getProviderLabel(detectedProvider);
     user.geminiApiKey = encryptApiKey(cleanKey);
     user.geminiApiKeyHint = hint;
+    user.apiKeyProvider = detectedProvider;
     await user.save();
 
     return res.status(200).json({
       success: true,
       hasCustomKey: true,
       maskedKey: hint,
-      message: 'Your Gemini API key has been encrypted and saved securely.',
+      provider: detectedProvider,
+      providerLabel,
+      message: `${providerLabel} configured and saved securely.`,
     });
   } catch (error) {
     next(error);
   }
 };
 
-// @desc    Remove user's custom Gemini API key (reverts to server default)
+// @desc    Remove user's custom AI API key (reverts to server default)
 // @route   DELETE /api/users/api-key
 // @access  Private
 export const deleteApiKey = async (req, res, next) => {
@@ -609,12 +630,15 @@ export const deleteApiKey = async (req, res, next) => {
 
     user.geminiApiKey = null;
     user.geminiApiKeyHint = null;
+    user.apiKeyProvider = null;
     await user.save();
 
     return res.status(200).json({
       success: true,
       hasCustomKey: false,
       maskedKey: null,
+      provider: null,
+      providerLabel: null,
       serverKeyAvailable: Boolean(process.env.GEMINI_API_KEY),
       message: 'Custom API key removed. Using default server key if configured.',
     });

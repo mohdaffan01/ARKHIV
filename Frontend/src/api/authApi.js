@@ -97,8 +97,8 @@ export const getApiKeyStatusApi = async () => {
   return response.data;
 };
 
-export const saveApiKeyApi = async (geminiApiKey) => {
-  const response = await authApi.put('/users/api-key', { geminiApiKey });
+export const saveApiKeyApi = async (apiKey) => {
+  const response = await authApi.put('/users/api-key', { apiKey });
   return response.data;
 };
 

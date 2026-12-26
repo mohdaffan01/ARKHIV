@@ -6,7 +6,8 @@ import { progressRepository } from '../repositories/progress.repository.js';
 import { extractTextFromPdf } from '../services/documentProcessor.js';
 import { cleanText } from '../services/textCleaner.js';
 import { getExistingFilePath } from './knowledge.controller.js';
-import { resolveGeminiApiKey } from '../utils/apiKeyCrypto.js';
+import { resolveUserAiConfig } from '../utils/apiKeyCrypto.js';
+import { generateWithProvider } from '../services/aiProvider.service.js';
 
 /**
  * Helper: Call Google Gemini API with fallback models
@@ -308,11 +309,11 @@ export const generateQuiz = async (req, res) => {
       }
     }
 
-    // 3. Generate questions with Gemini LLM or heuristic fallback
-    const geminiApiKey = await resolveGeminiApiKey(req.user?._id || req.user?.id);
+    // 3. Generate questions with configured AI provider or heuristic fallback
+    const aiConfig = await resolveUserAiConfig(req.user?._id || req.user?.id);
     let generatedQuestions = null;
 
-    if (geminiApiKey) {
+    if (aiConfig.apiKey) {
       const prompt = `You are a university exam professor creating an interactive Multiple Choice assessment quiz for students.
 Create exactly ${questionCount} multiple-choice questions (MCQs) for the subject "${targetSubject}".
 
@@ -349,7 +350,12 @@ Respond ONLY with a valid JSON array of objects without markdown formatting or c
   }
 ]`;
 
-      const aiResponse = await callGemini(prompt, geminiApiKey);
+      const aiResponse = await generateWithProvider({
+        provider: aiConfig.provider,
+        apiKey: aiConfig.apiKey,
+        prompt,
+        task: 'quiz',
+      });
       if (aiResponse) {
         generatedQuestions = parseAiQuizJson(aiResponse);
       }

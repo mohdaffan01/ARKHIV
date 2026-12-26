@@ -3,6 +3,7 @@ import path from 'path';
 import { PDFParse } from 'pdf-parse';
 import { extractOfficeDocumentText } from './officeExtractor.js';
 import { buildAiHeadingSnippet } from './headingExtractor.service.js';
+import { generateWithProvider, detectProviderFromKey } from './aiProvider.service.js';
 
 /**
  * Clean and normalize a topic or subtopic name string
@@ -221,7 +222,13 @@ export const extractHierarchicalTopicsFromRawText = (text, defaultTopic = '', do
  */
 export const extractHierarchicalTopicsWithAI = async (rawText, docTitle = '', subjectName = '', apiKeyOverride = null) => {
   try {
-    const apiKey = apiKeyOverride || process.env.GEMINI_API_KEY;
+    const isConfigObj = apiKeyOverride && typeof apiKeyOverride === 'object';
+    const apiKey = isConfigObj
+      ? apiKeyOverride.apiKey
+      : (apiKeyOverride || process.env.GEMINI_API_KEY);
+    const provider = isConfigObj
+      ? (apiKeyOverride.provider || detectProviderFromKey(apiKey) || 'gemini')
+      : (detectProviderFromKey(apiKey) || 'gemini');
     if (!apiKey || !rawText || rawText.trim().length < 50) return null;
 
     // Pre-filter candidate headings across the ENTIRE document locally (0 AI tokens)
@@ -254,50 +261,31 @@ STRICT RULES:
 DOCUMENT OUTLINE / TEXT:
 ${snippet}`;
 
-    const models = [
-      process.env.MODEL_TOPICS,
-      process.env.MODEL_SUMMARIZATION,
-      'gemini-3.5-flash-lite',
-      'gemini-flash-lite-latest',
-      'gemini-3.8-flash',
-    ].filter(Boolean);
+    const text = await generateWithProvider({
+      provider,
+      apiKey,
+      prompt,
+      task: 'topics',
+    });
 
-    for (const model of models) {
-      try {
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) {
-            const cleanJson = text.replace(/^```json/m, '').replace(/```$/m, '').trim();
-            const parsed = JSON.parse(cleanJson);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              const formatted = parsed
-                .filter((c) => c && c.name && typeof c.name === 'string')
-                .map((c) => ({
-                  name: c.name.trim(),
-                  subtopics: Array.isArray(c.subtopics)
-                    ? c.subtopics
-                        .filter((s) => s && typeof s === 'string' && s.trim().length > 2)
-                        .map((s) => s.trim())
-                    : []
-                }));
-              if (formatted.length > 0) {
-                console.log(`[TopicExtractor AI] Successfully extracted ${formatted.length} chapters using ${model}`);
-                return formatted;
-              }
-            }
-          }
-        } else {
-          console.warn(`[TopicExtractor AI] ${model} HTTP ${response.status}`);
+    if (text) {
+      const cleanJson = text.replace(/^```json/m, '').replace(/```$/m, '').trim();
+      const parsed = JSON.parse(cleanJson);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const formatted = parsed
+          .filter((c) => c && c.name && typeof c.name === 'string')
+          .map((c) => ({
+            name: c.name.trim(),
+            subtopics: Array.isArray(c.subtopics)
+              ? c.subtopics
+                  .filter((s) => s && typeof s === 'string' && s.trim().length > 2)
+                  .map((s) => s.trim())
+              : []
+          }));
+        if (formatted.length > 0) {
+          console.log(`[TopicExtractor AI] Successfully extracted ${formatted.length} chapters using ${provider}`);
+          return formatted;
         }
-      } catch (err) {
-        console.warn(`[TopicExtractor AI] Error with model ${model}:`, err.message);
       }
     }
   } catch (error) {

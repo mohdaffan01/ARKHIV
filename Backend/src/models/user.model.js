@@ -62,6 +62,11 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+    apiKeyProvider: {
+      type: String,
+      enum: ['gemini', 'groq', 'openrouter', 'anthropic', 'deepseek', 'openai', 'ollama', null],
+      default: null,
+    },
     resetPasswordToken: String,
     resetPasswordExpire: Date,
     resetPasswordOtp: String,

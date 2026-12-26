@@ -3376,6 +3376,80 @@
   text-decoration: underline;
 }
 
+.api-key-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.api-key-detected-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+}
+
+.api-key-detected-badge.valid {
+  color: var(--accent-green);
+  background: rgba(var(--accent-rgb), 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+}
+
+.api-key-detected-badge.unknown {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.api-key-quick-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-green);
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.api-key-quick-link:hover {
+  text-decoration: underline;
+}
+
+.api-key-form-card {
+  width: 100%;
+  max-width: 100%;
+  padding: 1.4rem 1.5rem;
+  gap: 1.15rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  box-sizing: border-box;
+}
+
+.api-key-form-card .flyout-input {
+  min-height: 44px;
+  padding: 0.6rem 2.6rem 0.6rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.api-key-form-card .flyout-form-actions {
+  margin-top: 0;
+  gap: 0.6rem;
+}
+
+.api-key-form-card .btn-flyout-cancel,
+.api-key-form-card .btn-flyout-save,
+.api-key-form-card .btn-api-key-remove {
+  height: 36px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
 /* ==========================================================================
    Global Vault Color Picker (SubjectDetailModal Header)
    ========================================================================== */

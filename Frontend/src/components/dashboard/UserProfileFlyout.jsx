@@ -62,14 +62,39 @@ const UserProfileFlyout = ({
   const [passwordSuccess, setPasswordSuccess] = useState('');
   const [passwordError, setPasswordError] = useState('');
 
-  // Custom Gemini API Key State
+  // Custom AI API Key State (Auto-detects Gemini / Groq / OpenRouter)
   const [apiKeyInput, setApiKeyInput] = useState('');
   const [showApiKey, setShowApiKey] = useState(false);
   const [apiKeyStatus, setApiKeyStatus] = useState({
     hasCustomKey: false,
     maskedKey: null,
+    provider: null,
+    providerLabel: null,
     serverKeyAvailable: false,
   });
+
+  const detectClientProvider = (val = '') => {
+    const t = val.trim();
+    const lower = t.toLowerCase();
+    if (
+      lower === 'ollama' ||
+      lower.startsWith('ollama:') ||
+      /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?(?:\/.*)?$/i.test(t)
+    ) {
+      return { id: 'ollama', label: 'Local Ollama' };
+    }
+    if (t.startsWith('gsk_')) return { id: 'groq', label: 'Groq' };
+    if (t.startsWith('sk-or-')) return { id: 'openrouter', label: 'OpenRouter' };
+    if (t.startsWith('sk-ant-')) return { id: 'anthropic', label: 'Anthropic Claude' };
+    if (t.startsWith('AIza')) return { id: 'gemini', label: 'Google Gemini' };
+    if (/^sk-[a-f0-9]{32}$/i.test(t)) return { id: 'deepseek', label: 'DeepSeek' };
+    if (t.startsWith('sk-proj-') || t.startsWith('sk-svcacct-') || t.startsWith('sk-')) {
+      return { id: 'openai', label: 'OpenAI' };
+    }
+    return null;
+  };
+
+  const detectedInputProvider = detectClientProvider(apiKeyInput);
   const [isLoadingApiKey, setIsLoadingApiKey] = useState(false);
   const [isSavingApiKey, setIsSavingApiKey] = useState(false);
   const [apiKeySuccess, setApiKeySuccess] = useState('');
@@ -92,6 +117,8 @@ const UserProfileFlyout = ({
       setApiKeyStatus({
         hasCustomKey: Boolean(res?.hasCustomKey),
         maskedKey: res?.maskedKey || null,
+        provider: res?.provider || null,
+        providerLabel: res?.providerLabel || null,
         serverKeyAvailable: Boolean(res?.serverKeyAvailable),
       });
     } catch (err) {
@@ -127,10 +154,15 @@ const UserProfileFlyout = ({
 
     const trimmed = apiKeyInput.trim();
     if (!trimmed) {
-      setApiKeyError('Please enter your Gemini API key.');
+      setApiKeyError('Please enter an API key or type "ollama" for local LLM.');
       return;
     }
-    if (trimmed.length < 20 || trimmed.length > 256 || /\s/.test(trimmed)) {
+    const detected = detectClientProvider(trimmed);
+    if (!detected) {
+      setApiKeyError('Unsupported key format. Supported: Gemini, Groq, OpenRouter, Claude, DeepSeek, OpenAI, or "ollama".');
+      return;
+    }
+    if (detected.id !== 'ollama' && (trimmed.length < 20 || trimmed.length > 256 || /\s/.test(trimmed))) {
       setApiKeyError('Invalid key format. Must be 20–256 characters with no spaces.');
       return;
     }
@@ -142,10 +174,12 @@ const UserProfileFlyout = ({
         ...prev,
         hasCustomKey: true,
         maskedKey: res?.maskedKey || null,
+        provider: res?.provider || null,
+        providerLabel: res?.providerLabel || null,
       }));
       setApiKeyInput('');
       setShowApiKey(false);
-      setApiKeySuccess('Gemini API key saved securely!');
+      setApiKeySuccess(res?.message || 'API key saved securely!');
     } catch (err) {
       setApiKeyError(err.response?.data?.message || err.message || 'Failed to save API key.');
     } finally {
@@ -162,6 +196,8 @@ const UserProfileFlyout = ({
       setApiKeyStatus({
         hasCustomKey: false,
         maskedKey: null,
+        provider: null,
+        providerLabel: null,
         serverKeyAvailable: Boolean(res?.serverKeyAvailable),
       });
       setApiKeyInput('');
@@ -764,49 +800,6 @@ const UserProfileFlyout = ({
 
             {view === 'apikeys' && (
               <div className="profile-modal-section">
-                <div className="content-intro-row">
-                  <div>
-                    <h3 className="tab-heading">API Keys</h3>
-                    <p className="tab-subheading">
-                      Add your own Google Gemini API key to use for AI Chat, Flashcards, Quizzes, and topic extraction.
-                    </p>
-                  </div>
-                </div>
-
-                <div className={`api-key-status-card ${apiKeyStatus.hasCustomKey ? 'custom' : ''}`}>
-                  <div className="api-key-status-left">
-                    <span className={`api-key-status-dot ${apiKeyStatus.hasCustomKey ? 'active' : ''}`} />
-                    <div>
-                      <div className="api-key-status-title">
-                        {isLoadingApiKey
-                          ? 'Checking key status...'
-                          : apiKeyStatus.hasCustomKey
-                          ? 'Using Your Custom Gemini Key'
-                          : apiKeyStatus.serverKeyAvailable
-                          ? 'Using Default Server Key'
-                          : 'No API Key Configured'}
-                      </div>
-                      <div className="api-key-status-sub">
-                        {apiKeyStatus.hasCustomKey
-                          ? `Saved key: ${apiKeyStatus.maskedKey} (encrypted with AES-256-GCM)`
-                          : 'Optional — leave empty to use the server default key.'}
-                      </div>
-                    </div>
-                  </div>
-                  {apiKeyStatus.hasCustomKey && (
-                    <button
-                      type="button"
-                      className="btn-api-key-remove"
-                      onClick={handleRemoveApiKey}
-                      disabled={isSavingApiKey}
-                      title="Remove custom API key"
-                    >
-                      <Trash2 size={14} />
-                      <span>Remove</span>
-                    </button>
-                  )}
-                </div>
-
                 {apiKeyError && (
                   <div className="flyout-alert error">
                     <AlertCircle size={15} />
@@ -821,11 +814,22 @@ const UserProfileFlyout = ({
                   </div>
                 )}
 
-                <form onSubmit={handleSaveApiKey} className="profile-modal-form">
+                <form onSubmit={handleSaveApiKey} className="profile-modal-form api-key-form-card">
                   <div className="form-group">
-                    <label htmlFor="modal-gemini-api-key">
-                      {apiKeyStatus.hasCustomKey ? 'Replace Gemini API Key' : 'Gemini API Key'}
-                    </label>
+                    <div className="api-key-label-row">
+                      <label htmlFor="modal-gemini-api-key">Paste API Key</label>
+                      {apiKeyInput.trim().length >= 4 && (
+                        <span
+                          className={`api-key-detected-badge ${
+                            detectedInputProvider ? 'valid' : 'unknown'
+                          }`}
+                        >
+                          {detectedInputProvider
+                            ? `Detected: ${detectedInputProvider.label}`
+                            : 'Unsupported prefix'}
+                        </span>
+                      )}
+                    </div>
                     <div className="password-input-wrapper">
                       <input
                         id="modal-gemini-api-key"
@@ -833,7 +837,6 @@ const UserProfileFlyout = ({
                         className="flyout-input"
                         value={apiKeyInput}
                         onChange={(e) => setApiKeyInput(e.target.value)}
-                        placeholder="Paste your Gemini API key (AIza...)"
                         autoComplete="off"
                       />
                       <button
@@ -845,20 +848,21 @@ const UserProfileFlyout = ({
                         {showApiKey ? <EyeOff size={14} /> : <Eye size={14} />}
                       </button>
                     </div>
-                    <p className="api-key-help-text">
-                      Get a free key from{' '}
-                      <a
-                        href="https://aistudio.google.com/app/apikey"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Google AI Studio
-                      </a>
-                      . Your key is encrypted before saving in MongoDB and is never shown again in full.
-                    </p>
                   </div>
 
                   <div className="flyout-form-actions">
+                    {apiKeyStatus.hasCustomKey && (
+                      <button
+                        type="button"
+                        className="btn-api-key-remove"
+                        onClick={handleRemoveApiKey}
+                        disabled={isSavingApiKey}
+                        title="Remove saved API key"
+                      >
+                        <Trash2 size={14} />
+                        <span>Remove</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       className="btn-flyout-cancel"
@@ -880,7 +884,7 @@ const UserProfileFlyout = ({
                       ) : (
                         <>
                           <Save size={14} />
-                          <span>Save API Key</span>
+                          <span>Save Key</span>
                         </>
                       )}
                     </button>

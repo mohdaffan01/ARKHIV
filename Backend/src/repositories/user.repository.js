@@ -33,12 +33,21 @@ export class UserRepository extends BaseRepository {
   }
 
   /**
-   * Find a user by ID without sensitive password field
+   * Find a user by ID without sensitive password or encrypted API key fields
    * @param {string|import('mongoose').Types.ObjectId} id
    * @returns {import('mongoose').Query}
    */
   findByIdWithoutPassword(id) {
-    return this.findById(id).select('-password');
+    return this.findById(id).select('-password -geminiApiKey');
+  }
+
+  /**
+   * Find a user by ID including the encrypted Gemini API key for server-side decryption
+   * @param {string|import('mongoose').Types.ObjectId} id
+   * @returns {import('mongoose').Query}
+   */
+  findByIdWithGeminiKey(id) {
+    return this.findById(id).select('+geminiApiKey');
   }
 
   /**

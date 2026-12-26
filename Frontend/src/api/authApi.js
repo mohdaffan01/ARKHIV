@@ -92,4 +92,19 @@ export const changePasswordApi = async (passwordData) => {
   return response.data;
 };
 
+export const getApiKeyStatusApi = async () => {
+  const response = await authApi.get('/users/api-key');
+  return response.data;
+};
+
+export const saveApiKeyApi = async (geminiApiKey) => {
+  const response = await authApi.put('/users/api-key', { geminiApiKey });
+  return response.data;
+};
+
+export const deleteApiKeyApi = async () => {
+  const response = await authApi.delete('/users/api-key');
+  return response.data;
+};
+
 export default authApi;

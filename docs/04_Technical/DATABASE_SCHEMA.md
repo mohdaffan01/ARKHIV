@@ -34,6 +34,8 @@ The backend database contains **5 primary collections**:
 | `authProvider` | String | No | No | `'local'` | Enum: `['local', 'google']` | Account authentication origin |
 | `profileImage` | String | No | No | `null` | URL string | Profile image / avatar URL (from Google OAuth or user upload) |
 | `role` | String | No | No | `'student'` | Enum: `['student', 'teacher', 'admin']` | User access role |
+| `geminiApiKey` | String | No | No | `null` | `select: false`, AES-256-GCM encrypted (`iv:authTag:ciphertext`) | User's personal Gemini API key (decrypted only server-side via `apiKeyCrypto.js`) |
+| `geminiApiKeyHint` | String | No | No | `null` | Masked preview (e.g. `AIza...7f3Q`) | Safe display hint returned by `GET /api/users/api-key` |
 | `resetPasswordToken` | String | No | No | `undefined` | Hashed token string | Password reset security token |
 | `resetPasswordExpire` | Date | No | No | `undefined` | Date object | Password reset token expiration timestamp (30 mins) |
 | `resetPasswordOtp` | String | No | No | `undefined` | Numeric OTP string | Optional OTP code for password reset |

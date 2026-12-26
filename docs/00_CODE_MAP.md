@@ -16,7 +16,7 @@
 | **Auth Pages (Login/Signup/Reset)** | `pages/{Login,Signup,Register,ForgotPassword,ResetPassword}.jsx`, `components/auth/{LoginForm,SignupForm,GoogleAuthButton,ProtectedRoute}.jsx` | `auth.css`: Layout `L1–44`, Form `L45–155`, Button `L156–184`, Footer `L185–219`, Google `L220–287`, Divider `L288+` | `L152–L157`, `L250–L260` |
 | **Sidebar & Mini-Rail** | `components/dashboard/Sidebar.jsx` | `dashboard.css`: Sidebar/Resizer `L11–185`, Quiz/Flashcard Grid `L186–435`, Docs Tree `L455–761`, Footer `L762–888` | `L73–L103` |
 | **User Profile Flyout** | `components/dashboard/UserProfileFlyout.jsx` | `dashboard.css`: Flyout `L889–1435` (Header `L939`, Stats `L1091`, Actions `L1146`, Forms `L1290`, Mobile `L1406`) | `L99–L103` |
-| **Account & Profile Modal** | `pages/Profile.jsx`, `components/dashboard/UserProfileFlyout.jsx` | `dashboard-view.css`: Profile Modal `L3034–3290` | `L158–L173` |
+| **Account & Profile Modal** | `pages/Profile.jsx`, `components/dashboard/UserProfileFlyout.jsx` | `dashboard-view.css`: Profile Modal `L3053–3398` (API Keys `L3289–3398`) | `L99–L103` |
 | **Chat Workspace & Stream** | `pages/Chat.jsx`, `components/dashboard/ChatWindow.jsx` | `dashboard.css`: Main `L1436–1480`, Scope Bar `L1481–1750`, Welcome `L1751–1827`, Stream/MD `L1828–2025` | `L104–L111` |
 | **Chat Input & Subject Picker** | `components/dashboard/ChatInput.jsx`, `utils/voice.js` | `dashboard.css`: Input Pill `L2026–2110`, Badge `L2111–2157`, Popover `L2158–2314`, Actions `L2315–2385`, Mobile `L2386+` | `L112–L130` |
 | **Dashboard Overview & Skeleton** | `pages/Dashboard.jsx`, `components/dashboard/{DashboardOverview,DashboardSkeleton,QuickActionsBar}.jsx` | `dashboard-view.css`: Base `L1–59`, Shimmer `L60–151`, Section Framework `L152–195`, Responsive `L2770–2824` | `L158–L173` |
@@ -25,7 +25,7 @@
 | **Learning Progress Cards** *(blue)* | `components/dashboard/LearningProgressSection.jsx` | `dashboard-view.css`: Hero & Subject-Wise Cards `L921–1114`, Subject Bars & Light Theme `L1115–1253` | `L166–L168` |
 | **Recent Activity & Uploaded Docs** | `components/dashboard/RecentActivitySection.jsx` | `dashboard-view.css`: `L1254–1649` | `L169–L173` |
 | **Create Subject Modal** | `components/dashboard/CreateSubjectModal.jsx` | `dashboard-view.css`: `L1650–1777` | `L215–L221` |
-| **Subject Detail Modal & Vault Color** | `components/dashboard/SubjectDetailModal.jsx`, `utils/vaultColor.js` | `dashboard-view.css`: Modal `L1778–2768` (Sidebar `L1819`, Main `L2002`, Topics `L2282`, Forms `L2463`), Vault Color `L3290–3423` | `L184–L214` |
+| **Subject Detail Modal & Vault Color** | `components/dashboard/SubjectDetailModal.jsx`, `utils/vaultColor.js` | `dashboard-view.css`: Modal `L1778–2768` (Sidebar `L1819`, Main `L2002`, Topics `L2282`, Forms `L2463`), Vault Color `L3399–3532` | `L184–L214` |
 | **Delete Subject Confirm Modal** | `components/dashboard/SubjectDetailModal.jsx`, `DeleteConfirmModal.jsx` | `dashboard-view.css`: `L2825–3032`; `dashboard.css`: `L3211+` | `L194–L202` |
 | **Upload Content Modal** | `components/dashboard/UploadModal.jsx` | `dashboard.css`: `L2470–2919` (Dropzone `L2571`, Fields `L2674`, Footer `L2799`, Alerts `L2849`) | `L131–L142` |
 | **Document Viewer Modal** | `components/dashboard/DocumentViewerModal.jsx` | `dashboard.css`: `L2920–3210` (Split `L2989`, Meta `L3050`, Status `L3108`, Actions `L3142`) | `L143–L151` |
@@ -54,13 +54,13 @@
 | Feature / Domain | Route (`Backend/src/routes/`) | Controller (`controllers/`) | Model (`models/`) | Repo (`repositories/`) | Service(s) (`services/`) | `API_REFERENCE.md` | `DATABASE_SCHEMA.md` |
 |---|---|---|---|---|---|---|---|
 | **Entry & App Setup** | `src/app.js`, `src/index.js` | — | — | `base.repository.js`, `index.js` | `config/db.js` | `L3–L45` | `L3–L21` |
-| **Auth & User Profile** | `user.routes.js` | `user.Controller.js` | `user.model.js` | `user.repository.js` | `utils/{generateToken,sendEmail}.js` | `L46–L211` | `L22–L49` |
-| **Documents (Upload/List/Stats/Del)** | `document.routes.js` | `document.controller.js` | `document.model.js` | `document.repository.js` | `documentProcessor.js`, `officeExtractor.js` | `L212–L271` | `L50–L75` |
-| **Knowledge / RAG / Chat** | `knowledge.routes.js` | `knowledge.controller.js` | — *(ChromaDB)* | — | `chromaService.js`, `embeddingService.js`, `textCleaner.js`, `textChunker.js`, `officeExtractor.js` | `L272–L336` | `L191–L223` |
-| **Progress & Curriculum** | `progress.routes.js` | `progress.controller.js` | `progress.model.js` | `progress.repository.js` | `topicExtractor.service.js` | `L337–L431` | `L76–L128` |
-| **Flashcards** | `flashcard.routes.js` | `flashcard.controller.js` | `flashcard.model.js` | `flashcard.repository.js` | — | `L432–L501` | `L129–L158` |
-| **Quizzes** | `quiz.routes.js` | `quiz.controller.js` | `quiz.model.js` | `quiz.repository.js` | — | `L502–L561` | `L159–L190` |
-| **Middlewares** | — | — | — | — | `middleware/{authMiddleware,errorMiddleware,uploadMiddleware}.js` | `L3–L30` | `L224–L243` |
+| **Auth & User Profile** | `user.routes.js` | `user.Controller.js` | `user.model.js` | `user.repository.js` | `utils/{generateToken,sendEmail,apiKeyCrypto}.js` | `L46–L238` | `L22–L51` |
+| **Documents (Upload/List/Stats/Del)** | `document.routes.js` | `document.controller.js` | `document.model.js` | `document.repository.js` | `documentProcessor.js`, `officeExtractor.js` | `L239–L298` | `L52–L77` |
+| **Knowledge / RAG / Chat** | `knowledge.routes.js` | `knowledge.controller.js` | — *(ChromaDB)* | — | `chromaService.js`, `embeddingService.js`, `textCleaner.js`, `textChunker.js`, `officeExtractor.js` | `L299–L363` | `L193–L225` |
+| **Progress & Curriculum** | `progress.routes.js` | `progress.controller.js` | `progress.model.js` | `progress.repository.js` | `topicExtractor.service.js` | `L364–L458` | `L78–L130` |
+| **Flashcards** | `flashcard.routes.js` | `flashcard.controller.js` | `flashcard.model.js` | `flashcard.repository.js` | — | `L459–L528` | `L131–L160` |
+| **Quizzes** | `quiz.routes.js` | `quiz.controller.js` | `quiz.model.js` | `quiz.repository.js` | — | `L529–L588` | `L161–L192` |
+| **Middlewares** | — | — | — | — | `middleware/{authMiddleware,errorMiddleware,uploadMiddleware}.js` | `L3–L30` | `L226–L245` |
 
 ---
 

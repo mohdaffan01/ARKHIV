@@ -6,6 +6,7 @@ import { progressRepository } from "../repositories/progress.repository.js";
 import { extractTopicsFromDocument } from "../services/topicExtractor.service.js";
 import { clearDocumentCache } from "./knowledge.controller.js";
 import { extractOfficeDocumentText } from "../services/officeExtractor.js";
+import { resolveGeminiApiKey } from "../utils/apiKeyCrypto.js";
 
 /**
  * Resolves the statistics (pageCount, wordCount, lineCount) of a document file.
@@ -183,7 +184,8 @@ export const uploadDocument = async (req, res) => {
 
     // Auto-extract study topics from uploaded document into Progress index
     try {
-      const extractedChapters = await extractTopicsFromDocument(document);
+      const geminiApiKey = await resolveGeminiApiKey(userId);
+      const extractedChapters = await extractTopicsFromDocument(document, geminiApiKey);
       let progress = await progressRepository.findByUserId(userId);
 
       if (progress) {

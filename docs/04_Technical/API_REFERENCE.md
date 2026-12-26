@@ -207,6 +207,30 @@
   }
   ```
 
+### 4.3 Get Custom Gemini API Key Status
+- **Route**: `GET /api/users/api-key`
+- **Access**: Protected (JWT)
+- **Response `200 OK`**:
+  ```json
+  {
+    "success": true,
+    "hasCustomKey": true,
+    "maskedKey": "AIza...7f3Q",
+    "serverKeyAvailable": true
+  }
+  ```
+
+### 4.4 Save / Update Custom Gemini API Key
+- **Route**: `PUT /api/users/api-key`
+- **Access**: Protected (JWT)
+- **Body**: `{ "geminiApiKey": "AIza..." }` (20–256 chars, no spaces; encrypted at rest with AES-256-GCM)
+- **Response `200 OK`**: `{ "success": true, "hasCustomKey": true, "maskedKey": "AIza...7f3Q", "message": "..." }`
+
+### 4.5 Remove Custom Gemini API Key
+- **Route**: `DELETE /api/users/api-key`
+- **Access**: Protected (JWT)
+- **Response `200 OK`**: `{ "success": true, "hasCustomKey": false, "maskedKey": null, "serverKeyAvailable": true, "message": "..." }`
+
 ---
 
 ## 5. Document Routes (`/api/documents`)

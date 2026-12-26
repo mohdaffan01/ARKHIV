@@ -4,6 +4,7 @@ import { cleanText } from '../services/textCleaner.js';
 import { generateEmbedding } from '../services/embeddingService.js';
 import { searchVectors, deleteVectorsByDocument } from '../services/chromaService.js';
 import { extractOfficeDocumentText } from '../services/officeExtractor.js';
+import { resolveGeminiApiKey } from '../utils/apiKeyCrypto.js';
 import path from 'path';
 import fs from 'fs';
 
@@ -379,7 +380,7 @@ export const queryRagChat = async (req, res) => {
   try {
     const { message, documentId, subject } = req.body;
     const userId = req.user._id || req.user.id;
-    const geminiApiKey = process.env.GEMINI_API_KEY || '';
+    const geminiApiKey = await resolveGeminiApiKey(userId);
 
     if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({

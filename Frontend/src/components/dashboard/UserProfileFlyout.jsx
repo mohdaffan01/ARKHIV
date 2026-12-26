@@ -10,6 +10,8 @@ import {
   Edit3,
   Pencil,
   KeyRound,
+  Key,
+  Trash2,
   Save,
   Eye,
   EyeOff,
@@ -21,7 +23,13 @@ import {
   Palette,
   Check,
 } from 'lucide-react';
-import { updateProfileApi, changePasswordApi } from '../../api/authApi';
+import {
+  updateProfileApi,
+  changePasswordApi,
+  getApiKeyStatusApi,
+  saveApiKeyApi,
+  deleteApiKeyApi,
+} from '../../api/authApi';
 import { useTheme } from '../../context/ThemeContext';
 
 const UserProfileFlyout = ({
@@ -33,7 +41,7 @@ const UserProfileFlyout = ({
   subjectCount = 0,
   onSelectTab,
 }) => {
-  const [view, setView] = useState('overview'); // 'overview' | 'edit' | 'password' | 'theme'
+  const [view, setView] = useState('overview'); // 'overview' | 'edit' | 'password' | 'apikeys' | 'theme'
   const { theme: activeTheme, setTheme, themes } = useTheme();
 
   // Edit Profile Form State (Name only, no picture)
@@ -54,6 +62,19 @@ const UserProfileFlyout = ({
   const [passwordSuccess, setPasswordSuccess] = useState('');
   const [passwordError, setPasswordError] = useState('');
 
+  // Custom Gemini API Key State
+  const [apiKeyInput, setApiKeyInput] = useState('');
+  const [showApiKey, setShowApiKey] = useState(false);
+  const [apiKeyStatus, setApiKeyStatus] = useState({
+    hasCustomKey: false,
+    maskedKey: null,
+    serverKeyAvailable: false,
+  });
+  const [isLoadingApiKey, setIsLoadingApiKey] = useState(false);
+  const [isSavingApiKey, setIsSavingApiKey] = useState(false);
+  const [apiKeySuccess, setApiKeySuccess] = useState('');
+  const [apiKeyError, setApiKeyError] = useState('');
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -64,6 +85,22 @@ const UserProfileFlyout = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  const loadApiKeyStatus = async () => {
+    try {
+      setIsLoadingApiKey(true);
+      const res = await getApiKeyStatusApi();
+      setApiKeyStatus({
+        hasCustomKey: Boolean(res?.hasCustomKey),
+        maskedKey: res?.maskedKey || null,
+        serverKeyAvailable: Boolean(res?.serverKeyAvailable),
+      });
+    } catch (err) {
+      setApiKeyError(err.response?.data?.message || 'Could not load API key status.');
+    } finally {
+      setIsLoadingApiKey(false);
+    }
+  };
+
   const switchTab = (nextView) => {
     if (nextView === 'edit') {
       setEditName(user?.name || '');
@@ -73,8 +110,67 @@ const UserProfileFlyout = ({
       setPasswordForm({ currentPassword: '', newPassword: '', confirmNewPassword: '' });
       setPasswordError('');
       setPasswordSuccess('');
+    } else if (nextView === 'apikeys') {
+      setApiKeyInput('');
+      setShowApiKey(false);
+      setApiKeyError('');
+      setApiKeySuccess('');
+      loadApiKeyStatus();
     }
     setView(nextView);
+  };
+
+  const handleSaveApiKey = async (e) => {
+    e.preventDefault();
+    setApiKeyError('');
+    setApiKeySuccess('');
+
+    const trimmed = apiKeyInput.trim();
+    if (!trimmed) {
+      setApiKeyError('Please enter your Gemini API key.');
+      return;
+    }
+    if (trimmed.length < 20 || trimmed.length > 256 || /\s/.test(trimmed)) {
+      setApiKeyError('Invalid key format. Must be 20–256 characters with no spaces.');
+      return;
+    }
+
+    try {
+      setIsSavingApiKey(true);
+      const res = await saveApiKeyApi(trimmed);
+      setApiKeyStatus((prev) => ({
+        ...prev,
+        hasCustomKey: true,
+        maskedKey: res?.maskedKey || null,
+      }));
+      setApiKeyInput('');
+      setShowApiKey(false);
+      setApiKeySuccess('Gemini API key saved securely!');
+    } catch (err) {
+      setApiKeyError(err.response?.data?.message || err.message || 'Failed to save API key.');
+    } finally {
+      setIsSavingApiKey(false);
+    }
+  };
+
+  const handleRemoveApiKey = async () => {
+    setApiKeyError('');
+    setApiKeySuccess('');
+    try {
+      setIsSavingApiKey(true);
+      const res = await deleteApiKeyApi();
+      setApiKeyStatus({
+        hasCustomKey: false,
+        maskedKey: null,
+        serverKeyAvailable: Boolean(res?.serverKeyAvailable),
+      });
+      setApiKeyInput('');
+      setApiKeySuccess('Custom API key removed. Reverted to server default.');
+    } catch (err) {
+      setApiKeyError(err.response?.data?.message || err.message || 'Failed to remove API key.');
+    } finally {
+      setIsSavingApiKey(false);
+    }
   };
 
   // Handle Profile Update
@@ -204,6 +300,15 @@ const UserProfileFlyout = ({
             >
               <KeyRound size={16} />
               <span>Security & Password</span>
+            </button>
+
+            <button
+              type="button"
+              className={`sidebar-nav-item ${view === 'apikeys' ? 'active' : ''}`}
+              onClick={() => switchTab('apikeys')}
+            >
+              <Key size={16} />
+              <span>API Keys</span>
             </button>
 
             <button
@@ -649,6 +754,133 @@ const UserProfileFlyout = ({
                         <>
                           <KeyRound size={14} />
                           <span>Update Password</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
+
+            {view === 'apikeys' && (
+              <div className="profile-modal-section">
+                <div className="content-intro-row">
+                  <div>
+                    <h3 className="tab-heading">API Keys</h3>
+                    <p className="tab-subheading">
+                      Add your own Google Gemini API key to use for AI Chat, Flashcards, Quizzes, and topic extraction.
+                    </p>
+                  </div>
+                </div>
+
+                <div className={`api-key-status-card ${apiKeyStatus.hasCustomKey ? 'custom' : ''}`}>
+                  <div className="api-key-status-left">
+                    <span className={`api-key-status-dot ${apiKeyStatus.hasCustomKey ? 'active' : ''}`} />
+                    <div>
+                      <div className="api-key-status-title">
+                        {isLoadingApiKey
+                          ? 'Checking key status...'
+                          : apiKeyStatus.hasCustomKey
+                          ? 'Using Your Custom Gemini Key'
+                          : apiKeyStatus.serverKeyAvailable
+                          ? 'Using Default Server Key'
+                          : 'No API Key Configured'}
+                      </div>
+                      <div className="api-key-status-sub">
+                        {apiKeyStatus.hasCustomKey
+                          ? `Saved key: ${apiKeyStatus.maskedKey} (encrypted with AES-256-GCM)`
+                          : 'Optional — leave empty to use the server default key.'}
+                      </div>
+                    </div>
+                  </div>
+                  {apiKeyStatus.hasCustomKey && (
+                    <button
+                      type="button"
+                      className="btn-api-key-remove"
+                      onClick={handleRemoveApiKey}
+                      disabled={isSavingApiKey}
+                      title="Remove custom API key"
+                    >
+                      <Trash2 size={14} />
+                      <span>Remove</span>
+                    </button>
+                  )}
+                </div>
+
+                {apiKeyError && (
+                  <div className="flyout-alert error">
+                    <AlertCircle size={15} />
+                    <span>{apiKeyError}</span>
+                  </div>
+                )}
+
+                {apiKeySuccess && (
+                  <div className="flyout-alert success">
+                    <CheckCircle size={15} />
+                    <span>{apiKeySuccess}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleSaveApiKey} className="profile-modal-form">
+                  <div className="form-group">
+                    <label htmlFor="modal-gemini-api-key">
+                      {apiKeyStatus.hasCustomKey ? 'Replace Gemini API Key' : 'Gemini API Key'}
+                    </label>
+                    <div className="password-input-wrapper">
+                      <input
+                        id="modal-gemini-api-key"
+                        type={showApiKey ? 'text' : 'password'}
+                        className="flyout-input"
+                        value={apiKeyInput}
+                        onChange={(e) => setApiKeyInput(e.target.value)}
+                        placeholder="Paste your Gemini API key (AIza...)"
+                        autoComplete="off"
+                      />
+                      <button
+                        type="button"
+                        className="btn-password-toggle"
+                        onClick={() => setShowApiKey(!showApiKey)}
+                        aria-label={showApiKey ? 'Hide API key' : 'Show API key'}
+                      >
+                        {showApiKey ? <EyeOff size={14} /> : <Eye size={14} />}
+                      </button>
+                    </div>
+                    <p className="api-key-help-text">
+                      Get a free key from{' '}
+                      <a
+                        href="https://aistudio.google.com/app/apikey"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Google AI Studio
+                      </a>
+                      . Your key is encrypted before saving in MongoDB and is never shown again in full.
+                    </p>
+                  </div>
+
+                  <div className="flyout-form-actions">
+                    <button
+                      type="button"
+                      className="btn-flyout-cancel"
+                      onClick={() => switchTab('overview')}
+                      disabled={isSavingApiKey}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="btn-flyout-save"
+                      disabled={isSavingApiKey || !apiKeyInput.trim()}
+                    >
+                      {isSavingApiKey ? (
+                        <>
+                          <Loader2 size={14} className="spinner" />
+                          <span>Saving...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Save size={14} />
+                          <span>Save API Key</span>
                         </>
                       )}
                     </button>

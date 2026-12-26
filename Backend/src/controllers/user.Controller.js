@@ -2,6 +2,7 @@ import { userRepository } from '../repositories/user.repository.js';
 import generateToken from '../utils/generateToken.js';
 import crypto from 'crypto';
 import sendEmail from '../utils/sendEmail.js';
+import { encryptApiKey, maskApiKey } from '../utils/apiKeyCrypto.js';
 
 // @desc    Register a new user
 // @route   POST /api/auth/register
@@ -526,6 +527,96 @@ export const googleAuth = async (req, res, next) => {
       role: user.role,
       authProvider: user.authProvider || 'google',
       token: jwtToken,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Get masked Gemini API key status for current user
+// @route   GET /api/users/api-key
+// @access  Private
+export const getApiKeyStatus = async (req, res, next) => {
+  try {
+    const user = await userRepository.findById(req.user._id);
+    if (!user) {
+      res.status(404);
+      throw new Error('User not found');
+    }
+
+    const hasCustomKey = Boolean(user.geminiApiKeyHint);
+    return res.status(200).json({
+      success: true,
+      hasCustomKey,
+      maskedKey: user.geminiApiKeyHint || null,
+      serverKeyAvailable: Boolean(process.env.GEMINI_API_KEY),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Save or update user's personal Gemini API key (encrypted at rest)
+// @route   PUT /api/users/api-key
+// @access  Private
+export const updateApiKey = async (req, res, next) => {
+  try {
+    const { geminiApiKey } = req.body;
+
+    if (!geminiApiKey || typeof geminiApiKey !== 'string') {
+      res.status(400);
+      throw new Error('Please provide a valid Gemini API key.');
+    }
+
+    const cleanKey = geminiApiKey.trim();
+    if (cleanKey.length < 20 || cleanKey.length > 256 || /\s/.test(cleanKey)) {
+      res.status(400);
+      throw new Error('Invalid API key format. Key must be 20–256 characters with no spaces.');
+    }
+
+    const user = await userRepository.findByIdWithGeminiKey(req.user._id);
+    if (!user) {
+      res.status(404);
+      throw new Error('User not found');
+    }
+
+    const hint = maskApiKey(cleanKey);
+    user.geminiApiKey = encryptApiKey(cleanKey);
+    user.geminiApiKeyHint = hint;
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      hasCustomKey: true,
+      maskedKey: hint,
+      message: 'Your Gemini API key has been encrypted and saved securely.',
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Remove user's custom Gemini API key (reverts to server default)
+// @route   DELETE /api/users/api-key
+// @access  Private
+export const deleteApiKey = async (req, res, next) => {
+  try {
+    const user = await userRepository.findByIdWithGeminiKey(req.user._id);
+    if (!user) {
+      res.status(404);
+      throw new Error('User not found');
+    }
+
+    user.geminiApiKey = null;
+    user.geminiApiKeyHint = null;
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      hasCustomKey: false,
+      maskedKey: null,
+      serverKeyAvailable: Boolean(process.env.GEMINI_API_KEY),
+      message: 'Custom API key removed. Using default server key if configured.',
     });
   } catch (error) {
     next(error);

@@ -6,6 +6,9 @@ import {
   getUserProfile,
   updateUserProfile,
   changeUserPassword,
+  getApiKeyStatus,
+  updateApiKey,
+  deleteApiKey,
   forgotPassword,
   resetPassword,
   resetPasswordWithOtp,
@@ -27,6 +30,9 @@ authRoutes.get('/me', protect, getUserProfile);
 // User Routes: /api/users
 userRoutes.put('/profile', protect, updateUserProfile);
 userRoutes.put('/change-password', protect, changeUserPassword);
+userRoutes.get('/api-key', protect, getApiKeyStatus);
+userRoutes.put('/api-key', protect, updateApiKey);
+userRoutes.delete('/api-key', protect, deleteApiKey);
 
 export { authRoutes, userRoutes };
 export default { authRoutes, userRoutes };

@@ -53,6 +53,15 @@ const userSchema = new mongoose.Schema(
       enum: ['student', 'teacher', 'admin'],
       default: 'student',
     },
+    geminiApiKey: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    geminiApiKeyHint: {
+      type: String,
+      default: null,
+    },
     resetPasswordToken: String,
     resetPasswordExpire: Date,
     resetPasswordOtp: String,

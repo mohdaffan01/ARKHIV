@@ -99,7 +99,7 @@
   - **Modern Upload Content Button**: Sleek dashed box button with subtle hover elevation and emerald border glow.
 - **Sidebar Resize Handle**: Custom draggable right edge (`.sidebar-resizer`) allowing user to adjust sidebar width between 220px and 520px (persisted in `localStorage` as `aikms_sidebar_width`).
 - **User Footer**: Profile avatar badge, user name, user email, and profile flyout trigger with change password and logout options.
-  - **User Profile Flyout ([UserProfileFlyout.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/UserProfileFlyout.jsx))**: Compact popover menu floating comfortably to the right of the sidebar (`left: calc(100% + 24px)`, `bottom: 12px`, `width: 308px`), with reduced vertical padding, 40px avatar, and balanced stats/actions list to avoid overcrowding the sidebar border.
+  - **User Profile Flyout / Account & Profile Modal ([UserProfileFlyout.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/UserProfileFlyout.jsx))**: Two-column modal with `Profile Overview`, `Edit Profile`, `Security & Password`, **`API Keys`** (per-user encrypted Gemini API key with masked status banner, show/hide toggle, save & remove actions, and server-default fallback), and `Theme` tabs.
 
 ### 3.2 Chat Workspace ([ChatWindow.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/ChatWindow.jsx), [Dashboard.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Dashboard.jsx))
 - **Clean Full-Height Layout (No Top Navbar)**: The chat workspace operates without any top horizontal bar or navbar background strip, providing an uninterrupted, full-height conversational viewport that matches the rest of the application. RAG naturally queries across all uploaded user study materials automatically.
@@ -165,7 +165,7 @@
   - Overall Learning Progress % with visual progress indicator.
   - Uploaded Documents count.
 - **Learning Progress Distribution ([LearningProgressSection.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/LearningProgressSection.jsx))**:
-  - Modernized soft slate-blue summary cards (`.progress-hero-card` and `.subject-wise-card`, `#131b2b` dark / `#f4f8ff` light with subtle hairline blue borders, neutral frosted stat pills, and clean blue radial ring & subject progress bars).
+  - Modernized soft slate-blue summary cards (`.progress-hero-card` and `.subject-wise-card`, `#1a263d` dark / `#f4f8ff` light with subtle hairline blue borders, neutral frosted stat pills, and clean blue radial ring & subject progress bars).
   - Subject breakdown legend with completion percentages.
 - **Recent Activity Section ([RecentActivitySection.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/RecentActivitySection.jsx))**:
   - Chronological activity timeline with event type icons (`CheckCircle2`, `BookOpen`, `UploadCloud`).

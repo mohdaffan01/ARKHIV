@@ -218,9 +218,9 @@ export const extractHierarchicalTopicsFromRawText = (text, defaultTopic = '', do
  * AI-Powered Topic Extraction using Gemini
  * Extracts real academic chapters and conceptual subtopics while strictly ignoring MCQs, practice questions, and paragraph text.
  */
-export const extractHierarchicalTopicsWithAI = async (rawText, docTitle = '', subjectName = '') => {
+export const extractHierarchicalTopicsWithAI = async (rawText, docTitle = '', subjectName = '', apiKeyOverride = null) => {
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = apiKeyOverride || process.env.GEMINI_API_KEY;
     if (!apiKey || !rawText || rawText.trim().length < 50) return null;
 
     // Grab first 35,000 characters which contains syllabus, table of contents, and major unit headings
@@ -299,7 +299,7 @@ ${snippet}`;
 /**
  * Extract hierarchical topics from a document on disk or in DB
  */
-export const extractTopicsFromDocument = async (doc) => {
+export const extractTopicsFromDocument = async (doc, apiKeyOverride = null) => {
   try {
     if (!doc) return [];
 
@@ -350,7 +350,7 @@ export const extractTopicsFromDocument = async (doc) => {
     }
 
     // 1. Try AI-powered curriculum extraction with Gemini (Filters out MCQs, exercises, noise)
-    const aiExtracted = await extractHierarchicalTopicsWithAI(rawText, doc.title, doc.subject);
+    const aiExtracted = await extractHierarchicalTopicsWithAI(rawText, doc.title, doc.subject, apiKeyOverride);
     if (Array.isArray(aiExtracted) && aiExtracted.length > 0) {
       return aiExtracted;
     }

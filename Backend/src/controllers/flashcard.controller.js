@@ -6,6 +6,7 @@ import { progressRepository } from '../repositories/progress.repository.js';
 import { extractTextFromPdf } from '../services/documentProcessor.js';
 import { cleanText } from '../services/textCleaner.js';
 import { getExistingFilePath } from './knowledge.controller.js';
+import { resolveGeminiApiKey } from '../utils/apiKeyCrypto.js';
 
 /**
  * Helper: Call Google Gemini API with fallback models
@@ -315,7 +316,7 @@ export const generateFlashcards = async (req, res) => {
     }
 
     // 3. Generate flashcards with Gemini or intelligent heuristic fallback
-    const geminiApiKey = process.env.GEMINI_API_KEY || '';
+    const geminiApiKey = await resolveGeminiApiKey(req.user?._id || req.user?.id);
     let generatedCards = null;
 
     if (geminiApiKey) {

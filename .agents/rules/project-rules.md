@@ -16,13 +16,13 @@ The documentation inside `docs/` is the authoritative primary source of truth fo
 > [!IMPORTANT]
 > **STRICT USER MANDATE:**
 > 1. **DO NOT read or scan the entire codebase blindly.** Grepping, recursive directory listing, or reading across arbitrary files without checking documentation first is strictly forbidden.
-> 2. **ALWAYS read the documentation in `docs/` FIRST** before touching any code.
-> 3. Start by reading [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) to understand the current implementation state.
-> 4. Based on the documentation, identify **EXACTLY** which component, route, controller, service, or model file is responsible for the task.
-> 5. Read **ONLY** those specific, targeted files.
+> 2. **ALWAYS read [`docs/00_CODE_MAP.md`](../../docs/00_CODE_MAP.md) FIRST** before touching any code or reading large `.md` files.
+> 3. Do NOT read entire documentation files (`PROJECT_STATUS.md`, `UI_UX.md`, `API_REFERENCE.md`, `DATABASE_SCHEMA.md`) or large CSS files (`dashboard-view.css`, `dashboard.css`) for targeted tasks.
+> 4. From `00_CODE_MAP.md`, identify **EXACTLY** the responsible component, route, controller, service, model, CSS, and doc section.
+> 5. Read **ONLY** those specific files and exact `StartLine–EndLine` ranges.
 > 6. **ALWAYS apply the [`full-stack-quality`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/skills/full-stack-quality/SKILL.md) skill** (loading only the relevant `references/*.md` file for the task) whenever designing, reviewing, or modifying code, schemas, APIs, UI, tests, or docs.
 > 7. Formulate and implement the minimal required change.
-> 8. **EVERY SINGLE TIME a change is made, IMMEDIATELY update the relevant `docs/` files** (especially [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) and related technical docs) so documentation stays 100% accurate.
+> 8. **EVERY SINGLE TIME a change is made, IMMEDIATELY update the relevant `docs/` section** (and update `docs/00_CODE_MAP.md` line ranges if a mapped section shifts by 10+ lines) so documentation stays 100% accurate.
 > 9. **Resolved Issues Cleanup**: In [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) under "Known Issues & Technical Debt", when an issue is resolved, **completely remove/delete it from the list** instead of retaining it marked as "Resolved".
 > 10. This protocol is permanent and must be followed on every single task without reminders.
 

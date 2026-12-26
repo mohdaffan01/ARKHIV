@@ -1,5 +1,7 @@
 # UI / UX Documentation (UI_UX)
 
+> **Token-Saving Tip**: Don't read this entire file. Use [`docs/00_CODE_MAP.md`](../00_CODE_MAP.md) to jump straight to the exact section line range you need.
+
 ## 1. Design Aesthetics & Visual Style
 
 - **Color Palette & Theme**:
@@ -155,15 +157,15 @@
 
 ### 3.7 Learning Dashboard Overview ([DashboardOverview.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/DashboardOverview.jsx))
 - **Shimmer Skeleton Loading State ([DashboardSkeleton.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/DashboardSkeleton.jsx))**: High-fidelity dark skeleton with smooth CSS shimmer wave sweep (`.aikms-shimmer-sweep`) rendered during initial dashboard data loading, exactly matching the 3-section layout (5 Overview cards, 3 Vault cards, and Learning Progress cards).
-- **Hero & Quick Actions**: Top header displaying active curriculum status, "+ Add Subject", "Upload Notes", "Reset Defaults", and "Refresh" quick action triggers.
-- **KPI Overview Cards ([OverviewStats.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/OverviewStats.jsx))**:
+- **Hero & Quick Actions**: Top header displaying active curriculum status, borderless minimal `+ New Vault` action trigger (`Plus` icon, rotating smoothly on hover in `var(--accent-green)`), "Upload Notes", "Reset Defaults", and "Refresh" quick action triggers.
+- **KPI Overview Cards ([OverviewStats.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/OverviewStats.jsx))**: Modern emerald glass surfaces derived from `rgb(13, 163, 127)` (`#17604e → #11483b` dark / `#f1fbf7` light) with subtle ambient corner sheen, frosted bordered icon chips, and luminous `#6ee7b7` progress ring.
   - Total Subjects counter with folder badge.
   - Total Topics & Subtopics indexed.
   - Completed Topics count with checkmark.
   - Overall Learning Progress % with visual progress indicator.
   - Uploaded Documents count.
 - **Learning Progress Distribution ([LearningProgressSection.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/LearningProgressSection.jsx))**:
-  - Blue-tinted summary cards (`.progress-hero-card` and `.subject-wise-card`, `#3b82f6` gradient tint and border over `var(--bg-card)`) with radial completion ring and subject-wise progress bars.
+  - Modernized soft slate-blue summary cards (`.progress-hero-card` and `.subject-wise-card`, `#131b2b` dark / `#f4f8ff` light with subtle hairline blue borders, neutral frosted stat pills, and clean blue radial ring & subject progress bars).
   - Subject breakdown legend with completion percentages.
 - **Recent Activity Section ([RecentActivitySection.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/RecentActivitySection.jsx))**:
   - Chronological activity timeline with event type icons (`CheckCircle2`, `BookOpen`, `UploadCloud`).
@@ -255,6 +257,14 @@
   - **Refined Signup Flow & Minimal Header**: Google authentication button placed below the form with "or register with google" divider; primary registration submit button labeled "Sign up"; subtitle "Your Personal AI Learning Workspace" removed for an ultra-clean, minimal brand header.
 
 ---
+
+### 3.14 Study Notes & PDF Vault ([NotesView.jsx](../../Frontend/src/components/dashboard/NotesView.jsx), [notes.css](../../Frontend/src/styles/notes.css))
+- **Route & Wrapper**: `/notes` rendered via [`Notes.jsx`](../../Frontend/src/pages/Notes.jsx) inside `AppLayout`.
+- **Header & CTA**: Title "Study Notes & PDF Vault", subtitle, and primary "+ Upload Notes / PDF" button opening `UploadModal`.
+- **Stats Row (3 Cards)**: Total Documents, Subjects Covered, and Vault Storage (calculated from `fileSize`).
+- **Search & Subject Filter Pills**: Live text search across title/subject/topic/filename plus horizontal "All Subjects" and per-subject count pills.
+- **Note Cards Grid**: Displays extension/subject/topic badges, title, file size, relative upload date, **Preview** button (opens `DocumentViewerModal`), **Ask AI** button (switches to `/chat`), and **Delete** icon button (opens `DeleteConfirmModal`).
+- **Empty & Loading States**: Spinner while fetching `GET /api/documents/my-documents`, and upload CTA card when no documents match.
 
 ## 4. Forms & Interactive Elements
 

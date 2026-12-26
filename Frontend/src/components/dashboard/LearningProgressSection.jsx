@@ -135,7 +135,6 @@ const LearningProgressSection = ({ stats = {}, subjects = [] }) => {
                       className="row-bar-fill"
                       style={{
                         width: `${percent}%`,
-                        backgroundColor: 'var(--accent-green)',
                       }}
                     />
                   </div>

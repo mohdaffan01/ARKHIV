@@ -32,6 +32,7 @@ Consult and update the relevant documents based on the task:
 
 | Document | Primary Topics Defined | When to Consult & Update |
 |---|---|---|
+| [`00_CODE_MAP.md`](../../docs/00_CODE_MAP.md) | Compact exact-line lookup map: Frontend/UI/CSS, Backend modules, API/DB/Status/UI doc line ranges | **Always read FIRST** before any other doc; update line ranges whenever a mapped section shifts by 10+ lines or new files are added |
 | [`01_Product/PRD.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/01_Product/PRD.md) | Product vision, target users, problem statement, functional & non-functional requirements | Before adding, altering, or removing functional product requirements |
 | [`01_Product/ROADMAP.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/01_Product/ROADMAP.md) | Phase milestones (Phase 1-4), timeline, deliverables | When milestone goals, completion statuses, or future phases shift |
 | [`02_Architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/SYSTEM_ARCHITECTURE.md) | High-level system design, component diagrams, data flows, RAG pipeline | Before making architectural decisions or cross-cutting structural changes |

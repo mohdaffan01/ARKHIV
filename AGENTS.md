@@ -5,11 +5,11 @@ Welcome to the **ARKHIV (AI Knowledge Management System)** repository. This docu
 > [!IMPORTANT]
 > **MANDATORY PROTOCOL FOR ALL AI AGENTS:**
 > 1. **DO NOT scan or read the entire codebase blindly.** Grepping or reading files indiscriminately is strictly prohibited.
-> 2. **ALWAYS read documentation first** before touching any code. Start with [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md).
-> 3. Based on the documentation, identify the specific component, route, controller, or model file responsible for your task and inspect **ONLY** those files.
+> 2. **ALWAYS read [`docs/00_CODE_MAP.md`](docs/00_CODE_MAP.md) FIRST** before touching any code or reading large `.md` files. It maps every Frontend UI element, CSS line range, Backend module, and docs section to exact `StartLine–EndLine` ranges.
+> 3. Jump straight to **ONLY** the mapped component/route/controller/model/CSS/doc **line range** (do NOT read entire `PROJECT_STATUS.md`, `UI_UX.md`, `API_REFERENCE.md`, or multi-thousand-line CSS files).
 > 4. **ALWAYS read and apply the [`full-stack-quality`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/skills/full-stack-quality/SKILL.md) skill** (and only the relevant `references/*.md` file) whenever making any code, schema, API, UI, security, testing, or documentation change.
 > 5. Make minimal, surgical changes adhering to existing patterns.
-> 6. **Update documentation IMMEDIATELY every single time** you make a change.
+> 6. **Update documentation IMMEDIATELY every single time** you make a change (and update [`docs/00_CODE_MAP.md`](docs/00_CODE_MAP.md) line ranges if a mapped section shifts by 10+ lines).
 > 7. **Clean Technical Debt**: When a known issue is resolved, completely delete it from [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) instead of keeping it marked as "Resolved".
 
 ---
@@ -113,8 +113,9 @@ ai-kms/
 
 ## 4. Documentation Map & Navigation
 
-Before undertaking any task, consult the appropriate documentation file:
+Before undertaking any task, start with the exact-line lookup map and then consult ONLY the mapped section lines:
 
+- **Exact-Line Code & Docs Map (READ FIRST)**: [`docs/00_CODE_MAP.md`](docs/00_CODE_MAP.md)
 - **Product Vision & Requirements**: [`docs/01_Product/PRD.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/01_Product/PRD.md)
 - **Phase Milestones & Roadmap**: [`docs/01_Product/ROADMAP.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/01_Product/ROADMAP.md)
 - **System Architecture & Data Flows**: [`docs/02_Architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/SYSTEM_ARCHITECTURE.md)

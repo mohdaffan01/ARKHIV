@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   RefreshCw,
   FolderPlus,
+  Plus,
   UploadCloud,
   Bot,
   Layers,
@@ -531,7 +532,7 @@ const DashboardOverview = ({ onSelectTab, onOpenDocumentViewer }) => {
                 className="btn-add-subject-top"
                 onClick={() => setIsCreateSubjectOpen(true)}
               >
-                <FolderPlus size={16} />
+                <Plus size={16} strokeWidth={2.2} />
                 <span>New Vault</span>
               </button>
             </div>

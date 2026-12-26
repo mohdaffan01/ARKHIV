@@ -9,7 +9,7 @@
 | Area / UI Element | Route / Component(s) | Exact CSS File & Line Range | `UI_UX.md` Lines |
 |---|---|---|---|
 | **App Router & Shells** | `Frontend/src/App.jsx`, `Frontend/src/layouts/AppLayout.jsx`, `AuthLayout.jsx` | `Frontend/src/styles/index.css` | `L52–L70` |
-| **4-Theme Tokens** | `Frontend/src/context/ThemeContext.jsx` | `styles/themes/{primary-dark,primary-light,reference-dark,reference-light}.css` (all ~50 lines each) | `L5–L17` |
+| **4-Theme Tokens** | `Frontend/src/context/ThemeContext.jsx` | `styles/themes/{primary-dark,primary-light,reference-dark,reference-light}.css` *(strict theme isolation)* | `L5–L22` |
 | **Splash / Preloader** | `Frontend/index.html`, `components/common/AppSplashScreen.jsx` | `Frontend/src/styles/splash.css` | `L20–L24` |
 | **Brand Logo** | `components/common/Logo.jsx` | `Frontend/src/styles/index.css` | `L45–L51` |
 | **Public Landing Page** | `pages/LandingPage.jsx` | `landing.css`: Navbar `L25–231`, Hero `L232–416`, Mockup `L417–714`, Sections `L715–1022`, CTA `L1023–1115`, Footer `L1116–1206`, Responsive `L1207+` | `L25–L44` |
@@ -23,10 +23,10 @@
 | **Overview KPI Stats Cards** | `components/dashboard/OverviewStats.jsx` | `dashboard-view.css`: `L196–368` | `L160–L165` |
 | **Subject Cards Grid** | `components/dashboard/SubjectCard.jsx` | `dashboard-view.css`: Cards `L369–544`, Topic Drawer `L545–920` | `L174–L183` |
 | **Learning Progress Cards** *(blue)* | `components/dashboard/LearningProgressSection.jsx` | `dashboard-view.css`: Hero & Subject-Wise Cards `L921–1114`, Subject Bars & Light Theme `L1115–1253` | `L166–L168` |
-| **Recent Activity & Uploaded Docs** | `components/dashboard/{RecentActivitySection,UploadedDocsCard}.jsx` | `dashboard-view.css`: `L1254–1649` | `L169–L173` |
-| **Create Subject Modal** | `components/dashboard/CreateSubjectModal.jsx` | `dashboard-view.css`: `L1650–1777` | `L215–L221` |
-| **Subject Detail Modal & Vault Color** | `components/dashboard/SubjectDetailModal.jsx`, `utils/vaultColor.js` | `dashboard-view.css`: Modal `L1778–2768` (Sidebar `L1819`, Main `L2002`, Topics `L2282`, Forms `L2463`), Vault Color `L3399–3532` | `L184–L214` |
-| **Delete Subject Confirm Modal** | `components/dashboard/SubjectDetailModal.jsx`, `DeleteConfirmModal.jsx` | `dashboard-view.css`: `L2825–3032`; `dashboard.css`: `L3211+` | `L194–L202` |
+| **Recent Activity & Uploaded Docs** | `components/dashboard/{RecentActivitySection,UploadedDocsCard}.jsx` | `dashboard-view.css`: `L1247–1642` | `L174–L178` |
+| **Create Subject Modal** | `components/dashboard/CreateSubjectModal.jsx` | `dashboard-view.css`: `L1643–1770` | `L220–L226` |
+| **Subject Detail Modal & Vault Color** | `components/dashboard/SubjectDetailModal.jsx`, `utils/vaultColor.js` | `dashboard-view.css`: Modal `L1771–2761` (Sidebar `L1812`, Main `L1995`, Topics `L2275`, Forms `L2456`), Vault Color `L3373–3506` | `L189–L219` |
+| **Delete Subject Confirm Modal** | `components/dashboard/SubjectDetailModal.jsx`, `DeleteConfirmModal.jsx` | `dashboard-view.css`: `L2818–3025`; `dashboard.css`: `L3211+` | `L199–L207` |
 | **Upload Content Modal** | `components/dashboard/UploadModal.jsx` | `dashboard.css`: `L2470–2919` (Dropzone `L2571`, Fields `L2674`, Footer `L2799`, Alerts `L2849`) | `L131–L142` |
 | **Document Viewer Modal** | `components/dashboard/DocumentViewerModal.jsx` | `dashboard.css`: `L2920–3210` (Split `L2989`, Meta `L3050`, Status `L3108`, Actions `L3142`) | `L143–L151` |
 | **Notes & PDF Vault** | `pages/Notes.jsx`, `components/dashboard/NotesView.jsx` | `notes.css`: Header `L41–110`, Stats `L111–183`, Search `L184–227`, Pills `L228–268`, Grid `L269–469`, Empty `L470–511` | `L261–L268` |

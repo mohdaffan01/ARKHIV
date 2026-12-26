@@ -11,6 +11,10 @@
   - **Text Colors**: Primary crisp white (`#f8fafc`), secondary muted gray (`#94a3b8`), dim footnote gray (`#64748b`).
   - **Status Accents**: Success green (`#10b981`), Error red (`#ef4444`), Warning amber (`#f59e0b`), Info blue (`#3b82f6`).
   - **Secondary Dark (`reference-dark`)**: Clean cool slate-navy monochrome workspace (`#191c22` canvas, `#22262e` sidebar/cards, `#313744` borders, `#6b8eb5` cool steel accent, monochrome white logo) with full Dashboard card & backdrop overrides.
+  - **Secondary Light (`reference-light`)**: Cool gallery gray & brushed silver workspace (`#f2f3f5` canvas, `#eef1f5` Overview cards, `#f3f5f8 → #e7ebf0` silver Learning Progress cards, `#4e6378` slate ink accent).
+
+> [!IMPORTANT]
+> **Theme Isolation Rule (MANDATORY):** When modifying colors for a specific theme (`primary-dark`, `primary-light`, `reference-dark`, or `reference-light`), edit **ONLY** that theme's `[data-theme='<id>']` block inside `Frontend/src/styles/themes/<id>.css`. Never share selectors across themes in `dashboard-view.css` or let one theme's color change affect another theme.
 - **Typography**: Clean sans-serif system font stack with high readability contrast.
 - **Visual Effects**: Subtle glassmorphism, dotted background pattern (`.dotted-background`), soft drop-shadows, rounded corners (`8px` to `16px`), and smooth transition hover effects.
 

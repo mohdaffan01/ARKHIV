@@ -336,33 +336,27 @@
   transition: stroke-dasharray 0.5s ease;
 }
 
-[data-theme='primary-light'] .stat-card,
-[data-theme='reference-light'] .stat-card {
+[data-theme='primary-light'] .stat-card {
   background: #f1fbf7;
   border-color: rgba(13, 163, 127, 0.2);
   box-shadow: 0 8px 20px rgba(13, 163, 127, 0.06);
 }
 
-[data-theme='primary-light'] .stat-card:hover,
-[data-theme='reference-light'] .stat-card:hover {
+[data-theme='primary-light'] .stat-card:hover {
   border-color: rgba(13, 163, 127, 0.55);
   box-shadow: 0 12px 26px rgba(13, 163, 127, 0.14);
 }
 
 [data-theme='primary-light'] .stat-card-label,
-[data-theme='primary-light'] .stat-card-subtext,
-[data-theme='reference-light'] .stat-card-label,
-[data-theme='reference-light'] .stat-card-subtext {
+[data-theme='primary-light'] .stat-card-subtext {
   color: #475569;
 }
 
-[data-theme='primary-light'] .stat-card-value,
-[data-theme='reference-light'] .stat-card-value {
+[data-theme='primary-light'] .stat-card-value {
   color: #0f172a;
 }
 
-[data-theme='primary-light'] .circle-bg,
-[data-theme='reference-light'] .circle-bg {
+[data-theme='primary-light'] .circle-bg {
   stroke: rgba(13, 163, 127, 0.2);
 }
 
@@ -1169,84 +1163,64 @@
   transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Light theme harmony for Learning Progress Cards */
+/* Light theme harmony for Learning Progress Cards (Primary Light only) */
 [data-theme='primary-light'] .progress-hero-card,
-[data-theme='primary-light'] .subject-wise-card,
-[data-theme='reference-light'] .progress-hero-card,
-[data-theme='reference-light'] .subject-wise-card {
+[data-theme='primary-light'] .subject-wise-card {
   background: #f4f8ff;
   border-color: #d7e4f8;
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
 }
 
 [data-theme='primary-light'] .progress-hero-card:hover,
-[data-theme='primary-light'] .subject-wise-card:hover,
-[data-theme='reference-light'] .progress-hero-card:hover,
-[data-theme='reference-light'] .subject-wise-card:hover {
+[data-theme='primary-light'] .subject-wise-card:hover {
   border-color: #60a5fa;
   box-shadow: 0 14px 30px rgba(37, 99, 235, 0.14);
 }
 
-[data-theme='primary-light'] .progress-card-header,
-[data-theme='reference-light'] .progress-card-header {
+[data-theme='primary-light'] .progress-card-header {
   border-bottom-color: #dbeafe;
 }
 
 [data-theme='primary-light'] .progress-card-header h3,
 [data-theme='primary-light'] .radial-percentage,
 [data-theme='primary-light'] .pill-val,
-[data-theme='primary-light'] .row-subject-name,
-[data-theme='reference-light'] .progress-card-header h3,
-[data-theme='reference-light'] .radial-percentage,
-[data-theme='reference-light'] .pill-val,
-[data-theme='reference-light'] .row-subject-name {
+[data-theme='primary-light'] .row-subject-name {
   color: #0f172a;
 }
 
 [data-theme='primary-light'] .radial-label,
 [data-theme='primary-light'] .mastery-desc,
-[data-theme='primary-light'] .row-topic-ratio,
-[data-theme='reference-light'] .radial-label,
-[data-theme='reference-light'] .mastery-desc,
-[data-theme='reference-light'] .row-topic-ratio {
+[data-theme='primary-light'] .row-topic-ratio {
   color: #475569;
 }
 
 [data-theme='primary-light'] .progress-icon,
-[data-theme='primary-light'] .row-percent-tag,
-[data-theme='reference-light'] .progress-icon,
-[data-theme='reference-light'] .row-percent-tag {
+[data-theme='primary-light'] .row-percent-tag {
   color: #2563eb;
 }
 
-[data-theme='primary-light'] .subject-count-tag,
-[data-theme='reference-light'] .subject-count-tag {
+[data-theme='primary-light'] .subject-count-tag {
   background: #dbeafe;
   border-color: #93c5fd;
   color: #1d4ed8;
 }
 
-[data-theme='primary-light'] .stat-pill,
-[data-theme='reference-light'] .stat-pill {
+[data-theme='primary-light'] .stat-pill {
   background: #ffffff;
   border-color: #dbeafe;
 }
 
-[data-theme='primary-light'] .pill-lbl,
-[data-theme='reference-light'] .pill-lbl {
+[data-theme='primary-light'] .pill-lbl {
   color: #2563eb;
 }
 
 [data-theme='primary-light'] .radial-bg,
-[data-theme='primary-light'] .row-bar-track,
-[data-theme='reference-light'] .radial-bg,
-[data-theme='reference-light'] .row-bar-track {
+[data-theme='primary-light'] .row-bar-track {
   stroke: #dbeafe;
   background: #dbeafe;
 }
 
-[data-theme='primary-light'] .radial-bg,
-[data-theme='reference-light'] .radial-bg {
+[data-theme='primary-light'] .radial-bg {
   background: transparent;
 }
 

@@ -57,7 +57,7 @@
 | **Auth & User Profile** | `user.routes.js` | `user.Controller.js` | `user.model.js` | `user.repository.js` | `utils/{generateToken,sendEmail,apiKeyCrypto}.js` | `L46–L238` | `L22–L51` |
 | **Documents (Upload/List/Stats/Del)** | `document.routes.js` | `document.controller.js` | `document.model.js` | `document.repository.js` | `documentProcessor.js`, `officeExtractor.js` | `L239–L298` | `L52–L77` |
 | **Knowledge / RAG / Chat** | `knowledge.routes.js` | `knowledge.controller.js` | — *(ChromaDB)* | — | `chromaService.js`, `embeddingService.js`, `textCleaner.js`, `textChunker.js`, `officeExtractor.js` | `L299–L363` | `L193–L225` |
-| **Progress & Curriculum** | `progress.routes.js` | `progress.controller.js` | `progress.model.js` | `progress.repository.js` | `topicExtractor.service.js` | `L364–L458` | `L78–L130` |
+| **Progress & Curriculum** | `progress.routes.js` | `progress.controller.js` | `progress.model.js` | `progress.repository.js` | `headingExtractor.service.js`, `topicExtractor.service.js` | `L364–L458` | `L78–L130` |
 | **Flashcards** | `flashcard.routes.js` | `flashcard.controller.js` | `flashcard.model.js` | `flashcard.repository.js` | — | `L459–L528` | `L131–L160` |
 | **Quizzes** | `quiz.routes.js` | `quiz.controller.js` | `quiz.model.js` | `quiz.repository.js` | — | `L529–L588` | `L161–L192` |
 | **Middlewares** | — | — | — | — | `middleware/{authMiddleware,errorMiddleware,uploadMiddleware}.js` | `L3–L30` | `L226–L245` |
@@ -87,3 +87,15 @@
 2. **Backend/API tweak** (e.g., *"fix flashcard generation"*): Find the row in Section 3 → read **only** `flashcard.routes.js`, `flashcard.controller.js`, and `API_REFERENCE.md` `L432–L501`.
 3. **Update docs in place**: When updating `PROJECT_STATUS.md`, `UI_UX.md`, `API_REFERENCE.md`, or `DATABASE_SCHEMA.md`, read/edit **only** the mapped section range.
 4. **Keep ranges honest**: If you insert/delete 10+ lines above a mapped CSS/doc anchor, refresh that file's line numbers in this table.
+
+---
+
+## 6. Runtime Flows Quick Reference (*"Project mein kya ho raha hai?"*)
+
+| Flow | Exact Step-by-Step Pipeline | AI Used? | Key File(s) |
+|---|---|---|---|
+| **PDF Upload → Topic Extraction** | `pdf-parse` extracts full text → `headingExtractor.service.js` scans **100% of document** locally (`0` tokens), filters noise/MCQs, samples evenly across pages if needed → compact **`≤ 5,500` char** outline sent to **Gemini** → `{ name, subtopics }` JSON saved in `Progress` *(regex fallback if Gemini unavailable)* | **Yes (Gemini)** on compact `≤ 5.5k` char heading outline | `document.controller.js`, `headingExtractor.service.js`, `topicExtractor.service.js` |
+| **RAG Chunking & Vector Indexing** | `pdf-parse` / `officeExtractor.js` → `cleanText()` → `chunkText(800 chars, 100 overlap)` → `Ollama nomic-embed-text` embeds **1 chunk at a time** into `768`-dim vector *(zero-vector fallback if offline)* → stored in **ChromaDB** (`knowledge_chunks`) | **Local Ollama only** *(NO Gemini)* | `documentProcessor.js`, `textCleaner.js`, `textChunker.js`, `embeddingService.js`, `chromaService.js` |
+| **RAG Chat Q&A** | User question → ChromaDB returns **top `8` relevant chunks** (`~6,400` chars max) → **Gemini** answers grounded in those 8 chunks *(Summary mode sends up to `80k` chars; offline fallback caps at `35k` chars)* | **Yes (Gemini)** | `knowledge.controller.js` |
+| **BYOK Gemini API Key** | User enters personal key in `Profile → API Keys` → encrypted **AES-256-GCM** (`select: false` in `users`) → `resolveGeminiApiKey(userId)` decrypts per request; falls back to server `GEMINI_API_KEY` if unset | — | `apiKeyCrypto.js`, `user.Controller.js`, `UserProfileFlyout.jsx` |
+| **Flashcards & Quizzes** | Reads completed topics from `Progress` + reference text from uploaded docs → **Gemini** generates cards/MCQs *(heuristic fallback if unavailable)* | **Yes (Gemini)** | `flashcard.controller.js`, `quiz.controller.js` |

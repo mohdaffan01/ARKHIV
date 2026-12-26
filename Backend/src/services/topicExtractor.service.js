@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { PDFParse } from 'pdf-parse';
 import { extractOfficeDocumentText } from './officeExtractor.js';
+import { buildAiHeadingSnippet } from './headingExtractor.service.js';
 
 /**
  * Clean and normalize a topic or subtopic name string
@@ -223,25 +224,34 @@ export const extractHierarchicalTopicsWithAI = async (rawText, docTitle = '', su
     const apiKey = apiKeyOverride || process.env.GEMINI_API_KEY;
     if (!apiKey || !rawText || rawText.trim().length < 50) return null;
 
-    // Grab first 35,000 characters which contains syllabus, table of contents, and major unit headings
-    const snippet = rawText.substring(0, 35000);
+    // Pre-filter candidate headings across the ENTIRE document locally (0 AI tokens)
+    // so even 100+ page PDFs without a Table of Contents are fully covered in ~5,500 chars.
+    const { snippet, strategy, totalInputChars, selectedCount } = buildAiHeadingSnippet(rawText, {
+      maxChars: 5500,
+    });
+    if (!snippet || snippet.trim().length < 20) return null;
+
+    console.log(
+      `[TopicExtractor AI] Strategy=${strategy} | Input=${totalInputChars} chars -> Snippet=${snippet.length} chars (${selectedCount} headings)`
+    );
 
     const prompt = `You are an expert academic curriculum analyzer for ARKHIV (AI Knowledge Management System).
-Analyze the following text extracted from an academic study document / textbook / lecture notes (${docTitle || subjectName || 'Study Material'}) and extract the real academic chapters or units and their conceptual subtopics.
+Analyze the following outline/headings extracted across the ENTIRE academic document (${docTitle || subjectName || 'Study Material'}) and organize them into real academic chapters or units with conceptual subtopics.
 
 STRICT RULES:
-1. ONLY extract genuine academic topics, chapters/units, and conceptual subtopics.
-2. COMPLETELY IGNORE multiple-choice questions (MCQs), questions starting with "Which of the following", practice exercises, numbered exam questions, exam instructions, author names, college headers, and page numbers.
-3. Return a clean JSON array with this exact structure:
+1. ONLY include genuine academic topics, chapters/units, and conceptual subtopics.
+2. Preserve coverage from start to end of the document (do not drop later chapters).
+3. COMPLETELY IGNORE multiple-choice questions (MCQs), questions, practice exercises, exam instructions, author names, college headers, and page numbers.
+4. Return a clean JSON array with this exact structure:
 [
   {
     "name": "Chapter or Unit Name (e.g. Unit-I: Language Translation & Lexical Analysis)",
     "subtopics": ["Subtopic 1", "Subtopic 2", "Subtopic 3"]
   }
 ]
-4. Return ONLY valid raw JSON (no markdown formatting, no other explanation).
+5. Return ONLY valid raw JSON (no markdown formatting, no other explanation).
 
-DOCUMENT TEXT:
+DOCUMENT OUTLINE / TEXT:
 ${snippet}`;
 
     const models = [

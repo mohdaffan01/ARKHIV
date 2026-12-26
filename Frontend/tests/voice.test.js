@@ -1,5 +1,4 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import { describe, expect, it } from 'vitest';
 
 import {
   supportsVoiceInput,
@@ -9,42 +8,44 @@ import {
   extractVoiceTranscript,
 } from '../src/utils/voice.js';
 
-test('detects browser speech recognition support', () => {
-  const fakeWindow = {
-    SpeechRecognition: function DummySpeechRecognition() {},
-  };
+describe('voice utilities', () => {
+  it('detects browser speech recognition support', () => {
+    const fakeWindow = {
+      SpeechRecognition: function DummySpeechRecognition() {},
+    };
 
-  assert.equal(supportsVoiceInput(fakeWindow), true);
-  assert.equal(getVoiceRecognitionCtor(fakeWindow), fakeWindow.SpeechRecognition);
-});
+    expect(supportsVoiceInput(fakeWindow)).toBe(true);
+    expect(getVoiceRecognitionCtor(fakeWindow)).toBe(fakeWindow.SpeechRecognition);
+  });
 
-test('detects browser text-to-speech support', () => {
-  const fakeWindow = {
-    speechSynthesis: {
-      speak: () => {},
-    },
-  };
+  it('detects browser text-to-speech support', () => {
+    const fakeWindow = {
+      speechSynthesis: {
+        speak: () => {},
+      },
+    };
 
-  assert.equal(supportsTextToSpeech(fakeWindow), true);
-});
+    expect(supportsTextToSpeech(fakeWindow)).toBe(true);
+  });
 
-test('falls back safely when speech synthesis is unavailable', () => {
-  const fakeWindow = {};
+  it('falls back safely when speech synthesis is unavailable', () => {
+    const fakeWindow = {};
 
-  assert.doesNotThrow(() => speakText(fakeWindow, 'Hello there'));
-  assert.equal(supportsVoiceInput(fakeWindow), false);
-  assert.equal(supportsTextToSpeech(fakeWindow), false);
-});
+    expect(() => speakText(fakeWindow, 'Hello there')).not.toThrow();
+    expect(supportsVoiceInput(fakeWindow)).toBe(false);
+    expect(supportsTextToSpeech(fakeWindow)).toBe(false);
+  });
 
-test('uses the current speech result instead of repeating earlier partial phrases', () => {
-  const fakeEvent = {
-    resultIndex: 2,
-    results: [
-      [{ transcript: 'What' }],
-      [{ transcript: 'What can' }],
-      [{ transcript: 'What can you do for me' }],
-    ],
-  };
+  it('uses the current speech result instead of repeating earlier partial phrases', () => {
+    const fakeEvent = {
+      resultIndex: 2,
+      results: [
+        [{ transcript: 'What' }],
+        [{ transcript: 'What can' }],
+        [{ transcript: 'What can you do for me' }],
+      ],
+    };
 
-  assert.equal(extractVoiceTranscript(fakeEvent), 'What can you do for me');
+    expect(extractVoiceTranscript(fakeEvent)).toBe('What can you do for me');
+  });
 });

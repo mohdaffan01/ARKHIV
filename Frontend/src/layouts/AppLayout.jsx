@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
-import Sidebar from '../components/dashboard/Sidebar';
+import SidebarLayout from './SidebarLayout';
 import DocumentViewerModal from '../components/dashboard/DocumentViewerModal';
 import { queryKnowledgeChatApi } from '../api/knowledgeApi';
 import '../styles/dashboard-view.css';
@@ -127,7 +127,7 @@ const AppLayout = () => {
 
   return (
     <div className="dashboard-layout">
-      <Sidebar 
+      <SidebarLayout 
         onNewChat={handleNewChat} 
         activeTab={activeTab} 
         onSelectTab={handleSelectTab} 

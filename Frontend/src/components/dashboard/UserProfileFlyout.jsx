@@ -5,32 +5,18 @@ import {
   Shield,
   X,
   LogOut,
-  FileText,
-  Folder,
   Edit3,
   Pencil,
   KeyRound,
   Key,
-  Trash2,
-  Save,
-  Eye,
-  EyeOff,
-  CheckCircle,
-  AlertCircle,
-  Loader2,
   LayoutDashboard,
-  ChevronRight,
   Palette,
-  Check,
 } from 'lucide-react';
-import {
-  updateProfileApi,
-  changePasswordApi,
-  getApiKeyStatusApi,
-  saveApiKeyApi,
-  deleteApiKeyApi,
-} from '../../api/authApi';
-import { useTheme } from '../../context/ThemeContext';
+import ProfileOverviewTab from '../profile/ProfileOverviewTab';
+import EditProfileTab from '../profile/EditProfileTab';
+import SecurityPasswordTab from '../profile/SecurityPasswordTab';
+import ApiKeysTab from '../profile/ApiKeysTab';
+import ThemeTab from '../profile/ThemeTab';
 
 const UserProfileFlyout = ({
   user,
@@ -42,257 +28,14 @@ const UserProfileFlyout = ({
   onSelectTab,
 }) => {
   const [view, setView] = useState('overview'); // 'overview' | 'edit' | 'password' | 'apikeys' | 'theme'
-  const { theme: activeTheme, setTheme, themes } = useTheme();
-
-  // Edit Profile Form State (Name only, no picture)
-  const [editName, setEditName] = useState(user?.name || '');
-  const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
-  const [profileSuccess, setProfileSuccess] = useState('');
-  const [profileError, setProfileError] = useState('');
-
-  // Change Password Form State
-  const [passwordForm, setPasswordForm] = useState({
-    currentPassword: '',
-    newPassword: '',
-    confirmNewPassword: '',
-  });
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [isChangingPassword, setIsChangingPassword] = useState(false);
-  const [passwordSuccess, setPasswordSuccess] = useState('');
-  const [passwordError, setPasswordError] = useState('');
-
-  // Custom AI API Key State (Auto-detects Gemini / Groq / OpenRouter)
-  const [apiKeyInput, setApiKeyInput] = useState('');
-  const [showApiKey, setShowApiKey] = useState(false);
-  const [apiKeyStatus, setApiKeyStatus] = useState({
-    hasCustomKey: false,
-    maskedKey: null,
-    provider: null,
-    providerLabel: null,
-    serverKeyAvailable: false,
-  });
-
-  const detectClientProvider = (val = '') => {
-    const t = val.trim();
-    const lower = t.toLowerCase();
-    if (
-      lower === 'ollama' ||
-      lower.startsWith('ollama:') ||
-      /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?(?:\/.*)?$/i.test(t)
-    ) {
-      return { id: 'ollama', label: 'Local Ollama' };
-    }
-    if (t.startsWith('gsk_')) return { id: 'groq', label: 'Groq' };
-    if (t.startsWith('sk-or-')) return { id: 'openrouter', label: 'OpenRouter' };
-    if (t.startsWith('sk-ant-')) return { id: 'anthropic', label: 'Anthropic Claude' };
-    if (t.startsWith('AIza')) return { id: 'gemini', label: 'Google Gemini' };
-    if (/^sk-[a-f0-9]{32}$/i.test(t)) return { id: 'deepseek', label: 'DeepSeek' };
-    if (t.startsWith('sk-proj-') || t.startsWith('sk-svcacct-') || t.startsWith('sk-')) {
-      return { id: 'openai', label: 'OpenAI' };
-    }
-    return null;
-  };
-
-  const detectedInputProvider = detectClientProvider(apiKeyInput);
-  const [isLoadingApiKey, setIsLoadingApiKey] = useState(false);
-  const [isSavingApiKey, setIsSavingApiKey] = useState(false);
-  const [apiKeySuccess, setApiKeySuccess] = useState('');
-  const [apiKeyError, setApiKeyError] = useState('');
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
+      if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
-
-  const loadApiKeyStatus = async () => {
-    try {
-      setIsLoadingApiKey(true);
-      const res = await getApiKeyStatusApi();
-      setApiKeyStatus({
-        hasCustomKey: Boolean(res?.hasCustomKey),
-        maskedKey: res?.maskedKey || null,
-        provider: res?.provider || null,
-        providerLabel: res?.providerLabel || null,
-        serverKeyAvailable: Boolean(res?.serverKeyAvailable),
-      });
-    } catch (err) {
-      setApiKeyError(err.response?.data?.message || 'Could not load API key status.');
-    } finally {
-      setIsLoadingApiKey(false);
-    }
-  };
-
-  const switchTab = (nextView) => {
-    if (nextView === 'edit') {
-      setEditName(user?.name || '');
-      setProfileError('');
-      setProfileSuccess('');
-    } else if (nextView === 'password') {
-      setPasswordForm({ currentPassword: '', newPassword: '', confirmNewPassword: '' });
-      setPasswordError('');
-      setPasswordSuccess('');
-    } else if (nextView === 'apikeys') {
-      setApiKeyInput('');
-      setShowApiKey(false);
-      setApiKeyError('');
-      setApiKeySuccess('');
-      loadApiKeyStatus();
-    }
-    setView(nextView);
-  };
-
-  const handleSaveApiKey = async (e) => {
-    e.preventDefault();
-    setApiKeyError('');
-    setApiKeySuccess('');
-
-    const trimmed = apiKeyInput.trim();
-    if (!trimmed) {
-      setApiKeyError('Please enter an API key or type "ollama" for local LLM.');
-      return;
-    }
-    const detected = detectClientProvider(trimmed);
-    if (!detected) {
-      setApiKeyError('Unsupported key format. Supported: Gemini, Groq, OpenRouter, Claude, DeepSeek, OpenAI, or "ollama".');
-      return;
-    }
-    if (detected.id !== 'ollama' && (trimmed.length < 20 || trimmed.length > 256 || /\s/.test(trimmed))) {
-      setApiKeyError('Invalid key format. Must be 20–256 characters with no spaces.');
-      return;
-    }
-
-    try {
-      setIsSavingApiKey(true);
-      const res = await saveApiKeyApi(trimmed);
-      setApiKeyStatus((prev) => ({
-        ...prev,
-        hasCustomKey: true,
-        maskedKey: res?.maskedKey || null,
-        provider: res?.provider || null,
-        providerLabel: res?.providerLabel || null,
-      }));
-      setApiKeyInput('');
-      setShowApiKey(false);
-      setApiKeySuccess(res?.message || 'API key saved securely!');
-    } catch (err) {
-      setApiKeyError(err.response?.data?.message || err.message || 'Failed to save API key.');
-    } finally {
-      setIsSavingApiKey(false);
-    }
-  };
-
-  const handleRemoveApiKey = async () => {
-    setApiKeyError('');
-    setApiKeySuccess('');
-    try {
-      setIsSavingApiKey(true);
-      const res = await deleteApiKeyApi();
-      setApiKeyStatus({
-        hasCustomKey: false,
-        maskedKey: null,
-        provider: null,
-        providerLabel: null,
-        serverKeyAvailable: Boolean(res?.serverKeyAvailable),
-      });
-      setApiKeyInput('');
-      setApiKeySuccess('Custom API key removed. Reverted to server default.');
-    } catch (err) {
-      setApiKeyError(err.response?.data?.message || err.message || 'Failed to remove API key.');
-    } finally {
-      setIsSavingApiKey(false);
-    }
-  };
-
-  // Handle Profile Update
-  const handleProfileSubmit = async (e) => {
-    e.preventDefault();
-    setProfileError('');
-    setProfileSuccess('');
-
-    if (!editName.trim()) {
-      setProfileError('Full name cannot be empty.');
-      return;
-    }
-
-    try {
-      setIsUpdatingProfile(true);
-      const res = await updateProfileApi({
-        name: editName.trim(),
-      });
-
-      if (onUserUpdate) {
-        onUserUpdate({
-          ...user,
-          name: res?.name || editName.trim(),
-        });
-      }
-
-      setProfileSuccess('Profile updated successfully!');
-      setTimeout(() => {
-        setProfileSuccess('');
-        setView('overview');
-      }, 1100);
-    } catch (err) {
-      setProfileError(err.response?.data?.message || err.message || 'Failed to update profile.');
-    } finally {
-      setIsUpdatingProfile(false);
-    }
-  };
-
-  // Handle Password Update
-  const handlePasswordSubmit = async (e) => {
-    e.preventDefault();
-    setPasswordError('');
-    setPasswordSuccess('');
-
-    const { currentPassword, newPassword, confirmNewPassword } = passwordForm;
-
-    if (!currentPassword || !newPassword || !confirmNewPassword) {
-      setPasswordError('Please fill in all password fields.');
-      return;
-    }
-
-    if (newPassword.length < 8) {
-      setPasswordError('New password must be at least 8 characters long.');
-      return;
-    }
-
-    if (newPassword !== confirmNewPassword) {
-      setPasswordError('New passwords do not match.');
-      return;
-    }
-
-    try {
-      setIsChangingPassword(true);
-      await changePasswordApi({
-        currentPassword,
-        newPassword,
-        confirmNewPassword,
-      });
-
-      setPasswordSuccess('Password changed successfully!');
-      setPasswordForm({
-        currentPassword: '',
-        newPassword: '',
-        confirmNewPassword: '',
-      });
-
-      setTimeout(() => {
-        setPasswordSuccess('');
-        setView('overview');
-      }, 1300);
-    } catch (err) {
-      setPasswordError(err.response?.data?.message || err.message || 'Failed to update password.');
-    } finally {
-      setIsChangingPassword(false);
-    }
-  };
 
   const modalContent = (
     <div
@@ -314,7 +57,7 @@ const UserProfileFlyout = ({
             <button
               type="button"
               className={`sidebar-nav-item ${view === 'overview' ? 'active' : ''}`}
-              onClick={() => switchTab('overview')}
+              onClick={() => setView('overview')}
             >
               <User size={16} />
               <span>Profile Overview</span>
@@ -323,7 +66,7 @@ const UserProfileFlyout = ({
             <button
               type="button"
               className={`sidebar-nav-item ${view === 'edit' ? 'active' : ''}`}
-              onClick={() => switchTab('edit')}
+              onClick={() => setView('edit')}
             >
               <Edit3 size={16} />
               <span>Edit Profile</span>
@@ -332,7 +75,7 @@ const UserProfileFlyout = ({
             <button
               type="button"
               className={`sidebar-nav-item ${view === 'password' ? 'active' : ''}`}
-              onClick={() => switchTab('password')}
+              onClick={() => setView('password')}
             >
               <KeyRound size={16} />
               <span>Security & Password</span>
@@ -341,7 +84,7 @@ const UserProfileFlyout = ({
             <button
               type="button"
               className={`sidebar-nav-item ${view === 'apikeys' ? 'active' : ''}`}
-              onClick={() => switchTab('apikeys')}
+              onClick={() => setView('apikeys')}
             >
               <Key size={16} />
               <span>API Keys</span>
@@ -350,7 +93,7 @@ const UserProfileFlyout = ({
             <button
               type="button"
               className={`sidebar-nav-item ${view === 'theme' ? 'active' : ''}`}
-              onClick={() => switchTab('theme')}
+              onClick={() => setView('theme')}
             >
               <Palette size={16} />
               <span>Theme</span>
@@ -369,7 +112,6 @@ const UserProfileFlyout = ({
             </span>
           </div>
 
-          {/* Dashboard Overview CTA */}
           <button
             type="button"
             className="sidebar-ai-cta"
@@ -382,7 +124,6 @@ const UserProfileFlyout = ({
             <span>Dashboard Overview</span>
           </button>
 
-          {/* Sign Out Button */}
           <button
             type="button"
             className="sidebar-delete-subject-btn"
@@ -398,7 +139,6 @@ const UserProfileFlyout = ({
 
         {/* Right Main Content Panel */}
         <div className="subject-modal-main">
-          {/* Top Bar */}
           <div className="modal-main-topbar">
             <div className="main-subject-title-row">
               <div
@@ -417,7 +157,7 @@ const UserProfileFlyout = ({
                   <button
                     type="button"
                     className="btn-edit-subject-title"
-                    onClick={() => switchTab('edit')}
+                    onClick={() => setView('edit')}
                     title="Edit display name"
                   >
                     <Pencil size={13} />
@@ -447,451 +187,32 @@ const UserProfileFlyout = ({
             </button>
           </div>
 
-          {/* Scrollable Main Content */}
           <div className="modal-main-scroll-content">
             {view === 'overview' && (
-              <div className="profile-modal-section">
-                <div className="content-intro-row">
-                  <div>
-                    <h3 className="tab-heading">Account & Workspace Overview</h3>
-                    <p className="tab-subheading">
-                      View your study vault statistics and manage your ARKHIV profile settings.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Quick Stats Grid */}
-                <div className="profile-modal-stats-grid">
-                  <div
-                    className="profile-modal-stat-card"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => {
-                      if (onSelectTab) onSelectTab('notes');
-                      onClose();
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && onSelectTab) {
-                        onSelectTab('notes');
-                        onClose();
-                      }
-                    }}
-                  >
-                    <div className="stat-card-icon docs">
-                      <FileText size={18} />
-                    </div>
-                    <div className="stat-card-info">
-                      <span className="stat-card-num">{docCount}</span>
-                      <span className="stat-card-label">Uploaded Documents</span>
-                    </div>
-                    <ChevronRight size={16} className="profile-card-arrow" />
-                  </div>
-
-                  <div
-                    className="profile-modal-stat-card"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => {
-                      if (onSelectTab) onSelectTab('dashboard');
-                      onClose();
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && onSelectTab) {
-                        onSelectTab('dashboard');
-                        onClose();
-                      }
-                    }}
-                  >
-                    <div className="stat-card-icon subjects">
-                      <Folder size={18} />
-                    </div>
-                    <div className="stat-card-info">
-                      <span className="stat-card-num">{subjectCount}</span>
-                      <span className="stat-card-label">Active Subjects</span>
-                    </div>
-                    <ChevronRight size={16} className="profile-card-arrow" />
-                  </div>
-                </div>
-
-                {/* Quick Account Actions */}
-                <div className="profile-modal-actions-card">
-                  <button
-                    type="button"
-                    className="profile-modal-action-row"
-                    onClick={() => switchTab('edit')}
-                  >
-                    <div className="menu-item-left">
-                      <Edit3 size={16} className="menu-item-icon edit" />
-                      <div>
-                        <span className="action-row-title">Edit Profile</span>
-                        <span className="action-row-desc">Update your display name</span>
-                      </div>
-                    </div>
-                    <ChevronRight size={16} className="profile-card-arrow" />
-                  </button>
-
-                  <button
-                    type="button"
-                    className="profile-modal-action-row"
-                    onClick={() => switchTab('password')}
-                  >
-                    <div className="menu-item-left">
-                      <KeyRound size={16} className="menu-item-icon password" />
-                      <div>
-                        <span className="action-row-title">Change Password</span>
-                        <span className="action-row-desc">Update your account security credentials</span>
-                      </div>
-                    </div>
-                    <ChevronRight size={16} className="profile-card-arrow" />
-                  </button>
-                </div>
-              </div>
+              <ProfileOverviewTab
+                docCount={docCount}
+                subjectCount={subjectCount}
+                onSelectTab={onSelectTab}
+                onSwitchTab={setView}
+                onClose={onClose}
+              />
             )}
-
             {view === 'edit' && (
-              <div className="profile-modal-section">
-                <div className="content-intro-row">
-                  <div>
-                    <h3 className="tab-heading">Edit Profile</h3>
-                    <p className="tab-subheading">
-                      Update the display name shown across your ARKHIV workspace.
-                    </p>
-                  </div>
-                </div>
-
-                {profileError && (
-                  <div className="flyout-alert error">
-                    <AlertCircle size={15} />
-                    <span>{profileError}</span>
-                  </div>
-                )}
-
-                {profileSuccess && (
-                  <div className="flyout-alert success">
-                    <CheckCircle size={15} />
-                    <span>{profileSuccess}</span>
-                  </div>
-                )}
-
-                <form onSubmit={handleProfileSubmit} className="profile-modal-form">
-                  <div className="form-group">
-                    <label htmlFor="modal-edit-name">Full Name</label>
-                    <input
-                      id="modal-edit-name"
-                      type="text"
-                      className="flyout-input"
-                      value={editName}
-                      onChange={(e) => setEditName(e.target.value)}
-                      placeholder="Enter full name"
-                      required
-                      autoFocus
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="modal-email-readonly">Email Address</label>
-                    <input
-                      id="modal-email-readonly"
-                      type="email"
-                      className="flyout-input"
-                      value={user?.email || ''}
-                      disabled
-                      style={{ opacity: 0.65, cursor: 'not-allowed' }}
-                    />
-                  </div>
-
-                  <div className="flyout-form-actions">
-                    <button
-                      type="button"
-                      className="btn-flyout-cancel"
-                      onClick={() => switchTab('overview')}
-                      disabled={isUpdatingProfile}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="btn-flyout-save"
-                      disabled={isUpdatingProfile}
-                    >
-                      {isUpdatingProfile ? (
-                        <>
-                          <Loader2 size={14} className="spinner" />
-                          <span>Saving...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Save size={14} />
-                          <span>Save Changes</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              </div>
+              <EditProfileTab
+                user={user}
+                onUserUpdate={onUserUpdate}
+                onCancel={() => setView('overview')}
+                onSuccessReturn={() => setView('overview')}
+              />
             )}
-
-            {view === 'theme' && (
-              <div className="profile-modal-section">
-                <div className="content-intro-row">
-                  <div>
-                    <h3 className="tab-heading">Appearance & Theme</h3>
-                    <p className="tab-subheading">
-                      Choose your workspace theme. Changes apply immediately and are saved automatically.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="profile-theme-grid">
-                  {themes.map((t) => {
-                    const isSelected = activeTheme === t.id;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        className={`profile-theme-option-card ${isSelected ? 'active' : ''}`}
-                        onClick={() => setTheme(t.id)}
-                        aria-pressed={isSelected}
-                      >
-                        <div className="profile-theme-swatches">
-                          {t.swatches.map((hex, idx) => (
-                            <span
-                              key={idx}
-                              className="profile-theme-swatch"
-                              style={{ backgroundColor: hex }}
-                            />
-                          ))}
-                        </div>
-                        <div className="profile-theme-option-meta">
-                          <span className="action-row-title">{t.label}</span>
-                          <span className="action-row-desc">{t.description}</span>
-                        </div>
-                        {isSelected && (
-                          <span className="profile-theme-active-check">
-                            <Check size={14} />
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
             {view === 'password' && (
-              <div className="profile-modal-section">
-                <div className="content-intro-row">
-                  <div>
-                    <h3 className="tab-heading">Security & Password</h3>
-                    <p className="tab-subheading">
-                      Keep your account secure by using a strong password (minimum 8 characters).
-                    </p>
-                  </div>
-                </div>
-
-                {passwordError && (
-                  <div className="flyout-alert error">
-                    <AlertCircle size={15} />
-                    <span>{passwordError}</span>
-                  </div>
-                )}
-
-                {passwordSuccess && (
-                  <div className="flyout-alert success">
-                    <CheckCircle size={15} />
-                    <span>{passwordSuccess}</span>
-                  </div>
-                )}
-
-                <form onSubmit={handlePasswordSubmit} className="profile-modal-form">
-                  <div className="form-group">
-                    <label htmlFor="modal-curr-pass">Current Password</label>
-                    <div className="password-input-wrapper">
-                      <input
-                        id="modal-curr-pass"
-                        type={showCurrentPassword ? 'text' : 'password'}
-                        className="flyout-input"
-                        value={passwordForm.currentPassword}
-                        onChange={(e) =>
-                          setPasswordForm({ ...passwordForm, currentPassword: e.target.value })
-                        }
-                        placeholder="Enter current password"
-                        required
-                      />
-                      <button
-                        type="button"
-                        className="btn-password-toggle"
-                        onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                      >
-                        {showCurrentPassword ? <EyeOff size={14} /> : <Eye size={14} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="modal-new-pass">New Password (min 8 chars)</label>
-                    <div className="password-input-wrapper">
-                      <input
-                        id="modal-new-pass"
-                        type={showNewPassword ? 'text' : 'password'}
-                        className="flyout-input"
-                        value={passwordForm.newPassword}
-                        onChange={(e) =>
-                          setPasswordForm({ ...passwordForm, newPassword: e.target.value })
-                        }
-                        placeholder="At least 8 characters"
-                        required
-                      />
-                      <button
-                        type="button"
-                        className="btn-password-toggle"
-                        onClick={() => setShowNewPassword(!showNewPassword)}
-                      >
-                        {showNewPassword ? <EyeOff size={14} /> : <Eye size={14} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="modal-confirm-pass">Confirm New Password</label>
-                    <input
-                      id="modal-confirm-pass"
-                      type="password"
-                      className="flyout-input"
-                      value={passwordForm.confirmNewPassword}
-                      onChange={(e) =>
-                        setPasswordForm({ ...passwordForm, confirmNewPassword: e.target.value })
-                      }
-                      placeholder="Re-enter new password"
-                      required
-                    />
-                  </div>
-
-                  <div className="flyout-form-actions">
-                    <button
-                      type="button"
-                      className="btn-flyout-cancel"
-                      onClick={() => switchTab('overview')}
-                      disabled={isChangingPassword}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="btn-flyout-save"
-                      disabled={isChangingPassword}
-                    >
-                      {isChangingPassword ? (
-                        <>
-                          <Loader2 size={14} className="spinner" />
-                          <span>Updating...</span>
-                        </>
-                      ) : (
-                        <>
-                          <KeyRound size={14} />
-                          <span>Update Password</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              </div>
+              <SecurityPasswordTab
+                onCancel={() => setView('overview')}
+                onSuccessReturn={() => setView('overview')}
+              />
             )}
-
-            {view === 'apikeys' && (
-              <div className="profile-modal-section">
-                {apiKeyError && (
-                  <div className="flyout-alert error">
-                    <AlertCircle size={15} />
-                    <span>{apiKeyError}</span>
-                  </div>
-                )}
-
-                {apiKeySuccess && (
-                  <div className="flyout-alert success">
-                    <CheckCircle size={15} />
-                    <span>{apiKeySuccess}</span>
-                  </div>
-                )}
-
-                <form onSubmit={handleSaveApiKey} className="profile-modal-form api-key-form-card">
-                  <div className="form-group">
-                    <div className="api-key-label-row">
-                      <label htmlFor="modal-gemini-api-key">Paste API Key</label>
-                      {apiKeyInput.trim().length >= 4 && (
-                        <span
-                          className={`api-key-detected-badge ${
-                            detectedInputProvider ? 'valid' : 'unknown'
-                          }`}
-                        >
-                          {detectedInputProvider
-                            ? `Detected: ${detectedInputProvider.label}`
-                            : 'Unsupported prefix'}
-                        </span>
-                      )}
-                    </div>
-                    <div className="password-input-wrapper">
-                      <input
-                        id="modal-gemini-api-key"
-                        type={showApiKey ? 'text' : 'password'}
-                        className="flyout-input"
-                        value={apiKeyInput}
-                        onChange={(e) => setApiKeyInput(e.target.value)}
-                        autoComplete="off"
-                      />
-                      <button
-                        type="button"
-                        className="btn-password-toggle"
-                        onClick={() => setShowApiKey(!showApiKey)}
-                        aria-label={showApiKey ? 'Hide API key' : 'Show API key'}
-                      >
-                        {showApiKey ? <EyeOff size={14} /> : <Eye size={14} />}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flyout-form-actions">
-                    {apiKeyStatus.hasCustomKey && (
-                      <button
-                        type="button"
-                        className="btn-api-key-remove"
-                        onClick={handleRemoveApiKey}
-                        disabled={isSavingApiKey}
-                        title="Remove saved API key"
-                      >
-                        <Trash2 size={14} />
-                        <span>Remove</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      className="btn-flyout-cancel"
-                      onClick={() => switchTab('overview')}
-                      disabled={isSavingApiKey}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="btn-flyout-save"
-                      disabled={isSavingApiKey || !apiKeyInput.trim()}
-                    >
-                      {isSavingApiKey ? (
-                        <>
-                          <Loader2 size={14} className="spinner" />
-                          <span>Saving...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Save size={14} />
-                          <span>Save Key</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              </div>
-            )}
+            {view === 'apikeys' && <ApiKeysTab onCancel={() => setView('overview')} />}
+            {view === 'theme' && <ThemeTab />}
           </div>
         </div>
       </div>

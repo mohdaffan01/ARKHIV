@@ -5,12 +5,12 @@ Welcome to the **ARKHIV (AI Knowledge Management System)** repository. This docu
 > [!IMPORTANT]
 > **MANDATORY PROTOCOL FOR ALL AI AGENTS:**
 > 1. **DO NOT scan or read the entire codebase blindly.** Grepping or reading files indiscriminately is strictly prohibited.
-> 2. **ALWAYS read [`docs/00_CODE_MAP.md`](docs/00_CODE_MAP.md) FIRST** before touching any code or reading large `.md` files. It maps every Frontend UI element, CSS line range, Backend module, and docs section to exact `StartLine–EndLine` ranges.
-> 3. Jump straight to **ONLY** the mapped component/route/controller/model/CSS/doc **line range** (do NOT read entire `PROJECT_STATUS.md`, `UI_UX.md`, `API_REFERENCE.md`, or multi-thousand-line CSS files).
+> 2. **ALWAYS use `git grep -n "<symbol|selector|heading>"` FIRST** to locate the exact file(s) and line number(s) before touching any code or large `.md` files.
+> 3. Jump straight to **ONLY** the matched component/route/controller/model/CSS/doc **line range** (do NOT read entire `PROJECT_STATUS.md`, `UI_UX.md`, `API_REFERENCE.md`, or multi-thousand-line CSS files).
 > 4. **ALWAYS read and apply the [`full-stack-quality`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/skills/full-stack-quality/SKILL.md) skill** (and only the relevant `references/*.md` file) whenever making any code, schema, API, UI, security, testing, or documentation change.
 > 5. Make minimal, surgical changes adhering to existing patterns.
-> 6. **Update documentation IMMEDIATELY every single time** you make a change (and update [`docs/00_CODE_MAP.md`](docs/00_CODE_MAP.md) line ranges if a mapped section shifts by 10+ lines).
-> 7. **Clean Technical Debt**: When a known issue is resolved, completely delete it from [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) instead of keeping it marked as "Resolved".
+> 6. **Update documentation IMMEDIATELY every single time** you make a change.
+> 7. **Clean Technical Debt**: When a known issue is resolved, completely delete it from [`PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) instead of keeping it marked as "Resolved".
 
 ---
 
@@ -29,7 +29,7 @@ Welcome to the **ARKHIV (AI Knowledge Management System)** repository. This docu
 ## 2. Project Directory Structure
 
 ```text
-ai-kms/
+ai-knowledge-management-sys/
 │
 ├── .agents/                               # AI agent rules and workflow specifications
 │   ├── rules/
@@ -113,59 +113,58 @@ ai-kms/
 
 ## 4. Documentation Map & Navigation
 
-Before undertaking any task, start with the exact-line lookup map and then consult ONLY the mapped section lines:
+Before undertaking any task, locate exact lines with `git grep -n` and consult ONLY the relevant section:
 
-- **Exact-Line Code & Docs Map (READ FIRST)**: [`docs/00_CODE_MAP.md`](docs/00_CODE_MAP.md)
-- **Product Vision & Requirements**: [`docs/01_Product/PRD.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/01_Product/PRD.md)
-- **Phase Milestones & Roadmap**: [`docs/01_Product/ROADMAP.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/01_Product/ROADMAP.md)
-- **System Architecture & Data Flows**: [`docs/02_Architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/SYSTEM_ARCHITECTURE.md)
-- **User Navigation & Journeys**: [`docs/02_Architecture/APP_FLOW.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/APP_FLOW.md)
-- **UI Design System & Component Specs**: [`docs/03_Design/UI_UX.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/03_Design/UI_UX.md)
-- **Tech Stack & Environment Details**: [`docs/04_Technical/TECH_STACK.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/TECH_STACK.md)
-- **Database Models & Schemas**: [`docs/04_Technical/DATABASE_SCHEMA.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/DATABASE_SCHEMA.md)
-- **Backend API Endpoints**: [`docs/04_Technical/API_REFERENCE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/API_REFERENCE.md)
-- **Backend Testing Architecture**: [`docs/04_Technical/BACKEND_TESTING.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/BACKEND_TESTING.md)
-- **Implementation Sequence**: [`docs/05_Development/IMPLEMENTATION_PLAN.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/05_Development/IMPLEMENTATION_PLAN.md)
-- **Living Project Status**: [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md)
-- **Architecture Decision Records**: [`docs/07_Decisions/ADR/`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/07_Decisions/ADR/)
+- **Product Vision & Requirements**: [`docs/01_Product/PRD.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/01_Product/PRD.md)
+- **Phase Milestones & Roadmap**: [`docs/01_Product/ROADMAP.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/01_Product/ROADMAP.md)
+- **System Architecture & Data Flows**: [`docs/02_Architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/02_Architecture/SYSTEM_ARCHITECTURE.md)
+- **User Navigation & Journeys**: [`docs/02_Architecture/APP_FLOW.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/02_Architecture/APP_FLOW.md)
+- **UI Design System & Component Specs**: [`docs/03_Design/UI_UX.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/03_Design/UI_UX.md)
+- **Tech Stack & Environment Details**: [`docs/04_Technical/TECH_STACK.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/TECH_STACK.md)
+- **Database Models & Schemas**: [`docs/04_Technical/DATABASE_SCHEMA.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/DATABASE_SCHEMA.md)
+- **Backend API Endpoints**: [`docs/04_Technical/API_REFERENCE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/API_REFERENCE.md)
+- **Backend Testing Architecture**: [`docs/04_Technical/BACKEND_TESTING.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/BACKEND_TESTING.md)
+- **Implementation Sequence**: [`docs/05_Development/IMPLEMENTATION_PLAN.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/05_Development/IMPLEMENTATION_PLAN.md)
+- **Living Project Status**: [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md)
+- **Architecture Decision Records**: [`docs/07_Decisions/ADR/`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/07_Decisions/ADR/)
 
 ---
 
 ## 5. AI Development Rules Location
 
 Rules are located in `.agents/rules/` and are automatically discovered by Antigravity:
-1. [`project-rules.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/.agents/rules/project-rules.md): Core restrictions, user mandates, minimal change principle, source of truth.
-2. [`coding-standards.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/.agents/rules/coding-standards.md): Naming standards, folder structure, React 19 and Express 5 quality requirements.
-3. [`documentation-rules.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/.agents/rules/documentation-rules.md): When and how documentation must be updated, cleanup rules for resolved issues.
+1. [`project-rules.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/rules/project-rules.md): Core restrictions, user mandates, minimal change principle, source of truth.
+2. [`coding-standards.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/rules/coding-standards.md): Naming standards, folder structure, React 19 and Express 5 quality requirements.
+3. [`documentation-rules.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/rules/documentation-rules.md): When and how documentation must be updated, cleanup rules for resolved issues.
 
 ---
 
 ## 6. How to Approach New Features
 
-Follow the dedicated workflow in [`.agents/workflows/feature-development.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/.agents/workflows/feature-development.md):
+Follow the dedicated workflow in [`.agents/workflows/feature-development.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/workflows/feature-development.md):
 1. **Understand Task**: Confirm requirements and avoid inventing unrequested features.
-2. **Read Docs First**: Check [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) and relevant technical docs.
+2. **Read Docs First**: Check [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) and relevant technical docs.
 3. **Inspect Targeted Files**: Read ONLY the specific controller, model, route, or component files involved.
 4. **Plan & Implement**: Make minimal, non-breaking additions adhering to coding standards.
 5. **Verify & Test**: Check backend syntax (`node --check`) and verify frontend build (`npm run build --prefix Frontend`).
-6. **Update Documentation**: Update [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) and relevant technical specs.
+6. **Update Documentation**: Update [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) and relevant technical specs.
 
 ---
 
 ## 7. How to Approach Bug Fixes
 
-Follow the dedicated workflow in [`.agents/workflows/bug-fixing.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/.agents/workflows/bug-fixing.md):
+Follow the dedicated workflow in [`.agents/workflows/bug-fixing.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/workflows/bug-fixing.md):
 1. **Understand & Reproduce**: Determine the failure condition and locate the error trace.
 2. **Trace Root Cause**: Inspect only the responsible file identified via documentation.
 3. **Apply Minimal Fix**: Fix the root cause with the smallest surgical change necessary.
 4. **Regression Testing**: Verify the fix does not break related views or API callers.
-5. **Clean Technical Debt**: If the issue was recorded in [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md), **completely delete it from the Known Issues list**.
+5. **Clean Technical Debt**: If the issue was recorded in [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md), **completely delete it from the Known Issues list**.
 
 ---
 
 ## 8. How to Modify Existing Functionality / Refactor
 
-Follow the dedicated workflow in [`.agents/workflows/code-refactoring.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/.agents/workflows/code-refactoring.md):
+Follow the dedicated workflow in [`.agents/workflows/code-refactoring.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/workflows/code-refactoring.md):
 1. **Justify Change**: Refactor only when there is a concrete code smell, performance issue, or duplication.
 2. **Preserve External Behavior**: Ensure component props, API contracts, and event payloads remain 100% backward compatible.
 3. **Incremental Changes**: Make atomic, verifiable modifications.
@@ -177,7 +176,7 @@ Follow the dedicated workflow in [`.agents/workflows/code-refactoring.md`](file:
 
 - **Mandatory on Every Turn**: Every single change made to source code must be reflected in documentation within the same turn.
 - **Never Claim Unimplemented Features as Completed**: A feature is complete only after code is written, builds pass, and behavior is verified.
-- **Strict Issue Removal**: Whenever a known issue is fixed, remove it entirely from [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md).
+- **Strict Issue Removal**: Whenever a known issue is fixed, remove it entirely from [`PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md).
 
 ---
 

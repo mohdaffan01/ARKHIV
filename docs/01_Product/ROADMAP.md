@@ -1,7 +1,7 @@
-# AI-KMS Product Roadmap
+# ARKHIV Product Roadmap
 
 ## 1. Roadmap Overview
-This document outlines the strategic product roadmap and milestone progression for **AI-KMS (AI Knowledge Management System)**. Milestones reflect actual verified capabilities and planned phases without speculative timelines.
+This document outlines the strategic product roadmap and milestone progression for **ARKHIV (AI Knowledge Management System)**. Milestones reflect actual verified capabilities and planned phases without speculative timelines.
 
 ```text
 +-----------------------------------------------------------------------------------+

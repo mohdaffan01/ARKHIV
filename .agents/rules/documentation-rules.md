@@ -5,7 +5,7 @@ trigger: always_on
 # Documentation Rules & Maintenance Protocols
 
 ## 1. Core Principle: Documentation as the Source of Truth
-The documentation inside `docs/` is the single source of truth for **AI-KMS**.
+The documentation inside `docs/` is the single source of truth for **ARKHIV**.
 Whenever source code is modified, the corresponding documentation **must be updated immediately** in the same task turn. Outdated, desynchronized, or contradictory documentation is considered a critical bug.
 
 ---
@@ -32,25 +32,24 @@ Consult and update the relevant documents based on the task:
 
 | Document | Primary Topics Defined | When to Consult & Update |
 |---|---|---|
-| [`00_CODE_MAP.md`](../../docs/00_CODE_MAP.md) | Compact exact-line lookup map: Frontend/UI/CSS, Backend modules, API/DB/Status/UI doc line ranges | **Always read FIRST** before any other doc; update line ranges whenever a mapped section shifts by 10+ lines or new files are added |
-| [`01_Product/PRD.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/01_Product/PRD.md) | Product vision, target users, problem statement, functional & non-functional requirements | Before adding, altering, or removing functional product requirements |
-| [`01_Product/ROADMAP.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/01_Product/ROADMAP.md) | Phase milestones (Phase 1-4), timeline, deliverables | When milestone goals, completion statuses, or future phases shift |
-| [`02_Architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/SYSTEM_ARCHITECTURE.md) | High-level system design, component diagrams, data flows, RAG pipeline | Before making architectural decisions or cross-cutting structural changes |
-| [`02_Architecture/APP_FLOW.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/APP_FLOW.md) | Step-by-step user journeys, navigation flow, auth flows, deletion flows | Before changing navigation, routes, user journeys, or application behavior |
-| [`03_Design/UI_UX.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/03_Design/UI_UX.md) | UI layout, color palette, design tokens, modals, interactive components | Before creating or altering screens, modals, or design components |
-| [`04_Technical/TECH_STACK.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/TECH_STACK.md) | Frameworks, libraries, package versions, environment configs, constraints | When adding or updating libraries, dependencies, or infrastructure settings |
-| [`04_Technical/DATABASE_SCHEMA.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/DATABASE_SCHEMA.md) | Mongoose models, schemas, fields, validation, hooks, subdocuments | Before changing database models, schemas, indexes, or relationships |
-| [`04_Technical/API_REFERENCE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/API_REFERENCE.md) | REST API routes, request parameters, payloads, responses, status codes | Before creating, updating, or deleting any backend API endpoint |
-| [`04_Technical/BACKEND_TESTING.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/BACKEND_TESTING.md) | Automated testing architecture, Vitest suites, mock patterns, code coverage | When modifying test suites, test runners, mocks, or coverage thresholds |
-| [`05_Development/IMPLEMENTATION_PLAN.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/05_Development/IMPLEMENTATION_PLAN.md) | Step-by-step development sequence, phase breakdown, task dependencies | Before starting a major feature or implementation phase |
-| [`06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) | Comprehensive current project status, completed tasks, active work, next steps | **Mandatory on every single task turn** |
-| [`07_Decisions/ADR/`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/07_Decisions/ADR/) | Architecture Decision Records (ADRs) | Whenever a significant architectural or design decision is adopted |
+| [`01_Product/PRD.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/01_Product/PRD.md) | Product vision, target users, problem statement, functional & non-functional requirements | Before adding, altering, or removing functional product requirements |
+| [`01_Product/ROADMAP.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/01_Product/ROADMAP.md) | Phase milestones (Phase 1-4), timeline, deliverables | When milestone goals, completion statuses, or future phases shift |
+| [`02_Architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/02_Architecture/SYSTEM_ARCHITECTURE.md) | High-level system design, component diagrams, data flows, RAG pipeline | Before making architectural decisions or cross-cutting structural changes |
+| [`02_Architecture/APP_FLOW.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/02_Architecture/APP_FLOW.md) | Step-by-step user journeys, navigation flow, auth flows, deletion flows | Before changing navigation, routes, user journeys, or application behavior |
+| [`03_Design/UI_UX.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/03_Design/UI_UX.md) | UI layout, color palette, design tokens, modals, interactive components | Before creating or altering screens, modals, or design components |
+| [`04_Technical/TECH_STACK.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/TECH_STACK.md) | Frameworks, libraries, package versions, environment configs, constraints | When adding or updating libraries, dependencies, or infrastructure settings |
+| [`04_Technical/DATABASE_SCHEMA.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/DATABASE_SCHEMA.md) | Mongoose models, schemas, fields, validation, hooks, subdocuments | Before changing database models, schemas, indexes, or relationships |
+| [`04_Technical/API_REFERENCE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/API_REFERENCE.md) | REST API routes, request parameters, payloads, responses, status codes | Before creating, updating, or deleting any backend API endpoint |
+| [`04_Technical/BACKEND_TESTING.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/BACKEND_TESTING.md) | Automated testing architecture, Vitest suites, mock patterns, code coverage | When modifying test suites, test runners, mocks, or coverage thresholds |
+| [`05_Development/IMPLEMENTATION_PLAN.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/05_Development/IMPLEMENTATION_PLAN.md) | Step-by-step development sequence, phase breakdown, task dependencies | Before starting a major feature or implementation phase |
+| [`06_Project_Management/PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) | Comprehensive current project status, completed tasks, active work, next steps | **Mandatory on every single task turn** |
+| [`07_Decisions/ADR/`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/07_Decisions/ADR/) | Architecture Decision Records (ADRs) | Whenever a significant architectural or design decision is adopted |
 
 ---
 
 ## 4. How to Update Project Status (`PROJECT_STATUS.md`)
 
-[`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) is the master tracker of the project's living state.
+[`PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) is the master tracker of the project's living state.
 
 ### Standard Structure:
 1. **Overview & Current Phase**: Summary of overall completion and current milestone.

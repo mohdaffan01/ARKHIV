@@ -1,7 +1,7 @@
 # Workflow: Bug Fixing
 
 ## Objective
-Provide a systematic, disciplined methodology for triaging, diagnosing, fixing, and verifying bug reports in **AI-KMS**, ensuring zero regressions and immediate documentation synchronization.
+Provide a systematic, disciplined methodology for triaging, diagnosing, fixing, and verifying bug reports in **ARKHIV**, ensuring zero regressions and immediate documentation synchronization.
 
 ---
 
@@ -41,7 +41,7 @@ Provide a systematic, disciplined methodology for triaging, diagnosing, fixing, 
 - If an error trace is provided (e.g., Axios 404, Mongoose cast error, undefined property access), locate the exact failing line.
 
 ### Step 3: Identify Root Cause
-- Consult [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) and [`docs/02_Architecture/APP_FLOW.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/APP_FLOW.md) to pinpoint the exact responsible file.
+- Consult [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) and [`docs/02_Architecture/APP_FLOW.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/02_Architecture/APP_FLOW.md) to pinpoint the exact responsible file.
 - Inspect **ONLY** the relevant file (controller, route, component, or model). Do not scan the codebase blindly.
 - Distinguish symptom from root cause (e.g., is a component failing because of an unhandled null prop or because the backend returned a 404?).
 
@@ -60,6 +60,6 @@ Provide a systematic, disciplined methodology for triaging, diagnosing, fixing, 
 - Verify that the original error condition is resolved AND that related features continue to work normally.
 
 ### Step 7: Update Documentation & Clean Technical Debt
-- **Strict User Mandate**: If this bug was listed in [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) under "Known Issues & Technical Debt", **completely delete/remove the item from the list** (never leave it marked as "Resolved").
-- If application behavior or contracts were adjusted, update the corresponding documentation ([`API_REFERENCE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/API_REFERENCE.md), [`UI_UX.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/03_Design/UI_UX.md), etc.).
+- **Strict User Mandate**: If this bug was listed in [`PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) under "Known Issues & Technical Debt", **completely delete/remove the item from the list** (never leave it marked as "Resolved").
+- If application behavior or contracts were adjusted, update the corresponding documentation ([`API_REFERENCE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/API_REFERENCE.md), [`UI_UX.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/03_Design/UI_UX.md), etc.).
 

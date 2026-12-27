@@ -16,14 +16,14 @@ The documentation inside `docs/` is the authoritative primary source of truth fo
 > [!IMPORTANT]
 > **STRICT USER MANDATE:**
 > 1. **DO NOT read or scan the entire codebase blindly.** Grepping, recursive directory listing, or reading across arbitrary files without checking documentation first is strictly forbidden.
-> 2. **ALWAYS read [`docs/00_CODE_MAP.md`](../../docs/00_CODE_MAP.md) FIRST** before touching any code or reading large `.md` files.
+> 2. **ALWAYS use `git grep -n "<symbol|selector|heading>"` FIRST** to locate exact file paths and line numbers before reading or editing code/docs.
 > 3. Do NOT read entire documentation files (`PROJECT_STATUS.md`, `UI_UX.md`, `API_REFERENCE.md`, `DATABASE_SCHEMA.md`) or large CSS files (`dashboard-view.css`, `dashboard.css`) for targeted tasks.
-> 4. From `00_CODE_MAP.md`, identify **EXACTLY** the responsible component, route, controller, service, model, CSS, and doc section.
+> 4. From `git grep -n`, identify **EXACTLY** the responsible component, route, controller, service, model, CSS, and doc section.
 > 5. Read **ONLY** those specific files and exact `StartLine–EndLine` ranges.
 > 6. **ALWAYS apply the [`full-stack-quality`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/.agents/skills/full-stack-quality/SKILL.md) skill** (loading only the relevant `references/*.md` file for the task) whenever designing, reviewing, or modifying code, schemas, APIs, UI, tests, or docs.
 > 7. Formulate and implement the minimal required change.
-> 8. **EVERY SINGLE TIME a change is made, IMMEDIATELY update the relevant `docs/` section** (and update `docs/00_CODE_MAP.md` line ranges if a mapped section shifts by 10+ lines) so documentation stays 100% accurate.
-> 9. **Resolved Issues Cleanup**: In [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) under "Known Issues & Technical Debt", when an issue is resolved, **completely remove/delete it from the list** instead of retaining it marked as "Resolved".
+> 8. **EVERY SINGLE TIME a change is made, IMMEDIATELY update the relevant `docs/` section** so documentation stays 100% accurate.
+> 9. **Resolved Issues Cleanup**: In [`PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) under "Known Issues & Technical Debt", when an issue is resolved, **completely remove/delete it from the list** instead of retaining it marked as "Resolved".
 > 10. This protocol is permanent and must be followed on every single task without reminders.
 
 ---
@@ -69,7 +69,7 @@ When implementing new features or resolving bugs:
 
 ## 6. Architecture & Technology Constraints
 
-AI-KMS operates on a strict, decoupled Client-Server architecture:
+ARKHIV operates on a strict, decoupled Client-Server architecture:
 - **Frontend**: Single Page Application built with React 19, Vite, React Router DOM 7, and Lucide React icons. Styled with modular vanilla CSS (no CSS-in-JS, Tailwind, or component libraries).
 - **Backend**: RESTful API service built on Node.js ES Modules with Express 5, Mongoose 9, Multer for disk uploads, Nodemailer for transactional emails, and JWT for session management.
 - **AI & RAG Engine**: Retrieval-Augmented Generation utilizing Google Gemini 2.5 Flash (`@google/genai` / REST) grounded in semantic chunks stored in ChromaDB vector database.
@@ -77,7 +77,7 @@ AI-KMS operates on a strict, decoupled Client-Server architecture:
 
 ### Architectural Rules:
 1. **No Casual Architecture Swaps**: Never swap databases, vector engines, CSS frameworks, or runtime versions without an approved Architecture Decision Record (ADR) in `docs/07_Decisions/ADR/`.
-2. **Consult Architecture Docs First**: Any change affecting system layers must be verified against [`SYSTEM_ARCHITECTURE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/SYSTEM_ARCHITECTURE.md) and [`TECH_STACK.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/TECH_STACK.md).
+2. **Consult Architecture Docs First**: Any change affecting system layers must be verified against [`SYSTEM_ARCHITECTURE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/02_Architecture/SYSTEM_ARCHITECTURE.md) and [`TECH_STACK.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/TECH_STACK.md).
 3. **Hardware / Host Boundaries**: Default backend runs on port 3000, Vite dev server on port 5173, MongoDB on port 27017, and ChromaDB locally. Keep environment configurations centralized in `.env` files.
 
 ---
@@ -92,6 +92,6 @@ AI-KMS operates on a strict, decoupled Client-Server architecture:
    - Identify all affected documentation in `docs/`.
    - Update documentation to reflect the new direction.
    - Check existing code for inconsistencies and update code accordingly.
-   - Update [`PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) immediately.
+   - Update [`PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) immediately.
    - Never leave contradictory documentation behind.
 

@@ -1,7 +1,7 @@
 # Workflow: Code Refactoring
 
 ## Objective
-Provide safe, methodical guidelines for improving code structure, readability, performance, or modularity in **AI-KMS** without altering observable behavior or introducing regressions.
+Provide safe, methodical guidelines for improving code structure, readability, performance, or modularity in **ARKHIV** without altering observable behavior or introducing regressions.
 
 ---
 
@@ -65,5 +65,5 @@ Provide safe, methodical guidelines for improving code structure, readability, p
 
 ### Step 7: Verify Zero Regressions & Update Docs
 - Confirm that the refactored module behaves identically to the original from the perspective of callers and users.
-- If file locations, service functions, or internal contracts were updated, reflect those changes in [`docs/02_Architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/SYSTEM_ARCHITECTURE.md) and [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md).
+- If file locations, service functions, or internal contracts were updated, reflect those changes in [`docs/02_Architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/02_Architecture/SYSTEM_ARCHITECTURE.md) and [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md).
 

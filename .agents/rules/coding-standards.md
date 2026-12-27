@@ -5,7 +5,7 @@ trigger: always_on
 # Coding Standards & Quality Guidelines
 
 ## 1. Code Quality & General Principles
-All code written for **AI-KMS** must be clean, readable, modular, well-commented, and robust against runtime failures. Code must adhere to existing repository patterns rather than introducing novel paradigms.
+All code written for **ARKHIV** must be clean, readable, modular, well-commented, and robust against runtime failures. Code must adhere to existing repository patterns rather than introducing novel paradigms.
 
 ---
 
@@ -67,8 +67,8 @@ Frontend/
    - **No Hardcoded External Avatars**: Never embed external URLs (e.g. Unsplash) or stock images for user avatars. Use themed vector icons (e.g. `<User />`, `<Sparkles />`).
 3. **State Management & Cross-Component Synchronization**:
    - Use `AuthContext` for authentication and user session state.
-   - For loosely-coupled sibling views (e.g., when a subject or document is deleted and Sidebar/NotesView must update), dispatch custom DOM events (`aikms:refresh-dashboard`, `aikms:document-deleted`).
-   - Use `sessionStorage` (`aikms_active_chat_messages`) for transient state like active chat messages to guarantee zero message loss during navigation.
+   - For loosely-coupled sibling views (e.g., when a subject or document is deleted and Sidebar/NotesView must update), dispatch custom DOM events (`arkhiv:refresh-dashboard`, `arkhiv:document-deleted`).
+   - Use `sessionStorage` (`arkhiv_active_chat_messages`) for transient state like active chat messages to guarantee zero message loss during navigation.
 4. **Optimistic UI with Rollback Safety**:
    - Provide immediate visual feedback on user actions (e.g., checking topic checkboxes).
    - Catch errors on API failure and gracefully revert state with user alerts.
@@ -98,7 +98,7 @@ Frontend/
 ## 6. Security & Data Protection Practices
 
 1. **Authentication & Authorization**:
-   - Protect all private endpoints with the `protect` JWT middleware ([`authMiddleware.js`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/middleware/authMiddleware.js)).
+   - Protect all private endpoints with the `protect` JWT middleware ([`authMiddleware.js`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/middleware/authMiddleware.js)).
    - Verify resource ownership (`uploadedBy: req.user._id` or `userId: req.user._id`) on every query, update, and deletion operation.
 2. **Password Security**:
    - Passwords must be hashed using `bcryptjs` with at least 10 salt rounds before persistence.

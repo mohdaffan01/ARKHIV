@@ -1,7 +1,7 @@
 # Architecture Decision Records (ADRs)
 
 ## 1. Purpose of ADRs
-Architecture Decision Records capture important architectural, infrastructural, and design decisions made throughout the evolution of **AI-KMS**. They provide context, rationale, and consequences so future contributors understand why specific technologies or patterns were adopted.
+Architecture Decision Records capture important architectural, infrastructural, and design decisions made throughout the evolution of **ARKHIV**. They provide context, rationale, and consequences so future contributors understand why specific technologies or patterns were adopted.
 
 ---
 

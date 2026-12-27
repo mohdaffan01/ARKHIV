@@ -11,17 +11,17 @@
 ## 2. Collections & Data Models
 
 The backend database contains **5 primary collections**:
-1. `users` (managed by [user.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/user.model.js))
-2. `documents` (managed by [document.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/document.model.js))
-3. `progress` (managed by [progress.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/progress.model.js))
-4. `flashcards` (managed by [flashcard.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/flashcard.model.js))
-5. `quizzes` (managed by [quiz.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/quiz.model.js))
+1. `users` (managed by [user.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/user.model.js))
+2. `documents` (managed by [document.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/document.model.js))
+3. `progress` (managed by [progress.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/progress.model.js))
+4. `flashcards` (managed by [flashcard.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/flashcard.model.js))
+5. `quizzes` (managed by [quiz.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/quiz.model.js))
 
 ---
 
 ### 2.1 User Collection (`users`)
 
-**File Location**: [user.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/user.model.js)
+**File Location**: [user.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/user.model.js)
 
 #### Schema Definition & Fields:
 | Field Name | Data Type | Required | Unique | Default Value | Validation / Constraints | Description |
@@ -52,7 +52,7 @@ The backend database contains **5 primary collections**:
 
 ### 2.2 Document Collection (`documents`)
 
-**File Location**: [document.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/document.model.js)
+**File Location**: [document.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/document.model.js)
 
 #### Schema Definition & Fields:
 | Field Name | Data Type | Required | Default Value | Validation / Constraints | Description |
@@ -78,7 +78,7 @@ The backend database contains **5 primary collections**:
 
 ### 2.3 Progress Collection (`progress`)
 
-**File Location**: [progress.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/progress.model.js)
+**File Location**: [progress.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/progress.model.js)
 
 Tracks learning progress, subject cards, hierarchical topic and subtopic completion status, and real-time study activity logs.
 
@@ -131,7 +131,7 @@ Tracks learning progress, subject cards, hierarchical topic and subtopic complet
 
 ### 2.4 Flashcard Collection (`flashcards`)
 
-**File Location**: [flashcard.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/flashcard.model.js)
+**File Location**: [flashcard.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/flashcard.model.js)
 
 #### Schema Definition & Fields:
 | Field Name | Data Type | Required | Default Value | Validation / Constraints | Description |
@@ -161,7 +161,7 @@ Tracks learning progress, subject cards, hierarchical topic and subtopic complet
 
 ### 2.5 Quiz Collection (`quizzes`)
 
-**File Location**: [quiz.model.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/models/quiz.model.js)
+**File Location**: [quiz.model.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/models/quiz.model.js)
 
 Stores generated multiple-choice quizzes, question structures, correct options, conceptual explanations, attempt histories, and best scores.
 
@@ -226,7 +226,7 @@ Stores generated multiple-choice quizzes, question structures, correct options, 
 
 ## 4. Middleware & Utility Structures
 
-### 4.1 Disk Storage Multer Configuration ([uploadMiddleware.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/middleware/uploadMiddleware.js))
+### 4.1 Disk Storage Multer Configuration ([uploadMiddleware.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/middleware/uploadMiddleware.js))
 - **Destination Folder**: `uploads/`
 - **Naming Standard**: `${Date.now()}-${Math.round(Math.random() * 1e9)}${extension}`
 - **Size Cap**: `20 * 1024 * 1024` bytes (20MB max file size limit).
@@ -237,7 +237,7 @@ Stores generated multiple-choice quizzes, question structures, correct options, 
   - `text/plain` (`.txt`)
   - `text/markdown`, `text/x-markdown` (`.md`)
 
-### 4.2 Auth Middleware Payload ([authMiddleware.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/middleware/authMiddleware.js))
+### 4.2 Auth Middleware Payload ([authMiddleware.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/middleware/authMiddleware.js))
 - **Extracted Header**: `Authorization: Bearer <token>`
 - **Decoded Payload**: `{ id: user._id, iat: number, exp: number }`
 - **Attached Express Object**: `req.user` populated via `User.findById(decoded.id).select('-password')`.

@@ -5,8 +5,8 @@
 - **Initial Routing Logic**: When a user accesses the root `/` or any unmatched route, `App.jsx` evaluates the `RootRedirect` component. 
   - If **authenticated** (`localStorage.getItem('isAuthenticated') === 'true'`), the user is immediately navigated to `/dashboard`.
   - On `/dashboard`, the active view defaults to **`chat`** (New Chat screen with welcome header & chat input) rather than the dashboard overview.
-  - If **unauthenticated** (first-time visitor or user who has logged out), the user lands on the **Landing Page** ([`LandingPage.jsx`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/LandingPage.jsx)).
-  - When the user logs out from the application ([`Sidebar.jsx`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/components/dashboard/Sidebar.jsx)), session keys are cleared and the user is redirected to `/`, viewing the Landing Page.
+  - If **unauthenticated** (first-time visitor or user who has logged out), the user lands on the **Landing Page** ([`LandingPage.jsx`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/LandingPage.jsx)).
+  - When the user logs out from the application ([`Sidebar.jsx`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/components/dashboard/Sidebar.jsx)), session keys are cleared and the user is redirected to `/`, viewing the Landing Page.
 
 ---
 
@@ -14,22 +14,22 @@
 
 | Page Route | Component File | Description | Access Control |
 |---|---|---|---|
-| `/` | [LandingPage.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/LandingPage.jsx) | Public product landing page with Notion-style hero, product overview, use cases, target audience, and workflow guide | Public (Redirects to `/dashboard` if logged in) |
-| `/landing` | [LandingPage.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/LandingPage.jsx) | Dedicated landing page route | Public |
-| `/login` | [Login.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Login.jsx) | Account login page with credentials form | Public (Redirects to `/dashboard` if logged in) |
-| `/signup` | [Signup.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Signup.jsx) | Registration page with account setup form | Public (Redirects to `/dashboard` if logged in) |
-| `/register` | [Register.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Register.jsx) | Standalone registration view with full validation | Public (Redirects to `/dashboard` if logged in) |
-| `/forgot-password` | [ForgotPassword.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/ForgotPassword.jsx) | Password reset request form (triggers Nodemailer reset email) | Public |
-| `/reset-password/:token` | [ResetPassword.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/ResetPassword.jsx) | Password reset token verification & new password submission | Public |
-| `/dashboard` | [Dashboard.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Dashboard.jsx) (via [AppLayout.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/layouts/AppLayout.jsx)) | Curriculum & learning overview (KPIs, subject cards, topic tracking, progress feeds) | Protected (Requires valid JWT session) |
-| `/chat` | [Chat.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Chat.jsx) (via [AppLayout.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/layouts/AppLayout.jsx)) | AI Chat workspace (RAG conversational engine, scope selector, TTS voice response) | Protected (Requires valid JWT session) |
-| `/notes` | [Notes.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Notes.jsx) (via [AppLayout.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/layouts/AppLayout.jsx)) | Study Materials & Notes vault (search, subject filter chips, preview, Ask AI, delete) | Protected (Requires valid JWT session) |
-| `/quiz` | [Quiz.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Quiz.jsx) (via [AppLayout.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/layouts/AppLayout.jsx)) | AI Assessment & MCQ testing hub (real-time timer, scoring, detailed explanations) | Protected (Requires valid JWT session) |
-| `/flashcards` | [Flashcards.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Flashcards.jsx) (via [AppLayout.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/layouts/AppLayout.jsx)) | Spaced revision flashcards workspace (3D flips, keyboard shortcuts, AI deck generator) | Protected (Requires valid JWT session) |
-| `/profile` | [Profile.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/Profile.jsx) | User settings, avatar selection, & password update page | Protected (Requires valid JWT session) |
-| `/404` | [NotFound.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/NotFound.jsx) | Themed 404 Knowledge Node Not Found error screen | Public |
-| `/server-offline` | [NotFound.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/NotFound.jsx) | Dedicated 503 Backend Server Disconnected screen with live ping tester | Public |
-| `*` (Catch-all) | [NotFound.jsx](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/pages/NotFound.jsx) | Fallback route rendering 404 error page | Public |
+| `/` | [LandingPage.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/LandingPage.jsx) | Public product landing page with Notion-style hero, product overview, use cases, target audience, and workflow guide | Public (Redirects to `/dashboard` if logged in) |
+| `/landing` | [LandingPage.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/LandingPage.jsx) | Dedicated landing page route | Public |
+| `/login` | [Login.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/Login.jsx) | Account login page with credentials form | Public (Redirects to `/dashboard` if logged in) |
+| `/signup` | [Signup.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/Signup.jsx) | Registration page with account setup form | Public (Redirects to `/dashboard` if logged in) |
+| `/register` | [Register.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/Register.jsx) | Standalone registration view with full validation | Public (Redirects to `/dashboard` if logged in) |
+| `/forgot-password` | [ForgotPassword.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/ForgotPassword.jsx) | Password reset request form (triggers Nodemailer reset email) | Public |
+| `/reset-password/:token` | [ResetPassword.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/ResetPassword.jsx) | Password reset token verification & new password submission | Public |
+| `/dashboard` | [Dashboard.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/Dashboard.jsx) (via [AppLayout.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/layouts/AppLayout.jsx)) | Curriculum & learning overview (KPIs, subject cards, topic tracking, progress feeds) | Protected (Requires valid JWT session) |
+| `/chat` | [Chat.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/Chat.jsx) (via [AppLayout.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/layouts/AppLayout.jsx)) | AI Chat workspace (RAG conversational engine, scope selector, TTS voice response) | Protected (Requires valid JWT session) |
+| `/notes` | [Notes.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/Notes.jsx) (via [AppLayout.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/layouts/AppLayout.jsx)) | Study Materials & Notes vault (search, subject filter chips, preview, Ask AI, delete) | Protected (Requires valid JWT session) |
+| `/quiz` | [Quiz.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/Quiz.jsx) (via [AppLayout.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/layouts/AppLayout.jsx)) | AI Assessment & MCQ testing hub (real-time timer, scoring, detailed explanations) | Protected (Requires valid JWT session) |
+| `/flashcards` | [Flashcards.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/Flashcards.jsx) (via [AppLayout.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/layouts/AppLayout.jsx)) | Spaced revision flashcards workspace (3D flips, keyboard shortcuts, AI deck generator) | Protected (Requires valid JWT session) |
+| `/profile` | [Profile.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/Profile.jsx) | User settings, avatar selection, & password update page | Protected (Requires valid JWT session) |
+| `/404` | [NotFound.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/NotFound.jsx) | Themed 404 Knowledge Node Not Found error screen | Public |
+| `/server-offline` | [NotFound.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/NotFound.jsx) | Dedicated 503 Backend Server Disconnected screen with live ping tester | Public |
+| `*` (Catch-all) | [NotFound.jsx](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/pages/NotFound.jsx) | Fallback route rendering 404 error page | Public |
 
 ---
 
@@ -83,7 +83,7 @@
    - On success, password is encrypted with bcrypt, token is cleared, and user is redirected to `/login` with success banner.
 
 4. **Dual Chat Navigation & Session Persistence Flow**:
-   - When user starts a chat in the workspace, messages are automatically saved to `sessionStorage` (`aikms_active_chat_messages`).
+   - When user starts a chat in the workspace, messages are automatically saved to `sessionStorage` (`arkhiv_active_chat_messages`).
    - If user navigates to **Dashboard Overview**, **Quiz**, or **Flashcards** and then clicks **`Chat`** (`MessageSquare` icon in sidebar), the workspace switches back to Chat with all previous messages completely preserved.
    - If user wants a fresh start, clicking **`+ New Chat`** (Mint-Teal button in sidebar) clears the message array and removes the session item, opening a clean welcome screen.
 
@@ -159,7 +159,7 @@
           │
           ├──> [ Frontend UI Optimistic Action ]
           │    - User query immediately appended to messages array in ChatWindow
-          │    - Conversation state persisted to sessionStorage ('aikms_active_chat_messages')
+          │    - Conversation state persisted to sessionStorage ('arkhiv_active_chat_messages')
           │    - Layout shifts from centered hero bar to docked bottom input bar
           │    - Animated typing indicator activated (isGenerating = true)
           │
@@ -202,7 +202,7 @@
                - Displays source document reference pills
                - Enables TTS Voice Synthesis ("Listen" / "Stop" button)
                - Automatically scrolls chat view to bottom
-               - Updates sessionStorage ('aikms_active_chat_messages')
+               - Updates sessionStorage ('arkhiv_active_chat_messages')
 ```
 
 ---
@@ -265,18 +265,18 @@
           │        │
           │        ├──> Toggle Child Subtopic Checkbox:
           │        │        ├──> Instant optimistic UI strikethrough & progress recalculation
-          │        │        ├──> HTTP POST /api/progress/topic/toggle { subjectId, topicId, subtopicId, completed }
+          │        │        ├──> HTTP PUT /api/progress/toggle-topic { subjectId, topicId, subtopicId, completed }
           │        │        └──> Backend persists completion and appends to recentActivities
           │        │
           │        └──> Toggle Parent Chapter Checkbox:
           │                 ├──> Toggles all nested child subtopics simultaneously
-          │                 └──> HTTP POST /api/progress/topic/toggle { subjectId, topicId, completed }
+          │                 └──> HTTP PUT /api/progress/toggle-topic { subjectId, topicId, completed }
           │
           ├──> Add Custom Topic / Subtopic:
           │        ├──> Click "+ Add Topic" inline form
           │        ├──> Select "Top-level Parent Chapter" or select an existing parent to nest as child subtopic
           │        ├──> Enter topic title and submit
-          │        └──> HTTP POST /api/progress/topic/add { subjectId, name, parentTopicId }
+          │        └──> HTTP POST /api/progress/subject/:subjectId/topic { name, parentTopicId }
           │
           └──> Subject Deletion & Cascade Content Wipe:
                    ├──> Click "Delete Subject" -> Opens GitHub-style safety confirmation modal
@@ -287,7 +287,7 @@
                    │        ├──> Backend cascade-deletes associated records from MongoDB: `Document`, `Flashcard`, and `Quiz`
                    │        ├──> Removes subject from `Progress.subjects` and recalculates remaining curriculum stats
                    │        └──> Returns remaining stats and deleted counts
-                   └──> Dispatches `aikms:refresh-dashboard` & `aikms:document-deleted` events -> All views sync immediately
+                   └──> Dispatches `arkhiv:refresh-dashboard` & `arkhiv:document-deleted` events -> All views sync immediately
 ```
 
 ---

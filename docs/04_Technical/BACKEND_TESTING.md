@@ -1,15 +1,15 @@
-# AIKMS – Backend Automated Testing Documentation
+# ARKHIV – Backend Automated Testing Documentation
 
-This document provides a comprehensive overview of the automated testing system implemented for the **AI Knowledge Management System (AIKMS)** backend.
+This document provides a comprehensive overview of the automated testing system implemented for the **ARKHIV (AI Knowledge Management System)** backend.
 
 ---
 
 ## 1. Testing Architecture & Principles
 
-The AIKMS backend testing architecture is engineered around the following core principles:
+The ARKHIV backend testing architecture is engineered around the following core principles:
 
 1. **Zero External Dependency at Test Runtime**: Tests run independently without requiring active Ollama, ChromaDB, Gmail SMTP, or local MongoDB instances. External APIs, network calls, and vector storage engines are cleanly isolated via mock implementations.
-2. **Regression-Free Decoupling**: The Express server configuration is decoupled into [`src/app.js`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/app.js) (app setup & routes) and [`src/index.js`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/index.js) (server listen & DB connect). This enables Supertest to mount the application without port collisions or unwanted database connections.
+2. **Regression-Free Decoupling**: The Express server configuration is decoupled into [`src/app.js`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/app.js) (app setup & routes) and [`src/index.js`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/index.js) (server listen & DB connect). This enables Supertest to mount the application without port collisions or unwanted database connections.
 3. **Multi-Layered Verification**:
    - **Unit Tests**: Focus on individual algorithms, utilities, middlewares, models, and controllers in isolation using the *Arrange, Act, Assert* pattern.
    - **Integration Tests**: Verify complete HTTP request/response lifecycles, route authorization guards, and controller-repository-service contracts using Supertest.
@@ -112,7 +112,7 @@ npm run test:coverage --prefix Backend
 ## 6. Current Testing Status
 
 - **Total Test Files**: 22 files (18 unit + 4 integration)
-- **Total Executed Tests**: 125 tests (91 unit + 34 integration)
+- **Total Executed Tests**: 149 tests across 25 test files (including `apiKeyCrypto`, `headingExtractor`, and `aiProvider` suites)
 - **Passed Tests**: 125 (100% Pass Rate)
 - **Failed / Skipped Tests**: 0
 - **Execution Time**: ~7.2 seconds

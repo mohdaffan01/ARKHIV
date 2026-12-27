@@ -1,9 +1,9 @@
 # Technical Stack & Infrastructure (TECH_STACK)
 
 ## 1. Overview
-This document describes the technical stack, frameworks, libraries, runtime environments, hardware/network requirements, data communication patterns, and technical constraints of the **AI-KMS** repository.
+This document describes the technical stack, frameworks, libraries, runtime environments, hardware/network requirements, data communication patterns, and technical constraints of the **ARKHIV** repository.
 
-For architectural diagrams and data flows, see [`SYSTEM_ARCHITECTURE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/SYSTEM_ARCHITECTURE.md). For complete API route definitions, see [`API_REFERENCE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/API_REFERENCE.md).
+For architectural diagrams and data flows, see [`SYSTEM_ARCHITECTURE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/02_Architecture/SYSTEM_ARCHITECTURE.md). For complete API route definitions, see [`API_REFERENCE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/API_REFERENCE.md).
 
 ---
 
@@ -15,7 +15,7 @@ For architectural diagrams and data flows, see [`SYSTEM_ARCHITECTURE.md`](file:/
 - **Routing**: React Router DOM 7.18.3 (`BrowserRouter`, `Routes`, `Route`, `Navigate`)
 - **HTTP Client**: Axios 1.20.0
 - **Iconography**: Lucide React 1.42.0 (`Brain`, `FileText`, `UploadCloud`, `User`, `Lock`, `Mail`, etc.)
-- **Styling**: Vanilla CSS (Modular stylesheets: [index.css](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/styles/index.css), [auth.css](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/styles/auth.css), [dashboard.css](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/styles/dashboard.css))
+- **Styling**: Vanilla CSS (Modular stylesheets: [index.css](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/styles/index.css), [auth.css](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/styles/auth.css), [dashboard.css](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/styles/dashboard.css))
 - **Environment**: Node.js ES Modules (`"type": "module"`)
 
 ### 2.2 Backend Stack
@@ -29,7 +29,7 @@ For architectural diagrams and data flows, see [`SYSTEM_ARCHITECTURE.md`](file:/
 
 ### 2.3 Database
 - **Database System**: MongoDB
-- **Connection URI**: Configured via `MONGO_URI` in `.env` (Fallback: `mongodb://127.0.0.1:27017/aikms`) ([db.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/config/db.js))
+- **Connection URI**: Configured via `MONGO_URI` in `.env` (Fallback: `mongodb://127.0.0.1:27017/aikms`) ([db.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/config/db.js))
 
 ---
 
@@ -199,7 +199,7 @@ Backend/
 ## 5. Frontend-Backend Communication
 
 1. **API Protocol**: JSON over HTTP/HTTPS.
-2. **Base URL**: `http://localhost:3000/api` (configured in [authApi.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Frontend/src/api/authApi.js#L3)).
+2. **Base URL**: `http://localhost:3000/api` (configured in [authApi.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Frontend/src/api/authApi.js#L3)).
 3. **Authentication Interceptor**: `authApi` configures an Axios request interceptor reading `token` from `localStorage` and populating `Authorization: Bearer <token>` on all outgoing requests.
 4. **Static File Serving**: Express serves uploaded document files via `app.use("/uploads", express.static("uploads"))` at `http://localhost:3000/uploads/<filename>`.
 
@@ -210,7 +210,7 @@ Backend/
 - **Token Generation**: Uses `jsonwebtoken` signed with secret `JWT_SECRET` (expiration: `30d`).
 - **Password Security**: Password pre-save hook in `user.model.js` uses `bcrypt.genSalt(10)` and `bcrypt.hash()` to encrypt passwords before saving to MongoDB.
 - **Password Comparison**: `userSchema.methods.matchPassword` compares raw candidate passwords against hashed stored values.
-- **Middleware Guard**: `protect` middleware ([authMiddleware.js](file:///c:/Users/mohd%20affan/major-projects/ai-kms/Backend/src/middleware/authMiddleware.js)) extracts token from Authorization header, verifies signature, fetches user document excluding `password`, and attaches it to `req.user`.
+- **Middleware Guard**: `protect` middleware ([authMiddleware.js](file:///c:/Java-Script/projects/ai-knowledge-management-sys/Backend/src/middleware/authMiddleware.js)) extracts token from Authorization header, verifies signature, fetches user document excluding `password`, and attaches it to `req.user`.
 
 ---
 
@@ -267,7 +267,7 @@ Backend/
 ### 7.7 System Routes
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| GET | `/` | Public | Healthcheck endpoint returning `{ message: 'AiKMS API Server is running smoothly' }` |
+| GET | `/` | Public | Healthcheck endpoint returning `{ message: 'ARKHIV API Server is running smoothly' }` |
 
 ---
 

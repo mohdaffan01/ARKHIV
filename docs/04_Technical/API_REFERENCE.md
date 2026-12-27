@@ -1,4 +1,4 @@
-# AI-KMS REST API Reference (API_REFERENCE)
+# ARKHIV REST API Reference (API_REFERENCE)
 
 ## 1. API Architecture & Global Conventions
 
@@ -37,7 +37,7 @@
 - **Response `200 OK`**:
   ```json
   {
-    "message": "AiKMS API Server is running smoothly"
+    "message": "ARKHIV API Server is running smoothly"
   }
   ```
 
@@ -101,7 +101,7 @@
 ### 3.3 Google OAuth 2.0 Sign-In & Registration
 - **Route**: `POST /api/auth/google`
 - **Access**: Public
-- **Description**: Authenticates users using a Google Identity Services ID token. Verifies the token against Google's tokeninfo API, ensures email verification and client ID match, and either links an existing user account or creates a new Google student account, returning an AiKMS JWT session token.
+- **Description**: Authenticates users using a Google Identity Services ID token. Verifies the token against Google's tokeninfo API, ensures email verification and client ID match, and either links an existing user account or creates a new Google student account, returning an ARKHIV JWT session token.
 - **Body**:
   ```json
   {
@@ -138,7 +138,7 @@
   }
   ```
 
-### 3.4 Reset Password (Token)
+### 3.5 Reset Password (Token)
 - **Route**: `POST /api/auth/reset-password/:token`
 - **Access**: Public
 - **URL Param**: `:token` (Hex string received in email)
@@ -151,7 +151,7 @@
   }
   ```
 
-### 3.5 Reset Password (OTP Fallback)
+### 3.6 Reset Password (OTP Fallback)
 - **Route**: `POST /api/auth/reset-password-otp`
 - **Access**: Public
 - **Body**: `{ "email": "jane@example.com", "otp": "492810", "password": "NewPassword123" }`
@@ -163,7 +163,7 @@
   }
   ```
 
-### 3.6 Get Current User Profile
+### 3.7 Get Current User Profile
 - **Route**: `GET /api/auth/me`
 - **Access**: Protected (JWT)
 - **Response `200 OK`**:

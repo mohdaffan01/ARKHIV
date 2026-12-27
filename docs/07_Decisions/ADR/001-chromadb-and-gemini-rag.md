@@ -7,7 +7,7 @@ Accepted
 2026-10-13
 
 ## Context
-AI-KMS requires a semantic retrieval pipeline to allow users to ask questions grounded directly in their personal study materials (PDFs, lecture slides, notes). The solution needed to support:
+ARKHIV requires a semantic retrieval pipeline to allow users to ask questions grounded directly in their personal study materials (PDFs, lecture slides, notes). The solution needed to support:
 1. Fast local or low-overhead vector storage without complex cloud cluster infrastructure.
 2. High context window, factual grounding, and accurate reasoning on academic texts.
 3. Reasonable cost and rapid prototyping during early phases.

@@ -1,7 +1,7 @@
 # Workflow: Feature Development
 
 ## Objective
-Provide a disciplined, step-by-step workflow for implementing new features in **AI-KMS** without causing regressions, bloated code, or documentation drift.
+Provide a disciplined, step-by-step workflow for implementing new features in **ARKHIV** without causing regressions, bloated code, or documentation drift.
 
 ---
 
@@ -45,10 +45,10 @@ Provide a disciplined, step-by-step workflow for implementing new features in **
 - Review `.agents/rules/documentation-rules.md` for doc requirements.
 
 ### Step 3: Read Relevant Documentation
-- Read [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) to locate the current implementation state.
-- Check [`docs/01_Product/PRD.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/01_Product/PRD.md) to understand product requirements and user expectations.
-- If modifying UI, check [`docs/03_Design/UI_UX.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/03_Design/UI_UX.md) and [`docs/02_Architecture/APP_FLOW.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/02_Architecture/APP_FLOW.md).
-- If modifying APIs or Database, check [`docs/04_Technical/API_REFERENCE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/API_REFERENCE.md) and [`docs/04_Technical/DATABASE_SCHEMA.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/DATABASE_SCHEMA.md).
+- Read [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) to locate the current implementation state.
+- Check [`docs/01_Product/PRD.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/01_Product/PRD.md) to understand product requirements and user expectations.
+- If modifying UI, check [`docs/03_Design/UI_UX.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/03_Design/UI_UX.md) and [`docs/02_Architecture/APP_FLOW.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/02_Architecture/APP_FLOW.md).
+- If modifying APIs or Database, check [`docs/04_Technical/API_REFERENCE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/API_REFERENCE.md) and [`docs/04_Technical/DATABASE_SCHEMA.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/DATABASE_SCHEMA.md).
 
 ### Step 4: Inspect Targeted Code
 - Identify **ONLY** the specific files responsible for the feature based on the documentation.
@@ -72,7 +72,7 @@ Provide a disciplined, step-by-step workflow for implementing new features in **
 - Verify functional expectations and check for unintended side effects on existing features.
 
 ### Step 8: Update Documentation Immediately
-- Update [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/06_Project_Management/PROJECT_STATUS.md) to record the completed feature with clickable file links.
-- Update technical docs ([`API_REFERENCE.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/API_REFERENCE.md), [`DATABASE_SCHEMA.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/04_Technical/DATABASE_SCHEMA.md), [`UI_UX.md`](file:///c:/Users/mohd%20affan/major-projects/ai-kms/docs/03_Design/UI_UX.md)) if schemas, routes, or UI components changed.
+- Update [`docs/06_Project_Management/PROJECT_STATUS.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/06_Project_Management/PROJECT_STATUS.md) to record the completed feature with clickable file links.
+- Update technical docs ([`API_REFERENCE.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/API_REFERENCE.md), [`DATABASE_SCHEMA.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/04_Technical/DATABASE_SCHEMA.md), [`UI_UX.md`](file:///c:/Java-Script/projects/ai-knowledge-management-sys/docs/03_Design/UI_UX.md)) if schemas, routes, or UI components changed.
 - Prepare a clean summary response following the documentation rules protocol.
 

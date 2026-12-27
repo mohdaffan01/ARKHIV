@@ -2,7 +2,7 @@
 
 ## 1. High-Level Architectural Overview
 
-**AI-KMS (AI Knowledge Management System)** is constructed on a decoupled **Client-Server RESTful architecture** with a specialized **Retrieval-Augmented Generation (RAG) vector pipeline**.
+**ARKHIV (AI Knowledge Management System)** is constructed on a decoupled **Client-Server RESTful architecture** with a specialized **Retrieval-Augmented Generation (RAG) vector pipeline**.
 
 ```text
                                   +---------------------------------------+
@@ -80,11 +80,11 @@ App Shell (App.jsx)
    - Manages user authentication state (`user`, `token`, `isAuthenticated`, `loading`).
    - Synchronizes tokens and session state with browser `localStorage`.
 2. **Session Chat Persistence (`sessionStorage`)**:
-   - Ongoing chat messages are stored under `aikms_active_chat_messages` in `sessionStorage` so navigating between tabs does not lose conversation context.
+   - Ongoing chat messages are stored under `arkhiv_active_chat_messages` in `sessionStorage` so navigating between tabs does not lose conversation context.
 3. **Decoupled DOM Events**:
    - Sibling views communicate state changes without prop drilling:
-     - `aikms:refresh-dashboard`: Triggers fresh dashboard metrics fetch.
-     - `aikms:document-deleted`: Signals document removal to update sidebars and notes view immediately.
+     - `arkhiv:refresh-dashboard`: Triggers fresh dashboard metrics fetch.
+     - `arkhiv:document-deleted`: Signals document removal to update sidebars and notes view immediately.
 
 ---
 
